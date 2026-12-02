@@ -1,5 +1,11 @@
 # iryx-ui
 
+## 1.0.4
+
+### Patch Changes
+
+- 584c709: LineChart: stop the line's stroke being cut off where it touches the top or bottom of the plot.
+
 ## 1.0.3
 
 ### Patch Changes
