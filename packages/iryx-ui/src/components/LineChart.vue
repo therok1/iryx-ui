@@ -341,6 +341,8 @@ function toBand(top: Point[], base: Point[]): string {
 const areaGradientId = `iryx-area-${useId()}`
 /** Same reasoning for the reveal's clip path. */
 const plotClipId = `iryx-plot-clip-${useId()}`
+/** Room past the plot's top and bottom for half a stroke. 4px covers the default 2px line and a thicker override. */
+const CLIP_BLEED = 4
 
 const hovered = ref<number>()
 
@@ -493,12 +495,17 @@ function slotClass(slot: keyof NonNullable<LineChartProps['ui']>, extra?: ClassV
             pointing at an id that did not exist — which renders unclipped, so
             the reveal silently never played for `variant="line"`.
           -->
+          <!--
+            Grown vertically by CLIP_BLEED: a line resting on the top or
+            bottom of the plot centres its stroke on that edge, and a clip
+            flush with the plot shaved off the outer half of it.
+          -->
           <clipPath :id="plotClipId">
             <rect
               :x="layout.plot.left"
-              :y="layout.plot.top"
+              :y="layout.plot.top - CLIP_BLEED"
               :width="layout.plot.width"
-              :height="layout.plot.height"
+              :height="layout.plot.height + CLIP_BLEED * 2"
               :style="plotReveal"
             />
           </clipPath>
