@@ -1,5 +1,11 @@
 # iryx-ui
 
+## 1.1.0
+
+### Minor Changes
+
+- 8b1975d: Dropdown menu items take a `shortcut` hint, shown as muted text on the right.
+
 ## 1.0.4
 
 ### Patch Changes
