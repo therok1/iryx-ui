@@ -32,6 +32,7 @@ export interface DropdownMenuProps {
     separator?: string
     subTrigger?: string
     subContent?: string
+    shortcut?: string
   }
 }
 

@@ -7,6 +7,8 @@ export interface DropdownMenuItemOption {
   disabled?: boolean
   /** Style the item as destructive. */
   danger?: boolean
+  /** Shortcut hint shown on the right, spaced keys like `mod K`. Display only. */
+  shortcut?: string
   /** Renders the item as a link. */
   href?: string
   /** Run when the item is chosen. Omit on an entry that opens a submenu. */

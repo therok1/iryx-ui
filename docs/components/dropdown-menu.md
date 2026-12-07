@@ -9,8 +9,8 @@ const picked = ref('')
 const noop = (what) => () => { picked.value = what }
 
 const items = [
-  { label: 'Edit', onSelect: noop('Edit') },
-  { label: 'Duplicate', onSelect: noop('Duplicate') },
+  { label: 'Edit', shortcut: 'mod E', onSelect: noop('Edit') },
+  { label: 'Duplicate', shortcut: 'mod D', onSelect: noop('Duplicate') },
   '-',
   { label: 'Move to', items: [
     { label: 'Drafts', onSelect: noop('Move to Drafts') },

@@ -10,6 +10,7 @@ export const dropdownMenuTheme = tv({
     subTrigger: 'flex cursor-default items-center gap-2 rounded-xl px-2 py-1.5 text-sm outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[state=open]:bg-accent data-[state=open]:text-accent-foreground [&_svg]:size-4 [&_svg]:shrink-0',
     subContent: 'z-50 min-w-40 overflow-hidden rounded-2xl border border-border bg-background p-1 text-foreground shadow-lg outline-none data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in',
     subTriggerIcon: 'ml-auto',
+    shortcut: 'ms-auto shrink-0 ps-4 text-xs tracking-widest text-muted-foreground',
   },
   variants: {
     danger: {

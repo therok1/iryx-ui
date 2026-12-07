@@ -11,6 +11,7 @@ import {
   DropdownMenuSubTrigger,
 } from 'reka-ui'
 import { isSeparator, isSubmenu } from '../composables/dropdown-menu'
+import { parseHotkey, useApplePlatform } from '../composables/kbd'
 import { dropdownMenuTheme } from '../theme/dropdown-menu'
 import Icon from './Icon.vue'
 
@@ -30,6 +31,7 @@ export interface DropdownMenuItemsProps {
     separator?: string
     subTrigger?: string
     subContent?: string
+    shortcut?: string
   }
 }
 
@@ -37,11 +39,17 @@ const props = withDefaults(defineProps<DropdownMenuItemsProps>(), {
   unstyled: undefined,
 })
 
-function slotClass(slot: 'item' | 'label' | 'separator' | 'subTrigger' | 'subContent', danger?: boolean) {
+function slotClass(slot: 'item' | 'label' | 'separator' | 'subTrigger' | 'subContent' | 'shortcut', danger?: boolean) {
   const override = props.ui?.[slot]
   if (props.unstyled)
     return override
   return dropdownMenuTheme({ danger })[slot]({ class: override })
+}
+
+const isApple = useApplePlatform()
+
+function shortcutText(shortcut: string) {
+  return parseHotkey(shortcut.split(' ').filter(Boolean), isApple.value).map(k => k.symbol).join(isApple.value ? '' : '+')
 }
 
 const subTriggerIconClass = props.unstyled ? undefined : dropdownMenuTheme().subTriggerIcon()
@@ -83,6 +91,7 @@ const subTriggerIconClass = props.unstyled ? undefined : dropdownMenuTheme().sub
     >
       <Icon v-if="entry.icon" :icon="entry.icon" />
       {{ entry.label }}
+      <span v-if="entry.shortcut" :class="slotClass('shortcut')">{{ shortcutText(entry.shortcut) }}</span>
     </DropdownMenuItem>
   </template>
 </template>
