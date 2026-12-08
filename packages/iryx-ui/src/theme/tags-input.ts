@@ -1,5 +1,5 @@
-import { tv } from './tv'
 import { fieldBase } from './input'
+import { tv } from './tv'
 
 export const tagsInputTheme = tv({
   // Root grows to several rows, so 2xl (about half a row) instead of a pill.

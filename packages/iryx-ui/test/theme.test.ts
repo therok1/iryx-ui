@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import { applyTheme, buttonTheme, drawerTheme, clearTheme, comboboxTheme, progressTheme, tagsInputTheme, textareaTheme, themes, useAppearance } from '../src'
+import { applyTheme, buttonTheme, clearTheme, comboboxTheme, drawerTheme, progressTheme, tagsInputTheme, textareaTheme, themes, useAppearance } from '../src'
 
 // Resolved from the package root: under happy-dom `import.meta.url` is an
 // http URL, so it can't be turned into a file path.
