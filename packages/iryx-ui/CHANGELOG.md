@@ -1,5 +1,21 @@
 # iryx-ui
 
+## 1.2.0
+
+### Minor Changes
+
+- f088825: New `--iryx-control-radius` token, defaulting to a pill. Pill-shaped controls — `IButton`, the field bases, `IToggle`, `IPinInput`, tag chips, pill tabs, calendar day cells, `INumberInput`'s stepper, and the nav items in `ISidebar`, `ISiteHeader`, `IMenubar`, `IToolbar`, `IPagination` and `ITree` — read it through a new `rounded-control` utility rather than `rounded-full`, so an app can square its controls off alongside its surfaces. True circles (switch and slider thumbs, status dots, radio marks, round avatars) are unchanged, and the default is pixel-identical to before.
+  
+  `applyTheme` takes `controlRadius` alongside `radius`.
+  
+  `ICard`'s corner read `var(--radius-2xl)`, a Tailwind `@theme inline` variable that is never emitted as a custom property, so the declaration was invalid and cards rendered square. It now resolves `--iryx-radius` directly, which also lets a scoped `--iryx-radius` reach a card. The same fix applies to `ITray`'s nested-card radius.
+
+### Patch Changes
+
+- 71c1c78: Register `rounded-control` with tailwind-merge, so a radius set after it — the multi-row tags input and combobox, the textarea, the signature pad, or a `class` prop — replaces it instead of landing beside it and losing to the pill.
+   The same registration covers the `--animate-*` keyframes, so a `class` prop can replace a component's enter or exit animation.
+- f088825: `ISelect` drops its `loop` prop. Reka UI's `SelectContent` no longer takes `loop`, so the prop had been a no-op; arrow keys stop at the ends of the list either way.
+
 ## 1.1.0
 
 ### Minor Changes
