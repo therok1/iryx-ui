@@ -9,6 +9,8 @@ description: Install Iryx UI in a Vue 3 or Nuxt app, wire up Tailwind CSS v4, an
 
 Tailwind CSS v4 is required. Importing `theme.css` alongside it brings in the tokens and points Tailwind's scanner at the package.
 
+The order matters: `tailwindcss` first, then `theme.css`, then your own CSS. `theme.css` declares the tokens on `:root` and their dark values on `.dark`, so anything that overrides a token has to come after it — including `applyTheme`, which injects its own `:root` and `.dark` block at the end of `<head>` for exactly that reason. Dark mode is the `.dark` class on `<html>`; nothing else toggles it.
+
 ## Vue 3 with Vite
 
 ```ts

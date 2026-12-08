@@ -34,6 +34,8 @@ createApp(App).use(IryxUi).mount('#app')
 @import "iryx-ui/theme.css";
 ```
 
+Import order matters: `tailwindcss`, then `theme.css`, then your own CSS. `theme.css` declares the tokens on `:root` and their dark values on `.dark`, so any override must come after it. Dark mode is the `.dark` class on `<html>`.
+
 ### Nuxt
 
 ```ts
