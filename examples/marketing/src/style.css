@@ -1,21 +1,12 @@
 @import "tailwindcss";
 @import "../../../packages/iryx-ui/theme.css";
 
-/*
- * This example develops against the library *source* (see the vite alias), so
- * scan that for utility classes on top of theme.css's own scan of dist.
- * Copying the example out of the repo means dropping this line too.
- */
 @source "../../../packages/iryx-ui/src";
 
 :root {
   --iryx-font-sans: "Switzer", ui-sans-serif, system-ui, sans-serif;
 }
 
-/*
- * Stand-in for the product shot: the hero's own ruling over a soft wash, so an
- * empty frame still reads as part of the page rather than as a missing asset.
- */
 .shot {
   background-color: var(--iryx-muted);
   background-image:
@@ -24,11 +15,6 @@
   background-size: 48px 48px;
 }
 
-/*
- * The sign-in page re-anchors the hero's ground to its bottom-left corner,
- * where the brand half of the split screen is. Only the geometry changes —
- * the layers themselves come from IHero.
- */
 .panel-treatment .iryx-hero-aurora {
   inset: auto auto -30rem -26rem;
   width: 74rem;

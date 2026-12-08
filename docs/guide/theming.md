@@ -52,7 +52,7 @@ For a static re-brand, plain CSS is enough — the tokens are only variables:
 
 ## Radius
 
-`--iryx-radius` is `rounded-lg`, and the rest of Tailwind's radius scale is derived from it. Set it once and every corner in the app follows; `rounded-full` stays a pill.
+`--iryx-radius` is `rounded-lg`, and the rest of Tailwind's radius scale is derived from it. Set it once and every surface in the app follows — cards, menus, dialogs, badges, inputs' own container.
 
 ```css
 :root {
@@ -61,16 +61,27 @@ For a static re-brand, plain CSS is enough — the tokens are only variables:
 }
 ```
 
-`applyTheme` takes it too, alongside the colours or on its own:
+Controls are pills, which no radius scale can describe: a button's corner is half its height, not a step on the scale. They read `--iryx-control-radius`, a pill by default:
+
+```css
+:root {
+  /* square the controls off alongside everything else */
+  --iryx-control-radius: calc(var(--iryx-radius) * 0.75);
+}
+```
+
+Button, the field bases, toggle, pin input, tag chips, pill tabs, calendar days, the number input stepper, and the nav items in `ISidebar`, `ISiteHeader`, `IMenubar`, `IToolbar`, `IPagination` and `ITree` follow it. True circles — switch and slider thumbs, status dots, radio marks, `IAvatar`'s `circle` shape — stay round whatever both knobs say.
+
+`applyTheme` takes both, alongside the colours or on their own:
 
 ```ts
-applyTheme({ radius: '0' })
+applyTheme({ radius: '0', controlRadius: '0' })
 applyTheme({ radius: '1rem', light: { primary: 'oklch(0.65 0.2 145)' } })
 ```
 
 <Demo title="Set on a wrapper here, so only this box changes">
 <template #demo>
-<div class="w-full" :style="{ '--iryx-radius': radius }">
+<div class="w-full" :style="{ '--iryx-radius': radius, '--iryx-control-radius': `calc(${radius} * 0.75)` }">
 <div class="flex flex-wrap justify-center gap-2">
 <IButton v-for="value in ['0', '0.5rem', '1rem']" :key="value" :variant="radius === value ? 'solid' : 'outline'" size="sm" @click="radius = value">
 {{ value === '0' ? 'Square' : value }}
@@ -81,14 +92,15 @@ applyTheme({ radius: '1rem', light: { primary: 'oklch(0.65 0.2 145)' } })
 <IBadge>Badge</IBadge>
 <IInput placeholder="Input" class="w-40" />
 <IButton size="sm">Button</IButton>
-<IAvatar name="Rae Ellis" />
+<IAvatar name="Rae Ellis" shape="square" />
+<ISwitch default-value />
 </div>
 </ICard>
 </div>
 </template>
 
 ```vue
-<div :style="{ '--iryx-radius': radius }">
+<div :style="{ '--iryx-radius': radius, '--iryx-control-radius': `calc(${radius} * 0.75)` }">
   <!-- … -->
 </div>
 ```

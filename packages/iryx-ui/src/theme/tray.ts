@@ -6,7 +6,7 @@ export const traySlots = {
   header: 'flex flex-wrap items-center gap-2 px-3 py-2.5 text-sm font-medium whitespace-nowrap',
   icon: 'size-4 shrink-0 text-muted-foreground',
   actions: 'ml-auto flex flex-wrap items-center gap-2 max-sm:w-full',
-  body: 'flex flex-1 gap-1 [--iryx-card-radius:var(--radius-xl)] max-lg:flex-col [&>*]:rounded-xl [&>*]:shadow-none',
+  body: 'flex flex-1 gap-1 [--iryx-card-radius:calc(var(--iryx-radius)*1.5)] max-lg:flex-col [&>*]:rounded-xl [&>*]:shadow-none',
 }
 
 export const trayTheme = tv({ slots: traySlots })

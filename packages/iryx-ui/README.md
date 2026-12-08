@@ -121,6 +121,19 @@ them on Vue's `GlobalComponents`; a project that never imports it is untouched.
 <IDialog unstyled />
 ```
 
+## Radius
+
+Two knobs. `--iryx-radius` is `rounded-lg`, with the rest of the scale derived from it, so one line squares off or softens every surface. Pill-shaped controls — button, the field bases, toggle, pill tabs, nav items — read `--iryx-control-radius`, a pill by default; true circles stay round under both.
+
+```css
+:root {
+  --iryx-radius: 0;
+  --iryx-control-radius: 0;
+}
+```
+
+`applyTheme({ radius, controlRadius })` sets the same pair at runtime.
+
 ## TypeScript
 
 The plugin registers every component under the `I` prefix, and the package declares

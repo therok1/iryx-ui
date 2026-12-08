@@ -12,10 +12,10 @@ export const tabsTheme = tv({
   variants: {
     variant: {
       solid: {
-        frame: 'rounded-full bg-muted',
+        frame: 'rounded-control bg-muted',
         list: 'p-1',
-        indicator: 'inset-y-1 rounded-full bg-background shadow-sm',
-        trigger: 'rounded-full px-3 py-1.5 text-muted-foreground data-[state=active]:text-foreground',
+        indicator: 'inset-y-1 rounded-control bg-background shadow-sm',
+        trigger: 'rounded-control px-3 py-1.5 text-muted-foreground data-[state=active]:text-foreground',
       },
       line: {
         frame: 'border-b border-border',

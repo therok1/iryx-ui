@@ -55,7 +55,7 @@ describe('global unstyled config', () => {
       props: { unstyled: false },
       global: { provide: { [iryxUiConfigKey as symbol]: { unstyled: true } } },
     })
-    expect(wrapper.attributes('class')).toContain('rounded-full')
+    expect(wrapper.attributes('class')).toContain('rounded-control')
   })
   it('keeps the plugin config under IApp', () => {
     const wrapper = mount(App, {

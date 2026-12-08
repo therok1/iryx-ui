@@ -26,7 +26,7 @@ function tokensIn(source: string): string[] {
  * do not change between light and dark, so redeclaring them under `.dark` would
  * be noise that every future theme has to keep in sync for no benefit.
  */
-const modeAgnosticTokens = ['--iryx-font-sans', '--iryx-radius']
+const modeAgnosticTokens = ['--iryx-font-sans', '--iryx-radius', '--iryx-control-radius']
 
 /**
  * A token is only usable if it is declared for both modes and exposed to
@@ -110,6 +110,12 @@ describe('applyTheme', () => {
     const style = document.getElementById('iryx-ui-theme')!
     expect(style.textContent).toContain('--iryx-radius: 0;')
     expect(style.textContent!.match(/--iryx-radius/g)).toHaveLength(1)
+  })
+
+  it('sets the control radius alongside the radius', () => {
+    applyTheme({ radius: '0', controlRadius: '0' })
+    const style = document.getElementById('iryx-ui-theme')!
+    expect(style.textContent).toContain('--iryx-control-radius: 0;')
   })
 
   it('clearTheme removes the override stylesheet', () => {

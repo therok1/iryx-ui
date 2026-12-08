@@ -5,7 +5,7 @@ export const tagsInputTheme = tv({
   // Root grows to several rows, so 2xl (about half a row) instead of a pill.
   slots: {
     root: `flex flex-wrap items-center ${fieldBase} h-auto cursor-text rounded-2xl focus-within:ring-2 focus-within:ring-primary/50`,
-    tag: 'inline-flex shrink-0 items-center rounded-full border border-border bg-background font-medium whitespace-nowrap text-foreground data-[state=active]:border-primary data-[state=active]:bg-accent',
+    tag: 'inline-flex shrink-0 items-center rounded-control border border-border bg-background font-medium whitespace-nowrap text-foreground data-[state=active]:border-primary data-[state=active]:bg-accent',
     tagText: 'truncate',
     tagDelete: 'flex shrink-0 items-center rounded-full text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:text-danger focus-visible:ring-2 focus-visible:ring-primary/50',
     input: 'min-w-24 flex-1 bg-transparent text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed',

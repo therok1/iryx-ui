@@ -48,6 +48,12 @@ export interface Theme {
    * corners do not change between light and dark.
    */
   radius?: string
+  /**
+   * Corner radius for pill-shaped controls — button, the field bases,
+   * toggle, tabs, nav items. Defaults to a pill; set it to square the
+   * controls off without flattening the circles.
+   */
+  controlRadius?: string
 }
 
 const TOKEN_VARS: Record<keyof ThemeColors, string> = {
@@ -87,7 +93,7 @@ const TOKEN_VARS: Record<keyof ThemeColors, string> = {
 
 /**
  * Built-in theme presets. Each swaps only the brand primary (solid colour +
- * gradient stops); neutral surfaces stay on the shadcn-style palette from
+ * gradient stops); neutral surfaces stay on the zinc-based palette from
  * theme.css, so every theme shares the same chrome.
  */
 export const themes = {
@@ -142,13 +148,14 @@ export function applyTheme(theme: Theme | ThemePresetName): void {
     return
   const resolved: Theme = typeof theme === 'string' ? themes[theme] : theme
   const radius = resolved.radius == null ? '' : `--iryx-radius: ${resolved.radius}; `
+  const controlRadius = resolved.controlRadius == null ? '' : `--iryx-control-radius: ${resolved.controlRadius}; `
   let style = document.getElementById(STYLE_ID) as HTMLStyleElement | null
   if (!style) {
     style = document.createElement('style')
     style.id = STYLE_ID
     document.head.appendChild(style)
   }
-  style.textContent = `:root { ${radius}${declarations(resolved.light ?? {})} }\n.dark { ${declarations(resolved.dark ?? {})} }`
+  style.textContent = `:root { ${radius}${controlRadius}${declarations(resolved.light ?? {})} }\n.dark { ${declarations(resolved.dark ?? {})} }`
 }
 
 /** Remove a theme applied with {@link applyTheme}, restoring theme.css defaults. */

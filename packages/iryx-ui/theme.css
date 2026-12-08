@@ -1,19 +1,3 @@
-/*
- * Iryx UI — Tailwind CSS v4 theme entry.
- *
- * Usage (in your app's main CSS, after Tailwind itself):
- *
- *   @import "tailwindcss";
- *   @import "iryx-ui/theme.css";
- *
- * The @source directive lets your Tailwind build scan Iryx UI's published
- * files for utility classes.
- *
- * Tokens are plain CSS variables, so they can be changed at runtime:
- * override them in your own `:root` / `.dark` blocks, or call
- * `applyTheme()` from JS. Dark mode is class-based — add `.dark` to <html>
- * (the `useAppearance()` composable does this for you).
- */
 @source "./dist";
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -21,29 +5,13 @@
 :root {
   color-scheme: light;
 
-  /*
-   * Typeface. The library ships no webfont — that would put font files, a
-   * licence and a network request in every consumer's bundle whether they
-   * wanted them or not. Point this at your own family instead:
-   *
-   *   :root { --iryx-font-sans: "Instrument Sans", sans-serif; }
-   */
   --iryx-font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
 
-  /*
-   * Corner radius. One knob for the whole scale: this is `rounded-lg`, and
-   * every other step is derived from it, so an app squares itself off or
-   * rounds itself up in a line:
-   *
-   *   :root { --iryx-radius: 0; }
-   *
-   * `rounded-full` is left alone — a pill is a shape, not a radius.
-   */
   --iryx-radius: 0.5rem;
 
-  /* Neutral surfaces — shadcn/ui "zinc" palette. */
+  --iryx-control-radius: calc(infinity * 1px);
+
   --iryx-background: oklch(1 0 0);
-  /* Behind IAppShell's content card. */
   --iryx-canvas: oklch(0.967 0.001 286.375);
   --iryx-foreground: oklch(0.145 0 0);
   --iryx-accent: oklch(0.97 0 0);
@@ -51,27 +19,11 @@
   --iryx-muted: oklch(0.97 0 0);
   --iryx-muted-foreground: oklch(0.556 0 0);
   --iryx-border: oklch(0.94 0 0);
-  /*
-   * Fill for controls that read as recessed — the fields and the outline
-   * button. Its own token rather than `--iryx-muted`, since how raised a
-   * control looks is a separate decision from how a muted surface reads.
-   *
-   * Flat in light and raised in dark, which is where the lift is legible;
-   * shadcn does the same with `bg-transparent dark:bg-input/30`. Expressed as
-   * two token values rather than a `dark:` variant, so components never carry
-   * mode-specific classes.
-   */
   --iryx-input: oklch(1 0 0);
-  /* Brand primary — kept as a violet gradient. */
   --iryx-primary: oklch(0.59 0.2 277.19);
   --iryx-primary-foreground: oklch(0.985 0.005 248);
   --iryx-primary-from: oklch(0.59 0.2 277.19);
   --iryx-primary-to: oklch(0.51 0.23 276.99);
-  /*
-   * Status colours. Each has five roles: the solid fill, text on that fill,
-   * a tinted surface, text on that surface, and a border. Components reference
-   * these instead of raw palette classes, so a theme can restyle them.
-   */
   --iryx-success: oklch(0.596 0.145 163.225);
   --iryx-success-foreground: oklch(1 0 0);
   --iryx-success-muted: oklch(0.979 0.021 166.113);
@@ -93,21 +45,6 @@
   --iryx-info-muted-foreground: oklch(0.488 0.243 264.376);
   --iryx-info-border: oklch(0.882 0.059 254.128);
 
-  /*
-   * Categorical chart series. Identity only — which series a mark belongs to,
-   * never how large it is. Assign in order and never cycle: a ninth series
-   * folds into "Other" or becomes small multiples, because a generated ninth
-   * hue cannot be checked for the separation the first eight were chosen for.
-   *
-   * Status colours are deliberately NOT reused here. A series that happens to
-   * be slot 4 must never be mistaken for a warning.
-   *
-   * These steps are not eyeballed. They clear the lightness band, a chroma
-   * floor of 0.10, protanopia/deuteranopia separation and contrast against the
-   * surface, verified with the dataviz validator. Dark has its own steps,
-   * validated against the dark surface — not an automatic flip. Re-run the
-   * validator before changing any of them.
-   */
   --iryx-chart-1: oklch(0.59 0.2 277);
   --iryx-chart-2: oklch(0.68 0.17 50);
   --iryx-chart-3: oklch(0.62 0.13 175);
@@ -121,7 +58,6 @@
 .dark {
   color-scheme: dark;
 
-  /* Neutral surfaces — shadcn/ui "zinc" palette. */
   --iryx-background: oklch(0.145 0 0);
   --iryx-canvas: oklch(0.1 0 0);
   --iryx-foreground: oklch(0.985 0 0);
@@ -130,14 +66,11 @@
   --iryx-muted: oklch(0.269 0 0);
   --iryx-muted-foreground: oklch(0.708 0 0);
   --iryx-border: oklch(1 0 0 / 7%);
-  /* Lifted just off the background — `--iryx-muted` reads as a panel here. */
   --iryx-input: oklch(0.205 0 0);
-  /* Brand primary — kept as a violet gradient. */
   --iryx-primary: oklch(0.62 0.22 293);
   --iryx-primary-foreground: oklch(0.985 0.005 248);
   --iryx-primary-from: oklch(0.62 0.22 293);
   --iryx-primary-to: oklch(0.54 0.24 293);
-  /* Status colours — lighter fills, deep tinted surfaces. */
   --iryx-success: oklch(0.696 0.17 162.48);
   --iryx-success-foreground: oklch(0.262 0.051 172.552);
   --iryx-success-muted: oklch(0.262 0.051 172.552);
@@ -159,7 +92,6 @@
   --iryx-info-muted-foreground: oklch(0.809 0.105 251.813);
   --iryx-info-border: oklch(0.379 0.146 265.522);
 
-  /* Chart series — their own steps, validated against the dark surface. */
   --iryx-chart-1: oklch(0.62 0.19 277);
   --iryx-chart-2: oklch(0.66 0.16 50);
   --iryx-chart-3: oklch(0.62 0.13 175);
@@ -172,12 +104,6 @@
 
 @theme inline {
   --font-sans: var(--iryx-font-sans);
-  /*
-   * Tailwind's own radius scale, rebuilt as multiples of the base. At the
-   * default `0.5rem` every step comes out at exactly the value Tailwind ships,
-   * so nothing moves until someone changes the knob — and `0` squares the app
-   * off completely, which offsets from the base cannot do.
-   */
   --radius: calc(var(--iryx-radius) * 0.5);
   --radius-xs: calc(var(--iryx-radius) * 0.25);
   --radius-sm: calc(var(--iryx-radius) * 0.5);
@@ -186,6 +112,7 @@
   --radius-xl: calc(var(--iryx-radius) * 1.5);
   --radius-2xl: calc(var(--iryx-radius) * 2);
   --radius-3xl: calc(var(--iryx-radius) * 3);
+  --radius-control: var(--iryx-control-radius);
   --color-background: var(--iryx-background);
   --color-canvas: var(--iryx-canvas);
   --color-foreground: var(--iryx-foreground);
@@ -233,10 +160,6 @@
   --animate-dialog-in: dialog-in 150ms ease-out;
   --animate-dialog-out: dialog-out 150ms ease-in;
   --animate-toast-in: toast-in 150ms ease-out;
-  /*
-   * One easing for every drawer transition, enter/exit and drag-release alike,
-   * so a panel that is let go mid-swipe finishes the way it would have opened.
-   */
   --iryx-drawer-ease: cubic-bezier(0.32, 0.72, 0, 1);
   --animate-drawer-in-right: drawer-in-right 300ms var(--iryx-drawer-ease);
   --animate-drawer-out-right: drawer-out-right 300ms var(--iryx-drawer-ease);
@@ -246,36 +169,10 @@
   --animate-drawer-out-top: drawer-out-top 300ms var(--iryx-drawer-ease);
   --animate-drawer-in-bottom: drawer-in-bottom 300ms var(--iryx-drawer-ease);
   --animate-drawer-out-bottom: drawer-out-bottom 300ms var(--iryx-drawer-ease);
-  /*
-   * Collapsible unroll. Same curve as the drawer, under its own name: it
-   * decelerates hard at the end, so the panel settles instead of stopping.
-   * Closing is quicker than opening — a slow exit reads as lag.
-   */
   --iryx-collapsible-ease: cubic-bezier(0.32, 0.72, 0, 1);
   --animate-collapsible-down: collapsible-down 240ms var(--iryx-collapsible-ease);
   --animate-collapsible-up: collapsible-up 180ms var(--iryx-collapsible-ease);
-  /*
-   * An accordion closes at the speed it opens, unlike a lone collapsible.
-   * Its panels move in pairs — one shutting while its sibling unrolls — and a
-   * quicker close finishes first, so the page is briefly shorter than either
-   * end state and everything below rides up a few pixels and drops back.
-   * Matched durations sum to a smooth interpolation between the two states.
-   */
   --animate-accordion-up: collapsible-up 240ms var(--iryx-collapsible-ease);
-  /*
-   * The rows lift and fade as two animations, not one keyframe set, because
-   * they want different curves. On the shared emphasized ease the opacity is
-   * already at ~1 within a couple of frames — the fade is technically there and
-   * perceptually absent. Its own ease-out, held back briefly so the panel has
-   * started moving first, is what makes it read.
-   *
-   * The fade finishes well before the lift on purpose: the rows are legible for
-   * the back half of the unroll, so the motion settles rather than the content
-   * still arriving as it stops.
-   *
-   * `both` matters: the fade is delayed, and without it the rows would paint at
-   * full opacity for those first 40ms and then start fading in from visible.
-   */
   --animate-collapsible-content-in:
     collapsible-lift-in 260ms var(--iryx-collapsible-ease),
     collapsible-fade-in 220ms 40ms ease-out both;
@@ -283,7 +180,6 @@
     collapsible-fade-out 140ms ease-in both;
 }
 
-/* Indeterminate Progress: slide a short bar back and forth across the track. */
 @keyframes progress-indeterminate {
   0% {
     transform: translateX(-100%);
@@ -305,12 +201,6 @@
   }
 }
 
-/*
- * Dialog enter/exit. Centring uses Tailwind's `translate` property, which is
- * applied independently of `transform` — so these keyframes must only touch
- * scale. Adding a translate here would compose with the centring one and slide
- * the dialog in from the top-left.
- */
 @keyframes dialog-in {
   from {
     opacity: 0;
@@ -325,18 +215,6 @@
   }
 }
 
-/*
- * Collapsible open/close.
- *
- * `height: auto` is not tweenable, so Reka measures the panel and publishes it
- * as --reka-collapsible-content-height; these keyframes animate to that.
- *
- * The height animation has to own the element Reka sets the variable on, and
- * that element must carry no margin, padding or border of its own — margin is
- * not part of the animated height, so it would survive the close as a visible
- * gap under a panel that is supposedly shut. The indent, rule and row spacing
- * live on an inner wrapper instead.
- */
 @keyframes collapsible-down {
   from {
     height: 0;
@@ -355,12 +233,6 @@
   }
 }
 
-/*
- * The rows lift into place while the panel unrolls, so they arrive under their
- * own steam rather than being uncovered by a moving mask. This animates the
- * independent `translate` property, not `transform`, so it cannot compose with
- * a transform an app puts on the same element.
- */
 @keyframes collapsible-lift-in {
   from {
     translate: 0 -0.5rem;
@@ -386,19 +258,6 @@
   }
 }
 
-/*
- * Drawer enter/exit, one pair per edge.
- *
- * These animate the independent `translate` property, NOT `transform` — the
- * exact opposite of the dialog's constraint, and for the same underlying
- * reason. Reka's drawer follows the finger by writing `transform` from
- * `--drawer-swipe-movement-*` (see `.iryx-drawer` below), so a keyframe on
- * `transform` would clobber the drag offset and the panel would refuse to
- * move under the pointer. `translate` composes with it instead.
- *
- * The slide is the whole animation — fading a panel that is already moving
- * reads as two effects fighting.
- */
 @keyframes drawer-in-right {
   from {
     translate: 100% 0;
@@ -447,30 +306,13 @@
   }
 }
 
-/*
- * Sidebar submenu indent.
- *
- * Two alignments have to hold at once, and both are derived from the parent
- * row's icon column rather than chosen:
- *
- * - the rule sits on the centre of the parent's icon, so it reads as descending
- *   from that row instead of floating between columns;
- * - a child's label lands in the same column as its parent's label, so the
- *   submenu reads as one list rather than a slightly shifted copy of one.
- *
- * Picked by hand these land a few pixels out, which is worse than either a
- * clean alignment or an obvious indent — it just looks like a mistake. Doing
- * it as arithmetic keeps the two in step if the row metrics ever change.
- */
 @layer components {
   .iryx-sidebar-submenu {
-    /* Mirrors the row: `size-4` icon, `gap-3` to the label, `px-2` inset. */
     --iryx-sidebar-icon: --spacing(4);
     --iryx-sidebar-gap: --spacing(3);
     --iryx-sidebar-inset: --spacing(2);
 
     margin-left: calc(var(--iryx-sidebar-inset) + var(--iryx-sidebar-icon) / 2);
-    /* The child row contributes its own `px-2`, so that comes back off here. */
     padding-left: calc(
       var(--iryx-sidebar-icon) / 2 + var(--iryx-sidebar-gap) - 1px -
         var(--iryx-sidebar-inset)
@@ -478,18 +320,6 @@
   }
 }
 
-/*
- * Drawer drag plumbing.
- *
- * This is plain CSS rather than Tailwind utilities because it is variable
- * arithmetic keyed on an attribute Reka sets at runtime — there is no class
- * name to generate. Reka writes the live drag offset into
- * `--drawer-swipe-movement-x/y` and the resting snap position into
- * `--drawer-snap-point-offset`; both act on the swipe axis, so they add.
- *
- * `[data-swiping]` kills the transition while a finger is down, or the panel
- * lags behind the pointer by a whole easing curve.
- */
 @layer components {
   .iryx-drawer {
     transition: transform 300ms var(--iryx-drawer-ease);
@@ -518,21 +348,6 @@
   }
 }
 
-
-/*
- * `ITable`'s refresh indicator — an indeterminate bar running along the rule
- * between the header and the first row, which is where a table conventionally
- * reports progress. Shown on every load after the first; the initial load has
- * no rows yet and uses skeletons instead.
- *
- * Plain CSS rather than utilities for the same reason as the drawer's drag
- * plumbing: it is a keyframed `background-position` on a pseudo-element, and
- * there is no class name for Tailwind to generate.
- *
- * `position: relative` on `<thead>` is what anchors the bar to the header's own
- * box, so it lands on the divider at any header height and follows the table
- * when it scrolls sideways.
- */
 @layer components {
   .iryx-table-loading {
     position: relative;
@@ -542,7 +357,6 @@
     content: "";
     position: absolute;
     inset-inline: 0;
-    /* Sits on the header's 1px bottom rule rather than below it. */
     bottom: -1px;
     height: 2px;
     background-image: linear-gradient(
@@ -566,11 +380,6 @@
     }
   }
 
-  /*
-   * `animation: none` is safe here, unlike on the dialog and drawer: nothing
-   * waits on `animationend`, so removing the animation cannot strand a Presence
-   * unmount. A steady rule still reports "busy" without the motion.
-   */
   @media (prefers-reduced-motion: reduce) {
     .iryx-table-loading::after {
       animation: none !important;
@@ -580,26 +389,6 @@
   }
 }
 
-/*
- * Reduced motion.
- *
- * A reader who has asked their OS to reduce motion has asked for it once, for
- * everything — so this is a blanket rule rather than a per-component prop.
- * It lives in `theme.css`, which an app opts into by importing, and it takes
- * effect only under that explicit preference.
- *
- * **Near-zero durations, never `animation: none`.** Reka's `Presence` unmounts
- * a dialog, drawer, popover or toast when its exit animation raises
- * `animationend`. Remove the animation outright and that event never fires, so
- * the element stays mounted forever and the overlay can never be closed twice.
- * `0.01ms` finishes imperceptibly *and* still fires the event.
- *
- * `animation-iteration-count: 1` stops an infinite loop from repainting
- * forever at 0.01ms a cycle. The two loaders that rely on looping are handled
- * below, because "run once instantly" would park them where their last
- * keyframe leaves them — which for the indeterminate progress bar is off the
- * end of its own track.
- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -612,15 +401,6 @@
     scroll-behavior: auto !important;
   }
 
-  /*
-   * The indeterminate progress bar travels from -100% to 300%, so running it
-   * once and stopping leaves the indicator outside the track and the component
-   * reads as empty. Parked at the start instead: a short static bar still says
-   * "working, length unknown", which is the whole message.
-   *
-   * Safe to remove outright — unlike the overlays above, nothing is waiting on
-   * `animationend` here.
-   */
   .iryx-progress-indeterminate {
     animation: none !important;
     transform: none !important;
@@ -651,25 +431,12 @@
   }
 }
 
-/*
- * IHero's ground. Two layers that compose: a ruled grid for structure, and a
- * moving wash of the brand hue behind it. Both sit inside the hero and scroll
- * away with it, so neither is a page background.
- *
- * These are plain classes rather than utilities because the effect is built
- * from pseudo-elements, masks and keyframes — none of which a class list on an
- * element can express.
- */
 .iryx-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
 
-/*
- * `--iryx-border` is the token component borders already use, so the ruling
- * follows light and dark without a second rule.
- */
 .iryx-hero-grid {
   position: absolute;
   inset: -4rem 0 -3rem;
@@ -680,31 +447,18 @@
     linear-gradient(to bottom, var(--iryx-border) 1px, transparent 1px);
   background-size: 72px 72px;
   opacity: 0.5;
-  /* Fades in every direction from the middle, so it ends rather than stops. */
   mask-image: radial-gradient(80% 90% at 50% 25%, black 0%, black 30%, transparent 76%);
 }
 
-/*
- * The `aurora` backdrop: two counter-rotating conic sweeps, blurred.
- *
- * Conic rather than radial because a radial glow has no direction — it sits
- * there. A sweep turns, so the colour arrives and leaves, which is what makes
- * it read as motion at a speed nobody has to watch.
- */
 .iryx-hero-aurora {
   position: absolute;
   inset: -18rem 0 auto;
   height: 52rem;
   z-index: -20;
   pointer-events: none;
-  /* Elliptical fade, so the light has no edge of its own anywhere. */
   mask-image: radial-gradient(60% 55% at 50% 45%, black 0%, black 35%, transparent 78%);
 }
 
-/*
- * Blur plus opacity, never a `filter` on something masked: `filter` applies
- * before `mask`, so a blurred masked shape comes back with a hard edge.
- */
 .iryx-hero-aurora::before,
 .iryx-hero-aurora::after {
   content: "";
@@ -750,11 +504,6 @@
   to { transform: rotate(1turn); }
 }
 
-/*
- * The wash is barely there in light. It reads as light in a room, and a room
- * that is already white has nothing left to light — at the dark appearance's
- * strength the same gradient is a stain on the paper rather than a glow.
- */
 :root:not(.dark) .iryx-hero-aurora::before {
   opacity: 0.1;
 }
@@ -763,14 +512,12 @@
   opacity: 0.07;
 }
 
-/* The `bloom` backdrop: the same hue held still, as two drifting blobs. */
 .iryx-hero-bloom {
   position: absolute;
   inset: -8rem 0 auto;
   height: 40rem;
   z-index: -20;
   pointer-events: none;
-  /* Faded out at the foot, or the hero's own clip cuts the glow off flat. */
   mask-image: linear-gradient(to bottom, black 45%, transparent 92%);
 }
 
@@ -803,7 +550,6 @@
   animation: iryx-hero-drift-b 19s ease-in-out infinite alternate;
 }
 
-/* Transform only — a blur this size repainted per frame would cost real time. */
 @keyframes iryx-hero-drift-a {
   from { transform: translate3d(0, 0, 0) scale(1); }
   to { transform: translate3d(6rem, 2rem, 0) scale(1.15); }

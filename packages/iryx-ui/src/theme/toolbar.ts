@@ -2,7 +2,7 @@ import { tv } from 'tailwind-variants'
 
 export const toolbarTheme = tv({
   slots: {
-    root: 'flex items-center gap-1 rounded-full border border-border bg-background p-1',
+    root: 'flex items-center gap-1 rounded-control border border-border bg-background p-1',
     separator: 'shrink-0 bg-border',
   },
   variants: {
