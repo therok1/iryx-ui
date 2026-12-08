@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants'
+import { tv } from './tv'
 
 export const timelineTheme = tv({
   // Markers are nudged down by half the difference between the first line's

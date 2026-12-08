@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants'
+import { tv } from './tv'
 
 // Inner radius = tray radius − padding, so children get xl; the variable reaches cards nested in a grid too.
 export const traySlots = {

@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants'
+import { tv } from './tv'
 
 export const buttonGroupTheme = tv({
   base: 'isolate inline-flex [&>*]:relative [&>*:focus-visible]:z-10 [&>*:hover]:z-10',

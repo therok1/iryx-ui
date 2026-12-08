@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants'
+import { tv } from './tv'
 
 export const toggleTheme = tv({
   base: 'inline-flex shrink-0 items-center justify-center gap-2 rounded-control border border-border bg-input font-medium whitespace-nowrap text-foreground transition-[color,background-color,border-color,box-shadow,opacity] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0',

@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import { applyTheme, clearTheme, progressTheme, themes, useAppearance } from '../src'
+import { applyTheme, buttonTheme, clearTheme, comboboxTheme, progressTheme, tagsInputTheme, textareaTheme, themes, useAppearance } from '../src'
 
 // Resolved from the package root: under happy-dom `import.meta.url` is an
 // http URL, so it can't be turned into a file path.
@@ -250,5 +250,24 @@ describe('appearance switch guard', () => {
 
     expect(guard).toBeDefined()
     expect(guard).not.toContain('animation:none')
+  })
+})
+
+/*
+ * tailwind-merge only knows its own radius scale, so `rounded-control` has to
+ * be registered with it. Unregistered it survives every override and the
+ * multi-row fields come out as pills.
+ */
+describe('rounded-control merging', () => {
+  it('loses to a radius set later in the same class list', () => {
+    expect(tagsInputTheme().root()).toContain('rounded-2xl')
+    expect(tagsInputTheme().root()).not.toContain('rounded-control')
+    expect(textareaTheme()).toContain('rounded-xl')
+    expect(textareaTheme()).not.toContain('rounded-control')
+    expect(comboboxTheme({ chips: true }).anchor()).not.toContain('rounded-control')
+  })
+
+  it('loses to a consumer class too', () => {
+    expect(buttonTheme({ class: 'rounded-md' })).not.toContain('rounded-control')
   })
 })

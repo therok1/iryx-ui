@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants'
+import { tv } from './tv'
 import { fieldBase } from './input'
 
 export const signaturePadTheme = tv({

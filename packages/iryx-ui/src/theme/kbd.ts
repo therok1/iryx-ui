@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants'
+import { tv } from './tv'
 
 /*
  * The chip takes its colour from `currentColor`, so a key inherits whatever it

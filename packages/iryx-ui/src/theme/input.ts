@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants'
+import { tv } from './tv'
 
 /** Shared field chrome for Input, Textarea and the Select trigger. */
 export const fieldBase
