@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import { applyTheme, buttonTheme, clearTheme, comboboxTheme, progressTheme, tagsInputTheme, textareaTheme, themes, useAppearance } from '../src'
+import { applyTheme, buttonTheme, drawerTheme, clearTheme, comboboxTheme, progressTheme, tagsInputTheme, textareaTheme, themes, useAppearance } from '../src'
 
 // Resolved from the package root: under happy-dom `import.meta.url` is an
 // http URL, so it can't be turned into a file path.
@@ -269,5 +269,13 @@ describe('rounded-control merging', () => {
 
   it('loses to a consumer class too', () => {
     expect(buttonTheme({ class: 'rounded-md' })).not.toContain('rounded-control')
+  })
+
+  it('lets a consumer replace a custom keyframe animation', () => {
+    const content = drawerTheme({ side: 'right' }).content({ class: 'data-[state=open]:animate-none' })
+    expect(content).toContain('data-[state=open]:animate-none')
+    expect(content).not.toContain('animate-drawer-in-right')
+    // A different state is a different group: the exit animation survives.
+    expect(content).toContain('data-[state=closed]:animate-drawer-out-right')
   })
 })

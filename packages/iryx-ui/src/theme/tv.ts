@@ -11,9 +11,19 @@ const corners = ['', '-s', '-e', '-t', '-r', '-b', '-l', '-ss', '-se', '-ee', '-
 export const tv = createTV({
   twMergeConfig: {
     extend: {
-      classGroups: Object.fromEntries(
-        corners.map(corner => [`rounded${corner}`, [{ [`rounded${corner}`]: ['control'] }]]),
-      ),
+      classGroups: {
+        ...Object.fromEntries(
+          corners.map(corner => [`rounded${corner}`, [{ [`rounded${corner}`]: ['control'] }]]),
+        ),
+        /**
+         * Same trap for the dozen `--animate-*` keyframes in theme.css. One
+         * element only ever runs one of them, so rather than listing the names
+         * here and keeping them in step with the CSS, every `animate-*` is one
+         * group — modifiers still separate, so the open and closed animations
+         * on a slot do not fight.
+         */
+        animate: [{ animate: [() => true] }],
+      },
     },
   },
 })
