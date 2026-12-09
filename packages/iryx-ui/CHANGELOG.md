@@ -1,5 +1,11 @@
 # iryx-ui
 
+## 1.2.3
+
+### Patch Changes
+
+- fa85efe: Split buttons: tighter spacing between the label and a trailing menu trigger in `IButtonGroup`. `IButton` sets `data-square` when square.
+
 ## 1.2.2
 
 ### Patch Changes
