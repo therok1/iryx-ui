@@ -5,7 +5,8 @@ export const buttonGroupTheme = tv({
   variants: {
     // Pill ends turn a stack into a capsule; soften to 2xl.
     orientation: {
-      horizontal: '[&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none',
+      // A trailing square is a split-button menu: tuck it against the label.
+      horizontal: '[&>*:has(+[data-square]:last-child)]:pr-2.5 [&>*:not(:first-child)]:-ml-px [&>*:not(:first-child)]:rounded-l-none [&>*:not(:last-child)]:rounded-r-none [&>[data-square]:last-child:not(:first-child)]:w-auto [&>[data-square]:last-child:not(:first-child)]:pr-2.5 [&>[data-square]:last-child:not(:first-child)]:pl-1.5',
       vertical: 'flex-col [&>*]:rounded-2xl [&>*:not(:first-child)]:-mt-px [&>*:not(:first-child)]:rounded-t-none [&>*:not(:last-child)]:rounded-b-none',
     },
     block: {

@@ -63,7 +63,7 @@ const classes = computed(() => {
 <template>
   <Primitive
     :as="props.as" :as-child="props.asChild" :type="props.as === 'button' ? props.type : undefined"
-    :disabled="props.disabled || props.loading || undefined" :class="classes"
+    :disabled="props.disabled || props.loading || undefined" :data-square="props.square || undefined" :class="classes"
   >
     <!-- The spinner renders ahead of the slot, so it marks itself as leading. -->
     <Icon v-if="props.loading" :icon="Loading03Icon" data-icon="inline-start" class="animate-spin" />
