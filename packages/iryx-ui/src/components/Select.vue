@@ -117,6 +117,15 @@ const options = computed<SelectItemOption[]>(() => (props.items ?? []).flatMap(i
   isGroup(item) ? item.items.map(toOption) : [toOption(item)],
 ))
 
+// Look the label up in the current `items`: Reka's own label is captured when an
+// option mounts, so it goes stale when `items` change while the menu is closed.
+function labelFor(value: unknown, fallback: string[]): string {
+  const values = Array.isArray(value) ? value : value == null || value === '' ? [] : [value]
+  return values
+    .map((v, i) => options.value.find(o => o.value === v)?.label ?? fallback[i] ?? String(v))
+    .join(', ')
+}
+
 const field = useFormField()
 const triggerId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
@@ -162,7 +171,11 @@ const groupLabelClass = computed(() =>
       v-bind="$attrs"
       :class="triggerClass"
     >
-      <SelectValue class="truncate" :placeholder="props.placeholder" />
+      <SelectValue v-slot="{ modelValue, selectedLabel }" class="truncate" :placeholder="props.placeholder">
+        <slot name="value" :model-value="modelValue" :label="labelFor(modelValue, selectedLabel)">
+          {{ labelFor(modelValue, selectedLabel) || props.placeholder }}
+        </slot>
+      </SelectValue>
       <SelectIcon as-child>
         <Icon :icon="ArrowDown01Icon" />
       </SelectIcon>

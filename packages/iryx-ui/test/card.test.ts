@@ -15,6 +15,12 @@ describe('card', () => {
     expect(wrapper.element.children).toHaveLength(1)
   })
 
+  it('renders the title at the given heading level', () => {
+    const wrapper = mount(Card, { props: { title: 'Totals', level: 2 } })
+    expect(wrapper.find('h2').text()).toBe('Totals')
+    expect(wrapper.find('h3').exists()).toBe(false)
+  })
+
   it('renders title and description in the header', () => {
     const wrapper = mount(Card, { props: { title: 'Invoice', description: 'Draft' } })
     expect(wrapper.get('h3').text()).toBe('Invoice')

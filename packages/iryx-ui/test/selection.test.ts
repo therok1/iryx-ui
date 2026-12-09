@@ -34,6 +34,17 @@ describe('select', () => {
     expect(wrapper.text()).toContain('Two')
   })
 
+  it('relabels the trigger when items change while closed', async () => {
+    const wrapper = mount(Select, {
+      props: { items: [{ label: 'Monthly', value: 'm' }], modelValue: 'm' },
+      attachTo: document.body,
+    })
+    await nextTick()
+    expect(wrapper.text()).toContain('Monthly')
+    await wrapper.setProps({ items: [{ label: 'Mesečno', value: 'm' }] })
+    expect(wrapper.text()).toContain('Mesečno')
+  })
+
   it('renders options when open, expanding string items', async () => {
     mount(Select, {
       props: {

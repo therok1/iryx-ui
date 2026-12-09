@@ -15,6 +15,8 @@ export interface CardProps {
   padding?: 'none' | 'sm' | 'md' | 'lg'
   /** Heading text. Rendered in the header alongside `description`. */
   title?: string
+  /** Heading level for the title, so it follows the page's outline. */
+  level?: 2 | 3 | 4 | 5 | 6
   /** Secondary text under the title. */
   description?: string
   /** Skip built-in classes; you take over styling entirely. */
@@ -33,6 +35,7 @@ export interface CardProps {
 
 const props = withDefaults(defineProps<CardProps>(), {
   as: 'div',
+  level: 3,
   unstyled: undefined,
 })
 
@@ -74,11 +77,11 @@ const footerClass = computed(() =>
   <Primitive :as="props.as" :as-child="props.asChild" :class="rootClass">
     <div v-if="hasHeader" :class="headerClass">
       <slot name="header">
-        <h3 v-if="props.title || $slots.title" :class="titleClass">
+        <component :is="`h${props.level}`" v-if="props.title || $slots.title" :class="titleClass">
           <slot name="title">
             {{ props.title }}
           </slot>
-        </h3>
+        </component>
         <p v-if="props.description || $slots.description" :class="descriptionClass">
           <slot name="description">
             {{ props.description }}

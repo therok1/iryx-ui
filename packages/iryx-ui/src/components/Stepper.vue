@@ -103,7 +103,8 @@ const rootClass = computed(() =>
         </StepperIndicator>
 
         <span :class="slotClass('content')">
-          <StepperTitle :class="slotClass('title')">
+          <!-- A step title labels a button, so it is not a section heading. -->
+          <StepperTitle as="span" :class="slotClass('title')">
             {{ item.title }}
           </StepperTitle>
           <StepperDescription v-if="item.description" :class="slotClass('description')">
