@@ -21,7 +21,7 @@ export const appShellTheme = tv({
       main: {
         root: 'h-svh overflow-hidden',
         panel: 'min-h-0 overflow-hidden',
-        main: 'relative min-h-0 overflow-y-auto [scrollbar-gutter:stable]',
+        main: 'relative min-h-0 [scrollbar-gutter:stable] overflow-y-auto',
       },
       page: {
         root: 'min-h-svh',
