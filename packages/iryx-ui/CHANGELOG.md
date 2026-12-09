@@ -1,5 +1,11 @@
 # iryx-ui
 
+## 1.2.1
+
+### Patch Changes
+
+- 23b046a: `IPageHeader` actions wrap below the heading when they don't fit, instead of squeezing the title and overflowing the page.
+
 ## 1.2.0
 
 ### Minor Changes
