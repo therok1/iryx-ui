@@ -168,6 +168,14 @@ describe('commandPalette spotlight', () => {
     wrapper.unmount()
   })
 
+  it('leaves the footer out unless asked for', async () => {
+    const wrapper = openPalette()
+    await nextTick()
+
+    expect(document.body.textContent).not.toContain('to navigate')
+    wrapper.unmount()
+  })
+
   it('keeps the footer when asked for', async () => {
     const wrapper = openPalette({ spotlight: true, footer: true })
     await nextTick()

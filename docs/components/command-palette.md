@@ -62,7 +62,7 @@ Every command in the app behind one shortcut. It opens on <IKbd keys="mod+k" siz
 <template #demo>
 <IButton variant="outline" @click="grouped = true">Open the palette</IButton>
 <p v-if="chosen" class="text-sm text-muted-foreground">You chose: <strong class="text-foreground">{{ chosen }}</strong></p>
-<ICommandPalette v-model:open="grouped" :items="groups" :hotkey="null" recent-key="docs-command-palette-demo" placeholder="Search commands…" />
+<ICommandPalette v-model:open="grouped" :items="groups" :hotkey="null" recent-key="docs-command-palette-demo" footer placeholder="Search commands…" />
 </template>
 
 ```vue
@@ -94,6 +94,7 @@ const commands = [
   <ICommandPalette
     v-model:open="open"
     :items="commands"
+    footer
     placeholder="Search commands…"
   />
 </template>
@@ -109,13 +110,12 @@ Groups are optional. A bare array is a single list, and entries written before o
 <Demo stack>
 <template #demo>
 <IButton variant="outline" @click="open = true">Open a flat palette</IButton>
-<ICommandPalette v-model:open="open" :items="flat" :hotkey="null" :footer="false" />
+<ICommandPalette v-model:open="open" :items="flat" :hotkey="null" />
 </template>
 
 ```vue
 <ICommandPalette
   v-model:open="open"
-  :footer="false"
   :items="[
     { label: 'Go to overview', onSelect: () => router.push('/') },
     { label: 'Go to invoices', onSelect: () => router.push('/invoices') },
@@ -128,7 +128,7 @@ Groups are optional. A bare array is a single list, and entries written before o
 
 ## Spotlight
 
-`spotlight` opens as a single search field. Commands appear only once the reader starts typing, and only the ones that match; the hint row is dropped unless `footer` asks for it.
+`spotlight` opens as a single search field. Commands appear only once the reader starts typing, and only the ones that match.
 
 The `trailing` slot sits at the end of the search field and receives `close`, so a clickable `Esc` — or anything else — is yours to add.
 
@@ -215,7 +215,7 @@ const command = { label: 'Documentation', href: '/docs', onSelect: () => track('
 | `recentKey` | `string` | — | `localStorage` key for remembering recent commands; unset remembers nothing |
 | `recentLimit` | `number` | `5` | How many recent commands to keep |
 | `recentLabel` | `string` | `'Recent'` | Heading over the recent commands |
-| `footer` | `boolean` | `true`, `false` under `spotlight` | The keyboard-hint row along the bottom |
+| `footer` | `boolean` | `false` | The keyboard-hint row along the bottom |
 | `ignoreFilter` | `boolean` | `false` | Show `items` as given, for results searched elsewhere |
 | `highlight` | `boolean` | `true` | Emphasise the part of each label that matches the search |
 | `spotlight` | `boolean` | `false` | Open as a bare search field; commands appear only as results once the reader types |

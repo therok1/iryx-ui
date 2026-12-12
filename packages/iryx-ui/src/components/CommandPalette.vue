@@ -49,7 +49,7 @@ export interface CommandPaletteProps {
   recentLimit?: number
   /** Heading over the recent commands. Override for non-English apps. */
   recentLabel?: string
-  /** Hint row along the bottom. On by default, off under `spotlight`. */
+  /** Keyboard-hint row along the bottom. */
   footer?: boolean
   /** Just a search field until the reader types; commands appear only as results. */
   spotlight?: boolean
@@ -73,7 +73,7 @@ const props = withDefaults(defineProps<CommandPaletteProps>(), {
   label: 'Command palette',
   hotkey: 'mod+k',
   closeOnSelect: true,
-  footer: undefined,
+  footer: false,
   highlight: true,
   recentLimit: 5,
   recentLabel: 'Recent',
@@ -171,7 +171,6 @@ const results = computed(() => {
 })
 
 const showResults = computed(() => !props.spotlight || query.value.trim() !== '')
-const showFooter = computed(() => props.footer ?? !props.spotlight)
 
 const isEmpty = computed(() => results.value.length === 0)
 
@@ -322,7 +321,7 @@ function keysOf(shortcut: string): string[] {
           </ListboxContent>
         </ListboxRoot>
 
-        <div v-if="showFooter" :class="slotClass('footer')">
+        <div v-if="footer" :class="slotClass('footer')">
           <slot name="footer">
             <span><Kbd :keys="['up', 'down']" :ui="{ key: props.ui?.key }" /> to navigate</span>
             <span><Kbd keys="enter" :ui="{ key: props.ui?.key }" /> to select</span>
