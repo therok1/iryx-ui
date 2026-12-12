@@ -152,7 +152,7 @@ Fill the `row-actions` slot and the table adds a trailing column for it, as narr
 <IDropdownMenu :items="rowActions(row)" align="end">
 <template #trigger>
 <IButton variant="ghost" size="sm" square :aria-label="`Actions for ${row.reference}`">
-<svg class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></svg>
+<svg data-icon class="size-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="12" cy="19" r="1.6" /></svg>
 </IButton>
 </template>
 </IDropdownMenu>
