@@ -5,7 +5,7 @@ import type { SidebarItems, SidebarLink } from '../composables/sidebar'
 import type { DropdownMenuProps } from './DropdownMenu.vue'
 import { ArrowRight01Icon } from '@hugeicons/core-free-icons'
 import { CollapsibleContent, CollapsibleRoot, CollapsibleTrigger, Primitive } from 'reka-ui'
-import { computed, inject, ref } from 'vue'
+import { computed, inject, nextTick, onBeforeUnmount, ref, watch } from 'vue'
 import { isSidebarGroup, sidebarCloseKey, sidebarPlacementKey, toSidebarSections } from '../composables/sidebar'
 import { useIryxUiConfig } from '../config'
 import { sidebarTheme } from '../theme/sidebar'
@@ -81,6 +81,29 @@ const outward = computed(() => (props.side === 'right' ? 'left' : 'right'))
 const openGroups = ref<Record<string, boolean>>({})
 const groupKey = (sectionIndex: number, link: SidebarLink) => `${sectionIndex}:${link.label}`
 
+// Open groups fold shut alongside the width change before turning into menus, and unfold after, so rows never jump.
+const groupsAsMenus = ref(collapsed.value)
+const foldGroups = ref(false)
+let swap: ReturnType<typeof setTimeout> | undefined
+watch(collapsed, (now) => {
+  clearTimeout(swap)
+  if (now) {
+    foldGroups.value = true
+    swap = setTimeout(() => {
+      groupsAsMenus.value = true
+      foldGroups.value = false
+    }, 200)
+    return
+  }
+  groupsAsMenus.value = false
+  foldGroups.value = true
+  nextTick(() => requestAnimationFrame(() => (foldGroups.value = false)))
+})
+onBeforeUnmount(() => clearTimeout(swap))
+
+// Closing a menu hands focus back to its trigger, which would pop the tooltip up over the page just picked.
+const quietTip = ref<string>()
+
 /** Anchors get a real href; everything else stays a button so it is focusable. */
 const tagOf = (link: SidebarLink) => (link.href ? 'a' : 'button')
 
@@ -141,13 +164,20 @@ const nameOf = (link: SidebarLink) => link.label
 
           <template v-for="link in section.items" :key="link.label">
             <Tooltip
-              v-if="isSidebarGroup(link) && collapsed"
+              v-if="isSidebarGroup(link) && groupsAsMenus"
               :text="tipOf(link)"
               :side="outward"
+              :disabled="quietTip === groupKey(index, link)"
               :unstyled="isUnstyled"
             >
               <template #trigger>
-                <DropdownMenu :items="menuItemsOf(link)" :side="outward" :unstyled="isUnstyled" :ui="props.ui?.menu">
+                <DropdownMenu
+                  :items="menuItemsOf(link)"
+                  :side="outward"
+                  :unstyled="isUnstyled"
+                  :ui="props.ui?.menu"
+                  @update:open="quietTip = groupKey(index, link)"
+                >
                   <template #trigger>
                     <button
                       type="button"
@@ -156,10 +186,14 @@ const nameOf = (link: SidebarLink) => link.label
                       :data-active="link.active ? '' : undefined"
                       :data-disabled="link.disabled ? '' : undefined"
                       :class="slotClass('link')"
+                      @pointerenter="quietTip = undefined"
+                      @pointerleave="quietTip = undefined"
+                      @blur="quietTip = undefined"
                     >
                       <slot name="link" :link="link" :collapsed="collapsed">
                         <Icon v-if="link.icon" :icon="link.icon" />
                         <span v-else aria-hidden="true" :class="slotClass('linkInitial')">{{ initialOf(link) }}</span>
+                        <span :class="slotClass('linkLabel')">{{ link.label }}</span>
                       </slot>
                     </button>
                   </template>
@@ -173,9 +207,9 @@ const nameOf = (link: SidebarLink) => link.label
             <!-- A group: the trigger is the link row, children live under it. -->
             <CollapsibleRoot
               v-else-if="isSidebarGroup(link)"
-              :open="openGroups[groupKey(index, link)] ?? link.defaultOpen ?? false"
+              :open="!foldGroups && (openGroups[groupKey(index, link)] ?? link.defaultOpen ?? false)"
               :disabled="link.disabled"
-              @update:open="(open: boolean) => (openGroups[groupKey(index, link)] = open)"
+              @update:open="(open: boolean) => !foldGroups && (openGroups[groupKey(index, link)] = open)"
             >
               <CollapsibleTrigger
                 :aria-label="nameOf(link)"

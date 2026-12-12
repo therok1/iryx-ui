@@ -183,23 +183,20 @@ describe('sidebar', () => {
     expect(buttons[1]!.attributes('aria-disabled')).toBe('true')
   })
 
-  /*
-   * The whole point of collapsing to icons is that the icon centres. A label
-   * that is only visually hidden still occupies its width and defeats that, so
-   * the accessible name has to come from `aria-label` instead.
-   */
-  it('hides labels outright when collapsed, and keeps an accessible name', async () => {
+  // The label fades in place rather than leaving the flow, so the icon keeps its inset while the width animates.
+  it('fades labels out when collapsed, and keeps an accessible name', async () => {
     const wrapper = mount(Sidebar, { props: { items, collapsed: true } })
-    expect(wrapper.attributes('class')).toContain('w-16')
+    expect(wrapper.attributes('class')).toContain('w-14.5')
     expect(wrapper.get('a[href="/"]').attributes('aria-label')).toBe('Overview')
+    expect(wrapper.get('a[href="/"]').attributes('class')).toContain('overflow-hidden')
+    expect(wrapper.get('a[href="/"]').attributes('class')).not.toContain('justify-center')
 
     const label = wrapper.get('a[href="/"] span')
-    expect(label.attributes('class')).toContain('hidden')
-    expect(label.attributes('class')).not.toContain('sr-only')
+    expect(label.attributes('class')).toContain('opacity-0')
 
     await wrapper.setProps({ collapsed: false })
     expect(wrapper.attributes('class')).toContain('w-64')
-    expect(wrapper.get('a[href="/"] span').attributes('class')).not.toContain('hidden')
+    expect(wrapper.get('a[href="/"] span').attributes('class')).not.toContain('opacity-0')
   })
 
   it('exposes the collapsed state to the footer slot', () => {
@@ -229,6 +226,8 @@ describe('sidebar', () => {
     await wrapper.get('button[aria-label="Invoices"]').trigger('click')
     await wrapper.setProps({ collapsed: true })
     await wrapper.setProps({ collapsed: false })
+    await new Promise(resolve => setTimeout(resolve, 50))
+    await wrapper.vm.$nextTick()
     expect(wrapper.find('a[href="/d"]').exists()).toBe(true)
   })
 
@@ -240,6 +239,19 @@ describe('sidebar', () => {
     await wrapper.findAll('button[aria-label="Reports"]')[0]!.trigger('click')
     expect(wrapper.find('a[href="/q1"]').exists()).toBe(true)
     expect(wrapper.find('a[href="/q2"]').exists()).toBe(false)
+  })
+
+  it('folds an open group before turning it into a menu', async () => {
+    vi.useFakeTimers()
+    const wrapper = mount(Sidebar, {
+      props: { items: [{ label: 'Invoices', defaultOpen: true, items: [{ label: 'Drafts', href: '/d' }] }] },
+    })
+    await wrapper.setProps({ collapsed: true })
+    expect(wrapper.find('[aria-haspopup="menu"]').exists()).toBe(false)
+    vi.advanceTimersByTime(200)
+    await wrapper.vm.$nextTick()
+    expect(wrapper.find('[aria-haspopup="menu"]').exists()).toBe(true)
+    vi.useRealTimers()
   })
 
   it('names a collapsed group in a tooltip and keeps the link slot', () => {
