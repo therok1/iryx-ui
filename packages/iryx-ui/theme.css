@@ -164,19 +164,19 @@
   --animate-progress-indeterminate: progress-indeterminate 1.5s ease-in-out infinite;
   --animate-fade-in: fade-in 150ms var(--iryx-ease-out);
   --animate-fade-out: fade-out 150ms var(--iryx-ease-out);
-  --animate-dialog-in: dialog-in 150ms var(--iryx-ease-out);
+  --animate-dialog-in: dialog-in 200ms var(--iryx-ease-out);
   --animate-dialog-out: dialog-out 150ms var(--iryx-ease-out);
-  --animate-toast-in: toast-in 150ms var(--iryx-ease-out);
+  --animate-toast-in: toast-in 250ms var(--iryx-ease-out);
   --animate-popover-in: popover-in 150ms var(--iryx-ease-out);
   --animate-popover-out: popover-out 100ms var(--iryx-ease-out);
   --animate-drawer-in-right: drawer-in-right 300ms var(--iryx-ease-drawer);
-  --animate-drawer-out-right: drawer-out-right 300ms var(--iryx-ease-drawer);
+  --animate-drawer-out-right: drawer-out-right 250ms var(--iryx-ease-drawer);
   --animate-drawer-in-left: drawer-in-left 300ms var(--iryx-ease-drawer);
-  --animate-drawer-out-left: drawer-out-left 300ms var(--iryx-ease-drawer);
+  --animate-drawer-out-left: drawer-out-left 250ms var(--iryx-ease-drawer);
   --animate-drawer-in-top: drawer-in-top 300ms var(--iryx-ease-drawer);
-  --animate-drawer-out-top: drawer-out-top 300ms var(--iryx-ease-drawer);
+  --animate-drawer-out-top: drawer-out-top 250ms var(--iryx-ease-drawer);
   --animate-drawer-in-bottom: drawer-in-bottom 300ms var(--iryx-ease-drawer);
-  --animate-drawer-out-bottom: drawer-out-bottom 300ms var(--iryx-ease-drawer);
+  --animate-drawer-out-bottom: drawer-out-bottom 250ms var(--iryx-ease-drawer);
   --animate-collapsible-down: collapsible-down 240ms var(--iryx-ease-drawer);
   --animate-collapsible-up: collapsible-up 180ms var(--iryx-ease-drawer);
   --animate-accordion-up: collapsible-up 240ms var(--iryx-ease-drawer);
@@ -275,7 +275,7 @@
 @keyframes toast-in {
   from {
     opacity: 0;
-    transform: translateY(0.5rem);
+    transform: translateY(var(--iryx-toast-enter-y, 0.5rem));
   }
 }
 
