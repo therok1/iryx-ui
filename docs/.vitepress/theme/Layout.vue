@@ -133,7 +133,7 @@ watch(() => route.path, () => {
           </span>
           <button
             type="button"
-            class="mr-1 hidden min-w-52 items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 sm:flex"
+            class="mr-1 hidden h-8 min-w-52 items-center gap-2 rounded-full border border-border bg-input px-3 text-xs text-muted-foreground shadow-field transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 sm:flex"
             @click="searchOpen = true"
           >
             <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -150,7 +150,7 @@ watch(() => route.path, () => {
             :href="theme.repo"
             target="_blank"
             rel="noreferrer"
-            class="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
+            class="grid size-8 place-items-center rounded-full border border-border bg-input text-muted-foreground shadow-field transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
             aria-label="GitHub repository"
           >
             <svg class="size-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">

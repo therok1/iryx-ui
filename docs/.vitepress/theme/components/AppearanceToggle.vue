@@ -19,7 +19,7 @@ onMounted(() => {
 <template>
   <button
     type="button"
-    class="grid size-9 place-items-center rounded-lg text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
+    class="grid size-8 place-items-center rounded-full border border-border bg-input text-muted-foreground shadow-field transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
     :aria-label="isDark ? 'Switch to light theme' : 'Switch to dark theme'"
     @click="toggleAppearance()"
   >
