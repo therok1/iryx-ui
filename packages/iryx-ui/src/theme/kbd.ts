@@ -17,7 +17,7 @@ import { tv } from './tv'
 export const kbdTheme = tv({
   slots: {
     root: 'inline-flex shrink-0 items-center',
-    key: 'inline-flex items-center justify-center rounded text-center font-medium text-current',
+    key: 'inline-flex items-center justify-center rounded text-center font-sans font-medium text-current',
     separator: 'text-current',
   },
   variants: {
@@ -28,7 +28,7 @@ export const kbdTheme = tv({
     },
     variant: {
       outline: { key: 'border border-current/25' },
-      plain: { key: 'min-w-0 px-0.5 font-sans' },
+      plain: { key: 'min-w-0 px-0.5' },
     },
   },
   defaultVariants: {
