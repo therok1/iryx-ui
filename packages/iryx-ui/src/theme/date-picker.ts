@@ -3,7 +3,7 @@ import { tv } from './tv'
 
 export const datePickerTheme = tv({
   slots: {
-    trigger: `flex items-center justify-between gap-2 ${fieldBase} cursor-pointer [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:opacity-60`,
+    trigger: `flex items-center justify-between gap-2 ${fieldBase} cursor-pointer hover:shadow-field-hover [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:opacity-60`,
     placeholder: 'text-muted-foreground',
     content: 'z-50 origin-(--reka-popper-transform-origin) rounded-2xl border border-border bg-background p-3 text-foreground shadow-md data-[state=closed]:animate-popover-out data-[state=open]:animate-popover-in',
     panel: 'flex flex-col gap-3 sm:flex-row',

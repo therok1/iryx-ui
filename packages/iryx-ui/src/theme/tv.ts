@@ -24,6 +24,7 @@ export const tv = createTV({
          */
         animate: [{ animate: [() => true] }],
         ease: [{ ease: ['out-strong', 'in-out-strong', 'drawer'] }],
+        shadow: [{ shadow: ['field', 'field-hover'] }],
       },
     },
   },

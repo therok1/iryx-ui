@@ -136,6 +136,8 @@ Two knobs. `--iryx-radius` is `rounded-lg`, with the rest of the scale derived f
 
 `applyTheme({ radius, controlRadius })` sets the same pair at runtime.
 
+Fields sit on a faint shadow, `--iryx-field-shadow`, and triggers such as the select deepen it to `--iryx-field-shadow-hover` on hover. Set both to `none` for flat fields.
+
 ## Motion
 
 Three easing tokens, each with a Tailwind utility: `--iryx-ease-out` (`ease-out-strong`) for entering and leaving, `--iryx-ease-in-out` (`ease-in-out-strong`) for movement across the screen, `--iryx-ease-drawer` (`ease-drawer`) for drawers and expanding sections. Under `prefers-reduced-motion`, overlays and expanding sections fade instead of moving.

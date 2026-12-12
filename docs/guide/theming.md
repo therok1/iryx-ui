@@ -106,6 +106,17 @@ applyTheme({ radius: '1rem', light: { primary: 'oklch(0.65 0.2 145)' } })
 ```
 </Demo>
 
+## Field shadow
+
+Inputs, selects and the other fields sit on a faint shadow, `--iryx-field-shadow`, so they read as something to type into rather than a flat outline. Fields that open something, such as the select and date picker, deepen it to `--iryx-field-shadow-hover` under the pointer. Dark mode trades the drop shadow, which a dark page swallows, for a hairline of light along the top edge. Set both to `none` for flat fields.
+
+```css
+:root {
+  --iryx-field-shadow: none;
+  --iryx-field-shadow-hover: none;
+}
+```
+
 ## Light and dark
 
 `useAppearance()` owns the `dark` class on `<html>` and persists the choice to `localStorage`. `system` follows the operating system and reacts to changes live.
