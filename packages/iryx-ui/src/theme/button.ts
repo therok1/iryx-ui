@@ -4,7 +4,7 @@ export const buttonTheme = tv({
   base: 'inline-flex shrink-0 touch-manipulation items-center justify-center gap-2 rounded-control border border-transparent font-medium no-underline transition-[color,background-color,border-color,box-shadow,opacity,filter,scale] ease-out-strong outline-none focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-97 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   variants: {
     variant: {
-      solid: 'bg-linear-to-b from-primary-from to-primary-to text-primary-foreground shadow-field hover:brightness-110 active:brightness-95',
+      solid: 'bg-linear-to-b from-primary-from to-primary-to bg-origin-border text-primary-foreground shadow-field hover:brightness-110 active:brightness-95',
       outline: 'border-border bg-input text-foreground shadow-field hover:bg-accent hover:text-accent-foreground',
       ghost: 'text-foreground hover:bg-accent hover:text-accent-foreground',
       link: 'text-primary underline-offset-4 hover:underline active:scale-100',

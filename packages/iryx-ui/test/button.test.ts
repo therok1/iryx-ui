@@ -65,6 +65,13 @@ describe('button transitions', () => {
   })
 })
 
+describe('solid gradient', () => {
+  // The border is transparent; a gradient sized to the padding box tiles into it as a line along each edge.
+  it('sizes the gradient from the border edge', () => {
+    expect(mount(Button, { props: { variant: 'solid' } }).attributes('class')).toContain('bg-origin-border')
+  })
+})
+
 describe('button press', () => {
   it('shrinks on press for surface variants', () => {
     for (const variant of ['solid', 'outline', 'ghost'] as const) {

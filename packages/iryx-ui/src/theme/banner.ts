@@ -17,7 +17,7 @@ export const bannerTheme = tv({
       success: { root: 'border-success-border bg-success-muted text-success-muted-foreground', icon: 'text-success' },
       warning: { root: 'border-warning-border bg-warning-muted text-warning-muted-foreground', icon: 'text-warning' },
       danger: { root: 'border-danger-border bg-danger-muted text-danger-muted-foreground', icon: 'text-danger' },
-      primary: { root: 'border-transparent bg-linear-to-b from-primary-from to-primary-to text-primary-foreground', icon: 'text-primary-foreground' },
+      primary: { root: 'border-transparent bg-linear-to-b from-primary-from to-primary-to bg-origin-border text-primary-foreground', icon: 'text-primary-foreground' },
     },
     position: {
       static: {},
