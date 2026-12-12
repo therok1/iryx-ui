@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import process from 'node:process'
 import { describe, expect, it } from 'vitest'
 import { nextTick } from 'vue'
-import { applyTheme, buttonTheme, clearTheme, comboboxTheme, drawerTheme, inputTheme, progressTheme, tagsInputTheme, textareaTheme, themes, useAppearance } from '../src'
+import { applyTheme, buttonTheme, clearTheme, comboboxTheme, drawerTheme, inputTheme, menubarTheme, progressTheme, tagsInputTheme, textareaTheme, themes, toolbarTheme, useAppearance } from '../src'
 
 // Resolved from the package root: under happy-dom `import.meta.url` is an
 // http URL, so it can't be turned into a file path.
@@ -278,6 +278,11 @@ describe('rounded-control merging', () => {
 
   it('lets a consumer easing replace a custom curve', () => {
     expect(buttonTheme({ class: 'ease-out-strong ease-linear' })).not.toContain('ease-out-strong')
+  })
+
+  it('drops the field shadow from bare bars', () => {
+    expect(menubarTheme({ bare: true }).root()).not.toContain('shadow-field')
+    expect(toolbarTheme({ bare: true }).root()).not.toContain('shadow-field')
   })
 
   it('lets a consumer shadow replace the field shadow', () => {

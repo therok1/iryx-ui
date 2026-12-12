@@ -1,7 +1,7 @@
 import { tv } from './tv'
 
 export const toggleTheme = tv({
-  base: 'inline-flex shrink-0 touch-manipulation items-center justify-center gap-2 rounded-control border border-border bg-input font-medium whitespace-nowrap text-foreground transition-[color,background-color,border-color,box-shadow,opacity,scale] ease-out-strong outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-97 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  base: 'inline-flex shrink-0 touch-manipulation items-center justify-center gap-2 rounded-control border border-border bg-input font-medium whitespace-nowrap text-foreground shadow-field transition-[color,background-color,border-color,box-shadow,opacity,scale] ease-out-strong outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-97 disabled:pointer-events-none disabled:opacity-50 data-[state=on]:bg-accent data-[state=on]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0',
   variants: {
     size: {
       xs: 'h-7 gap-1.5 px-2 text-xs has-[[data-icon=inline-end]]:pr-1.5 has-[[data-icon=inline-start]]:pl-1.5 [&_svg]:size-3.5',

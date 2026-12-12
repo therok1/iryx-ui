@@ -136,7 +136,7 @@ Two knobs. `--iryx-radius` is `rounded-lg`, with the rest of the scale derived f
 
 `applyTheme({ radius, controlRadius })` sets the same pair at runtime.
 
-Fields and solid and outline buttons sit on a faint shadow, `--iryx-field-shadow`, and triggers such as the select deepen it to `--iryx-field-shadow-hover` on hover. Set both to `none` for flat fields.
+Fields, solid and outline buttons and the other bordered controls sit on a faint shadow, `--iryx-field-shadow`, and triggers such as the select deepen it to `--iryx-field-shadow-hover` on hover. Set both to `none` for flat fields.
 
 ## Motion
 

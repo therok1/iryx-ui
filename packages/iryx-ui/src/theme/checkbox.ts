@@ -4,7 +4,7 @@ export const checkboxTheme = tv({
   slots: {
     wrapper: 'flex items-start gap-2.5',
     root: 'peer cursor-pointer transition-[color,background-color,border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-primary/50 disabled:cursor-not-allowed disabled:opacity-50',
-    mark: 'flex shrink-0 items-center justify-center rounded border border-border bg-background text-primary-foreground transition-[color,background-color,border-color] group-data-[state=checked]/item:border-primary group-data-[state=checked]/item:bg-primary group-data-[state=indeterminate]/item:border-primary group-data-[state=indeterminate]/item:bg-primary',
+    mark: 'flex shrink-0 items-center justify-center rounded border border-border bg-background text-primary-foreground shadow-field transition-[color,background-color,border-color] group-data-[state=checked]/item:border-primary group-data-[state=checked]/item:bg-primary group-data-[state=indeterminate]/item:border-primary group-data-[state=indeterminate]/item:bg-primary',
     indicator: 'flex items-center justify-center text-current',
     icon: 'text-muted-foreground transition-colors',
     content: 'grid gap-1',
@@ -14,13 +14,13 @@ export const checkboxTheme = tv({
   variants: {
     variant: {
       checkbox: {
-        root: 'flex shrink-0 items-center justify-center rounded border border-border bg-background text-primary-foreground data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary',
+        root: 'flex shrink-0 items-center justify-center rounded border border-border bg-background text-primary-foreground shadow-field data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary',
       },
       card: {
-        root: 'flex w-full items-start gap-3 rounded-lg border border-border bg-background text-left hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=indeterminate]:border-primary',
+        root: 'flex w-full items-start gap-3 rounded-lg border border-border bg-background text-left shadow-field hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=indeterminate]:border-primary',
       },
       tile: {
-        root: 'flex w-full flex-col items-center gap-2 rounded-lg border border-border bg-background text-center hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=checked]:[&_[data-slot=icon]]:text-primary',
+        root: 'flex w-full flex-col items-center gap-2 rounded-lg border border-border bg-background text-center shadow-field hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=checked]:[&_[data-slot=icon]]:text-primary',
         content: 'justify-items-center gap-0.5',
       },
     },
