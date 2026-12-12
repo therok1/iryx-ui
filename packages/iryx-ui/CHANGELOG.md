@@ -1,5 +1,11 @@
 # iryx-ui
 
+## 1.3.1
+
+### Patch Changes
+
+- 1f80775: Softer field shadows, closer to a lifted surface than a drop shadow. The select and date picker triggers no longer deepen their shadow on hover while disabled.
+
 ## 1.3.0
 
 ### Minor Changes
