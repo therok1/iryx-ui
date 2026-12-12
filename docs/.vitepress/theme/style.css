@@ -146,7 +146,7 @@ body {
   }
 
   .prose div[class*="language-"] > button.copy {
-    @apply absolute top-2 right-2 z-10 grid size-7 place-items-center rounded-lg border border-transparent text-muted-foreground opacity-0 transition-[opacity,color,background-color,border-color];
+    @apply absolute top-2 right-2 z-10 grid size-7 place-items-center rounded-lg border border-transparent text-muted-foreground opacity-0 transition-[opacity,color,background-color,border-color,scale] ease-out-strong active:scale-97;
   }
 
   .prose div[class*="language-"]:hover > button.copy,
@@ -158,18 +158,29 @@ body {
     @apply text-foreground;
   }
 
+  .prose div[class*="language-"] > button.copy::before,
   .prose div[class*="language-"] > button.copy::after {
     content: "";
-    @apply block size-3.5 bg-current;
+    grid-area: 1 / 1;
+    @apply block size-3.5 bg-current transition-[opacity,scale,filter] duration-200 ease-out-strong motion-reduce:transition-opacity;
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='13' height='13' rx='2'/%3E%3Cpath d='M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1'/%3E%3C/svg%3E") center / contain no-repeat;
   }
 
+  .prose div[class*="language-"] > button.copy::after {
+    @apply scale-25 bg-success opacity-0 blur-xs;
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  }
+
   .prose div[class*="language-"] > button.copy.copied {
-    @apply text-success opacity-100;
+    @apply opacity-100;
+  }
+
+  .prose div[class*="language-"] > button.copy.copied::before {
+    @apply scale-25 opacity-0 blur-xs;
   }
 
   .prose div[class*="language-"] > button.copy.copied::after {
-    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+    @apply scale-100 opacity-100 blur-none;
   }
 
   .prose div[class*="language-"] pre {

@@ -92,12 +92,13 @@ async function copy() {
 
       <button
         type="button"
-        class="ms-auto flex size-7 items-center justify-center rounded-lg text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
+        class="ms-auto grid size-7 place-items-center rounded-lg text-muted-foreground transition-[color,background-color,scale] ease-out-strong outline-none *:col-start-1 *:row-start-1 *:transition-[opacity,scale,filter] *:duration-200 *:ease-out-strong *:last:scale-25 *:last:opacity-0 *:last:blur-xs hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-97 data-[copied]:*:first:scale-25 data-[copied]:*:first:opacity-0 data-[copied]:*:first:blur-xs data-[copied]:*:last:scale-100 data-[copied]:*:last:opacity-100 data-[copied]:*:last:blur-none motion-reduce:*:transition-opacity"
+        :data-copied="copied || undefined"
         :aria-label="copied ? 'Command copied' : 'Copy the install command'"
         @click="copy"
       >
-        <svg v-if="copied" class="size-3.5 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg>
-        <svg v-else class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15" /></svg>
+        <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5" /><path d="M15 5.5A2.5 2.5 0 0 0 12.5 3H6.5A3.5 3.5 0 0 0 3 6.5v6A2.5 2.5 0 0 0 5.5 15" /></svg>
+        <svg class="size-3.5 text-success" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7" /></svg>
       </button>
     </div>
 
