@@ -109,6 +109,27 @@ Anything else prints as given, with a lone character capitalised.
 ```
 </Demo>
 
+## Plain
+
+`variant="plain"` drops the border, for a hint that should read as text. Wrap it in a button to make it act: the chip itself is not interactive, so the button carries the name and the focus.
+
+<Demo stack>
+<template #demo>
+<div class="flex flex-wrap items-center gap-4 text-muted-foreground">
+<IKbd keys="escape" variant="plain" />
+<IKbd keys="mod+k" variant="plain" />
+</div>
+</template>
+
+```vue
+<IKbd keys="escape" variant="plain" />
+
+<button type="button" aria-label="Close" @click="close">
+  <IKbd keys="escape" variant="plain" />
+</button>
+```
+</Demo>
+
 ## In context
 
 [`ICommandPalette`](/components/command-palette) renders its items' shortcuts with this component, so palette rows and chips beside a button match.
@@ -140,6 +161,7 @@ Search
 | --- | --- | --- | --- |
 | `keys` | `string \| string[]` | `[]` | `'mod+k'`, or `['mod', 'k']` |
 | `size` | `'xs' \| 'sm' \| 'md'` | `'sm'` | |
+| `variant` | `'outline' \| 'plain'` | `'outline'` | `plain` drops the key-cap border |
 | `joined` | `boolean` | `false` | Draw a `+` between chips |
 | `ariaLabel` | `string` | the spoken combination | Overrides the spoken name |
 | `unstyled` | `boolean` | — | Skip built-in classes |

@@ -117,3 +117,11 @@ describe('kbd', () => {
     expect(wrapper.get('kbd').classes()).toHaveLength(0)
   })
 })
+
+describe('kbd plain', () => {
+  it('drops the border', () => {
+    const key = (variant?: 'plain') => mount(Kbd, { props: { keys: 'escape', variant } }).find('kbd').classes()
+    expect(key()).toContain('border')
+    expect(key('plain')).not.toContain('border')
+  })
+})

@@ -16,6 +16,8 @@ export interface KbdProps {
    */
   keys?: string | string[]
   size?: 'xs' | 'sm' | 'md'
+  /** `plain` drops the key-cap border, for a hint that should read as text. */
+  variant?: 'outline' | 'plain'
   /** Draw a `+` between the chips instead of a plain gap. */
   joined?: boolean
   /**
@@ -53,7 +55,7 @@ const spoken = computed(() => props.ariaLabel ?? parsed.value.map(key => key.spo
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
-const theme = computed(() => kbdTheme({ size: props.size }))
+const theme = computed(() => kbdTheme({ size: props.size, variant: props.variant }))
 
 function slotClass(name: keyof NonNullable<KbdProps['ui']>, extra?: ClassValue) {
   const override = [props.ui?.[name], extra].filter(Boolean).join(' ')

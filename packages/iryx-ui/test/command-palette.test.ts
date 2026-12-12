@@ -153,6 +153,21 @@ describe('commandPalette spotlight', () => {
     wrapper.unmount()
   })
 
+  it('hands the trailing slot a close function', async () => {
+    const wrapper = mount(CommandPalette, {
+      props: { items, open: true, spotlight: true },
+      slots: { trailing: `<template #trailing="{ close }"><button aria-label="Close" @click="close">Esc</button></template>` },
+      attachTo: document.body,
+    })
+    await nextTick()
+
+    ;(document.body.querySelector('button[aria-label="Close"]') as HTMLButtonElement).click()
+    await nextTick()
+
+    expect(wrapper.emitted('update:open')?.at(-1)).toEqual([false])
+    wrapper.unmount()
+  })
+
   it('keeps the footer when asked for', async () => {
     const wrapper = openPalette({ spotlight: true, footer: true })
     await nextTick()

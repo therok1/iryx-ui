@@ -58,7 +58,7 @@ export interface CommandPaletteProps {
   class?: ClassValue
   ui?: Partial<Record<
     'overlay' | 'content' | 'header' | 'icon' | 'input' | 'viewport' | 'group'
-    | 'groupLabel' | 'item' | 'itemIcon' | 'itemLabel' | 'shortcut' | 'key' | 'empty' | 'footer' | 'list' | 'hint',
+    | 'groupLabel' | 'item' | 'itemIcon' | 'itemLabel' | 'shortcut' | 'key' | 'empty' | 'footer' | 'list',
     string
   >>
 }
@@ -173,6 +173,10 @@ function valueOf(groupIndex: number, itemIndex: number): string {
   return `${groupIndex}:${itemIndex}`
 }
 
+function close(): void {
+  open.value = false
+}
+
 function onSelect(item: CommandItem, group: string): void {
   if (item.disabled)
     return
@@ -250,7 +254,7 @@ function keysOf(shortcut: string): string[] {
               :placeholder="props.placeholder"
               :class="slotClass('input')"
             />
-            <Kbd v-if="props.spotlight" keys="escape" :class="slotClass('hint')" :ui="{ key: props.ui?.key }" />
+            <slot name="trailing" :close="close" />
           </div>
 
           <ListboxContent v-if="showResults" :class="slotClass('viewport')">

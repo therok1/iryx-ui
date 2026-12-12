@@ -115,7 +115,7 @@ watch(() => route.path, () => {
           </span>
           <button
             type="button"
-            class="mr-1 hidden items-center gap-2 rounded-lg border border-border px-2.5 py-1.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 sm:flex"
+            class="mr-1 hidden items-center gap-2 rounded-full border border-border px-3 py-1.5 text-xs text-muted-foreground transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 sm:flex"
             @click="searchOpen = true"
           >
             <svg class="size-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -124,7 +124,7 @@ watch(() => route.path, () => {
             </svg>
             Search
             <!-- `mod`, not a hard-coded ⌘: most readers here are not on a Mac. -->
-            <IKbd keys="mod+k" size="xs" />
+            <IKbd keys="mod+k" size="xs" variant="plain" />
           </button>
 
           <AppearanceToggle />
@@ -212,10 +212,22 @@ watch(() => route.path, () => {
     <ICommandPalette
       v-model:open="searchOpen"
       :items="searchItems"
-      placeholder="Search the documentation…"
+      spotlight
+      placeholder="Search"
       empty-text="Nothing here by that name."
       label="Search"
-    />
+    >
+      <template #trailing="{ close }">
+        <button
+          type="button"
+          aria-label="Close"
+          class="inline-flex shrink-0 items-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
+          @click="close"
+        >
+          <IKbd keys="escape" variant="plain" />
+        </button>
+      </template>
+    </ICommandPalette>
 
     <IToaster />
     <IConfirmDialog />

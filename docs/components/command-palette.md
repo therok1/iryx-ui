@@ -130,14 +130,26 @@ Groups are optional. A bare array is a single list, and entries written before o
 
 `spotlight` opens as a single search field. Commands appear only once the reader starts typing, and only the ones that match; the hint row is dropped unless `footer` asks for it.
 
+The `trailing` slot sits at the end of the search field and receives `close`, so a clickable `Esc` — or anything else — is yours to add.
+
 <Demo stack>
 <template #demo>
 <IButton variant="outline" @click="spotlight = true">Open spotlight</IButton>
-<ICommandPalette v-model:open="spotlight" :items="groups" :hotkey="null" spotlight placeholder="Search" />
+<ICommandPalette v-model:open="spotlight" :items="groups" :hotkey="null" spotlight placeholder="Search">
+<template #trailing="{ close }">
+<button type="button" aria-label="Close" class="inline-flex items-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50" @click="close"><IKbd keys="escape" variant="plain" /></button>
+</template>
+</ICommandPalette>
 </template>
 
 ```vue
-<ICommandPalette :items="commands" spotlight placeholder="Search" />
+<ICommandPalette :items="commands" spotlight placeholder="Search">
+  <template #trailing="{ close }">
+    <button type="button" aria-label="Close" @click="close">
+      <IKbd keys="escape" variant="plain" />
+    </button>
+  </template>
+</ICommandPalette>
 ```
 </Demo>
 
@@ -195,7 +207,7 @@ const command = { label: 'Documentation', href: '/docs', onSelect: () => track('
 | `spotlight` | `boolean` | `false` | Open as a bare search field; commands appear only as results once the reader types |
 | `unstyled` | `boolean` | — | Drop built-in classes |
 | `class` | `string` | — | Merged onto the panel |
-| `ui` | `{ overlay?, content?, header?, icon?, input?, viewport?, group?, groupLabel?, item?, itemIcon?, itemLabel?, shortcut?, key?, empty?, footer?, hint? }` | — | Per-element class overrides |
+| `ui` | `{ overlay?, content?, header?, icon?, input?, viewport?, group?, groupLabel?, item?, itemIcon?, itemLabel?, shortcut?, key?, empty?, footer? }` | — | Per-element class overrides |
 
 `v-model:open` controls it. Nothing is rendered while it is closed.
 
@@ -210,6 +222,7 @@ const command = { label: 'Documentation', href: '/docs', onSelect: () => track('
 | `item` | `{ item }` | Render a row yourself — a description line, a badge |
 | `empty` | `{ query }` | Replace the no-results text |
 | `footer` | — | Replace the hint row |
+| `trailing` | `{ close }` | After the search field, e.g. a clickable `Esc` |
 
 ## Item shapes
 

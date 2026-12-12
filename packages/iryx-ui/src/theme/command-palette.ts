@@ -18,7 +18,6 @@ export const commandPaletteTheme = tv({
     key: 'rounded border border-border px-1.5 py-0.5 font-mono text-xs text-muted-foreground',
     empty: 'px-2 py-8 text-center text-sm text-muted-foreground',
     footer: 'flex items-center gap-4 border-t border-border px-4 py-2 text-xs text-muted-foreground',
-    hint: 'shrink-0 text-muted-foreground',
   },
   variants: {
     spotlight: {

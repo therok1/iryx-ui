@@ -17,10 +17,14 @@ import { tv } from './tv'
 export const kbdTheme = tv({
   slots: {
     root: 'inline-flex shrink-0 items-center',
-    key: 'inline-flex items-center justify-center rounded border border-current/25 text-center font-medium text-current',
+    key: 'inline-flex items-center justify-center rounded text-center font-medium text-current',
     separator: 'text-current',
   },
   variants: {
+    variant: {
+      outline: { key: 'border border-current/25' },
+      plain: { key: 'font-sans' },
+    },
     size: {
       xs: { root: 'gap-0.5', key: 'h-4 min-w-4 px-1 text-[0.625rem]', separator: 'px-0.5 text-[0.625rem]' },
       sm: { root: 'gap-0.5', key: 'h-5 min-w-5 px-1 text-xs', separator: 'px-0.5 text-xs' },
@@ -28,6 +32,7 @@ export const kbdTheme = tv({
     },
   },
   defaultVariants: {
+    variant: 'outline',
     size: 'sm',
   },
 })
