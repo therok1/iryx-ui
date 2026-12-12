@@ -2,7 +2,7 @@ import { tv } from './tv'
 
 export const sidebarTheme = tv({
   slots: {
-    root: 'flex h-full flex-col gap-2 border-border bg-background text-foreground transition-[width] duration-200 ease-out',
+    root: 'flex h-full flex-col gap-2 border-border bg-background text-foreground transition-[width] duration-200 ease-in-out-strong',
     header: 'flex shrink-0 items-center gap-2 px-3 py-3',
     nav: 'flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto p-2',
     footer: 'flex shrink-0 items-center gap-2 border-t border-border px-2 py-3',
@@ -12,7 +12,7 @@ export const sidebarTheme = tv({
     linkLabel: 'flex-1 truncate text-left',
     linkInitial: 'flex size-4 shrink-0 items-center justify-center text-xs leading-none font-semibold',
     linkBadge: 'ml-auto shrink-0',
-    groupIcon: 'ml-auto size-4 shrink-0 transition-[rotate] duration-200 ease-out group-data-[state=open]/link:rotate-90',
+    groupIcon: 'ml-auto size-4 shrink-0 transition-[rotate] duration-200 ease-out-strong group-data-[state=open]/link:rotate-90',
     groupContent: 'group/collapsible overflow-hidden data-[state=closed]:animate-collapsible-up data-[state=open]:animate-collapsible-down',
     groupInner: 'iryx-sidebar-submenu mt-1 flex flex-col gap-1 border-l border-border group-data-[state=closed]/collapsible:animate-collapsible-content-out group-data-[state=open]/collapsible:animate-collapsible-content-in',
   },

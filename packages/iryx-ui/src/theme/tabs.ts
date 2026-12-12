@@ -5,7 +5,7 @@ export const tabsTheme = tv({
     root: 'flex flex-col gap-4',
     frame: 'flex min-w-0 shrink-0',
     list: 'relative flex min-w-0 flex-1 items-center gap-1',
-    indicator: 'absolute left-0 transition-[translate,width,height] duration-200 ease-out',
+    indicator: 'absolute left-0 transition-[translate,width,height] duration-200 ease-in-out-strong',
     trigger: 'relative z-10 inline-flex shrink-0 items-center justify-center gap-2 text-sm font-medium whitespace-nowrap transition-[color,background-color,border-color,box-shadow] outline-none focus-visible:ring-2 focus-visible:ring-primary/50 focus-visible:ring-inset disabled:pointer-events-none disabled:opacity-50 [&_svg]:size-4 [&_svg]:shrink-0',
     content: 'outline-none',
   },
