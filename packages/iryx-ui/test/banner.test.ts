@@ -1,6 +1,9 @@
-import { mount } from '@vue/test-utils'
+import { config, mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { Alert, Banner } from '../src'
+
+// The default stub renders <transition> as the root, hiding the element the dismiss fade wraps.
+config.global.stubs.transition = false
 
 describe('banner', () => {
   it('renders the title and description props', () => {

@@ -114,39 +114,41 @@ const closeClass = computed(() =>
 </script>
 
 <template>
-  <Primitive v-if="open" :as="props.as" :role="role" :class="rootClass">
-    <div v-if="resolvedIcon || $slots.icon" :class="iconClass">
-      <slot name="icon">
-        <Icon :icon="resolvedIcon" />
-      </slot>
-    </div>
-
-    <div :class="contentClass">
-      <p v-if="props.title || $slots.title" :class="titleClass">
-        <slot name="title">
-          {{ props.title }}
-        </slot>
-      </p>
-      <div v-if="props.description || $slots.default" :class="descriptionClass">
-        <slot>
-          {{ props.description }}
+  <Transition :leave-active-class="isUnstyled ? undefined : 'animate-fade-out'">
+    <Primitive v-if="open" :as="props.as" :role="role" :class="rootClass">
+      <div v-if="resolvedIcon || $slots.icon" :class="iconClass">
+        <slot name="icon">
+          <Icon :icon="resolvedIcon" />
         </slot>
       </div>
-      <div v-if="$slots.actions" :class="actionsClass">
-        <slot name="actions" />
-      </div>
-    </div>
 
-    <button
-      v-if="props.closable"
-      type="button"
-      :aria-label="props.closeLabel"
-      :class="closeClass"
-      @click="open = false; $emit('close')"
-    >
-      <slot name="close">
-        <Icon :icon="Cancel01Icon" />
-      </slot>
-    </button>
-  </Primitive>
+      <div :class="contentClass">
+        <p v-if="props.title || $slots.title" :class="titleClass">
+          <slot name="title">
+            {{ props.title }}
+          </slot>
+        </p>
+        <div v-if="props.description || $slots.default" :class="descriptionClass">
+          <slot>
+            {{ props.description }}
+          </slot>
+        </div>
+        <div v-if="$slots.actions" :class="actionsClass">
+          <slot name="actions" />
+        </div>
+      </div>
+
+      <button
+        v-if="props.closable"
+        type="button"
+        :aria-label="props.closeLabel"
+        :class="closeClass"
+        @click="open = false; $emit('close')"
+      >
+        <slot name="close">
+          <Icon :icon="Cancel01Icon" />
+        </slot>
+      </button>
+    </Primitive>
+  </Transition>
 </template>

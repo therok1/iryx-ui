@@ -87,43 +87,45 @@ function cls(slot: 'container' | 'icon' | 'content' | 'title' | 'actions' | 'clo
 </script>
 
 <template>
-  <Primitive
-    v-if="open"
-    :as="props.as"
-    role="region"
-    :aria-label="props.label"
-    :class="rootClass"
-  >
-    <div :class="cls('container')">
-      <span v-if="props.icon || $slots.icon" :class="cls('icon')">
-        <slot name="icon">
-          <Icon :icon="props.icon" />
-        </slot>
-      </span>
+  <Transition :leave-active-class="isUnstyled ? undefined : 'animate-fade-out'">
+    <Primitive
+      v-if="open"
+      :as="props.as"
+      role="region"
+      :aria-label="props.label"
+      :class="rootClass"
+    >
+      <div :class="cls('container')">
+        <span v-if="props.icon || $slots.icon" :class="cls('icon')">
+          <slot name="icon">
+            <Icon :icon="props.icon" />
+          </slot>
+        </span>
 
-      <p :class="cls('content')">
-        <strong v-if="props.title || $slots.title" :class="cls('title')">
-          <slot name="title">{{ props.title }}</slot>
-        </strong>
-        {{ ' ' }}
-        <slot>{{ props.description }}</slot>
-      </p>
+        <p :class="cls('content')">
+          <strong v-if="props.title || $slots.title" :class="cls('title')">
+            <slot name="title">{{ props.title }}</slot>
+          </strong>
+          {{ ' ' }}
+          <slot>{{ props.description }}</slot>
+        </p>
 
-      <span v-if="$slots.actions" :class="cls('actions')">
-        <slot name="actions" />
-      </span>
+        <span v-if="$slots.actions" :class="cls('actions')">
+          <slot name="actions" />
+        </span>
 
-      <button
-        v-if="props.closable"
-        type="button"
-        :aria-label="props.closeLabel"
-        :class="cls('close')"
-        @click="open = false; $emit('close')"
-      >
-        <slot name="close">
-          <Icon :icon="Cancel01Icon" />
-        </slot>
-      </button>
-    </div>
-  </Primitive>
+        <button
+          v-if="props.closable"
+          type="button"
+          :aria-label="props.closeLabel"
+          :class="cls('close')"
+          @click="open = false; $emit('close')"
+        >
+          <slot name="close">
+            <Icon :icon="Cancel01Icon" />
+          </slot>
+        </button>
+      </div>
+    </Primitive>
+  </Transition>
 </template>

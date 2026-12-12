@@ -1,8 +1,11 @@
 import { Alert02Icon } from '@hugeicons/core-free-icons'
-import { mount } from '@vue/test-utils'
+import { config, mount } from '@vue/test-utils'
 import { describe, expect, it } from 'vitest'
 import { h } from 'vue'
 import { Alert } from '../src'
+
+// The default stub renders <transition> as the root, hiding the element the dismiss fade wraps.
+config.global.stubs.transition = false
 
 /** Stand-in for a component icon, e.g. from Lucide. */
 const Bell = () => h('svg')
