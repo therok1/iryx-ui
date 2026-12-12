@@ -83,9 +83,14 @@ const copyClass = computed(() =>
       type="button"
       :class="copyClass"
       :aria-label="copied ? props.copiedLabel : props.copyLabel"
+      :data-copied="copied || undefined"
       @click="copyCode"
     >
-      <Icon :icon="copied ? Tick02Icon : Copy01Icon" />
+      <Icon v-if="isUnstyled" :icon="copied ? Tick02Icon : Copy01Icon" />
+      <template v-else>
+        <Icon :icon="Copy01Icon" />
+        <Icon :icon="Tick02Icon" />
+      </template>
     </button>
   </Primitive>
 </template>

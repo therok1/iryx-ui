@@ -29,6 +29,7 @@ describe('code', () => {
     expect(writeText).toHaveBeenCalledWith('pnpm add iryx-ui')
     await wrapper.vm.$nextTick()
     expect(wrapper.get('button').attributes('aria-label')).toBe('Copied')
+    expect(wrapper.get('button').attributes('data-copied')).toBe('true')
   })
 
   it('copies slotted content when there is no code prop', async () => {
