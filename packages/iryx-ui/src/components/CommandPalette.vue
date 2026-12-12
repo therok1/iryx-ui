@@ -55,6 +55,8 @@ export interface CommandPaletteProps {
   spotlight?: boolean
   /** Emphasise the part of each label that matches the search. */
   highlight?: boolean
+  /** Show `items` as given, for results already searched elsewhere; pair with `v-model:query`. */
+  ignoreFilter?: boolean
   /** Skip built-in classes; you take over styling entirely. */
   unstyled?: boolean
   class?: ClassValue
@@ -85,7 +87,7 @@ const emit = defineEmits<{
 
 const open = defineModel<boolean>('open', { default: false })
 
-const query = ref('')
+const query = defineModel<string>('query', { default: '' })
 
 /*
  * The query is cleared on close rather than on open: clearing on open runs
@@ -158,7 +160,7 @@ const results = computed(() => {
   const filtered = groups.value
     .map(group => ({
       ...group,
-      items: typed
+      items: typed && !props.ignoreFilter
         ? group.items.filter(item => contains(commandHaystack(item, group.label), typed))
         : group.items,
     }))
@@ -172,6 +174,12 @@ const showResults = computed(() => !props.spotlight || query.value.trim() !== ''
 const showFooter = computed(() => props.footer ?? !props.spotlight)
 
 const isEmpty = computed(() => results.value.length === 0)
+
+const listbox = ref<{ highlightFirstItem: () => void }>()
+watch(() => props.items, () => {
+  if (props.ignoreFilter && query.value.trim())
+    listbox.value?.highlightFirstItem()
+})
 
 /**
  * Reka needs a value per item, and a label is not reliably unique — two
@@ -251,7 +259,7 @@ function keysOf(shortcut: string): string[] {
           <DialogTitle>{{ props.label }}</DialogTitle>
         </VisuallyHidden>
 
-        <ListboxRoot highlight-on-hover :class="slotClass('list')">
+        <ListboxRoot ref="listbox" highlight-on-hover :class="slotClass('list')">
           <div :class="slotClass('header')">
             <span :class="slotClass('icon')">
               <Icon :icon="Search01Icon" />

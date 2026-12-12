@@ -157,6 +157,14 @@ The `trailing` slot sits at the end of the search field and receives `close`, so
 
 While the reader types, the part of each label that matches is set in bold, ignoring case and accents. `:highlight="false"` turns it off. A custom `item` slot receives `query` to do its own.
 
+## Searching elsewhere
+
+For results that come from somewhere else — a full-text index, a server — bind `v-model:query`, search on your side, pass the results as `items` and set `ignore-filter` so the palette shows them as given. The first result is highlighted as each batch arrives, so Enter always opens something. This site's own search works this way, over VitePress's local search index.
+
+```vue
+<ICommandPalette v-model:query="query" :items="results" ignore-filter spotlight />
+```
+
 ## The shortcut that opens it
 
 `hotkey` defaults to `mod+k`, where `mod` is Command on Apple platforms and Control everywhere else. It is bound on the window, so it works wherever focus is.
@@ -208,13 +216,14 @@ const command = { label: 'Documentation', href: '/docs', onSelect: () => track('
 | `recentLimit` | `number` | `5` | How many recent commands to keep |
 | `recentLabel` | `string` | `'Recent'` | Heading over the recent commands |
 | `footer` | `boolean` | `true`, `false` under `spotlight` | The keyboard-hint row along the bottom |
+| `ignoreFilter` | `boolean` | `false` | Show `items` as given, for results searched elsewhere |
 | `highlight` | `boolean` | `true` | Emphasise the part of each label that matches the search |
 | `spotlight` | `boolean` | `false` | Open as a bare search field; commands appear only as results once the reader types |
 | `unstyled` | `boolean` | — | Drop built-in classes |
 | `class` | `string` | — | Merged onto the panel |
 | `ui` | `{ overlay?, content?, header?, icon?, input?, viewport?, group?, groupLabel?, item?, itemIcon?, itemLabel?, shortcut?, key?, empty?, footer?, match? }` | — | Per-element class overrides |
 
-`v-model:open` controls it. Nothing is rendered while it is closed.
+`v-model:open` controls it. Nothing is rendered while it is closed. `v-model:query` reads or sets the search text.
 
 ## Events and slots
 

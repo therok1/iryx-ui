@@ -395,3 +395,19 @@ describe('highlighting', () => {
     }
   })
 })
+
+describe('commandPalette driven from outside', () => {
+  it('reports the query and shows items unfiltered when asked', async () => {
+    const wrapper = openPalette({ ignoreFilter: true })
+    await nextTick()
+
+    const input = document.body.querySelector('input') as HTMLInputElement
+    input.value = 'nothing matches this'
+    input.dispatchEvent(new Event('input'))
+    await nextTick()
+
+    expect(wrapper.emitted('update:query')?.at(-1)).toEqual(['nothing matches this'])
+    expect(document.body.textContent).toContain('Go to clients')
+    wrapper.unmount()
+  })
+})
