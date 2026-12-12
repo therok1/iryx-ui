@@ -130,9 +130,9 @@ function onSelect(item: NavigationMenuLinkItem, event: Event) {
           <template v-if="isNavigationGroup(entry)">
             <NavigationMenuTrigger :disabled="entry.disabled" :class="slotClass('link')">
               <slot name="trigger" :item="entry">
-                <Icon v-if="entry.icon" :icon="entry.icon" />
+                <Icon v-if="entry.icon" :icon="entry.icon" data-icon="inline-start" />
                 {{ entry.label }}
-                <Icon :icon="ArrowDown01Icon" :class="slotClass('triggerIcon')" />
+                <Icon :icon="ArrowDown01Icon" data-icon="inline-end" :class="slotClass('triggerIcon')" />
               </slot>
             </NavigationMenuTrigger>
 
@@ -187,7 +187,7 @@ function onSelect(item: NavigationMenuLinkItem, event: Event) {
               :class="slotClass('link')"
             >
               <slot name="item" :item="entry">
-                <Icon v-if="entry.icon" :icon="entry.icon" />
+                <Icon v-if="entry.icon" :icon="entry.icon" data-icon="inline-start" />
                 {{ entry.label }}
               </slot>
             </component>
