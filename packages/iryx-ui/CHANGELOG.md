@@ -1,5 +1,50 @@
 # iryx-ui
 
+## 1.3.0
+
+### Minor Changes
+
+- 1de148d: Solid and outline `IButton`s sit on the same faint `--iryx-field-shadow` as fields.
+- e78ede3: `IToggle`, `ICheckbox`, `IRadioGroup`, `ISwitch`, `IMenubar` and `IToolbar` sit on the same faint `--iryx-field-shadow` as fields and buttons.
+- 3ad9ff0: Fields sit on a faint shadow, `--iryx-field-shadow`, and `ISelect` and `IDatePicker` deepen it to `--iryx-field-shadow-hover` under the pointer. Dark mode uses a hairline of light along the top edge instead. Set both to `none` for flat fields.
+- 0483797: `IKbd` gains `variant="plain"`, which drops the key-cap border and the monospace face. `ICommandPalette` gains a `trailing` slot after the search field, which receives `close`.
+- 11fcaf0: Add the `--iryx-ease-out`, `--iryx-ease-in-out` and `--iryx-ease-drawer` easing tokens, with `ease-out-strong`, `ease-in-out-strong` and `ease-drawer` utilities. Exit animations no longer use `ease-in`. Under reduced motion, dialogs, drawers, toasts and expanding sections now fade instead of moving, and the theme no longer cuts animations in the rest of your app. The undocumented `--iryx-drawer-ease` and `--iryx-collapsible-ease` are replaced by `--iryx-ease-drawer`.
+- 5745973: Overlays now close faster than they open: `IDialog` enters over 200ms and leaves in 150ms, `IDrawer` leaves in 250ms. `ICommandPalette` opens and closes instantly, since it is usually summoned from the keyboard. Toasts take 250ms to arrive, and in a top viewport they drop in from above instead of rising from below.
+- fbc5390: `ICommandPalette` exposes the search text as `v-model:query` and takes `ignore-filter`, so results searched elsewhere (a full-text index, a server) are shown as given, with the first one highlighted as each batch arrives.
+  
+  Group labels in `ICommandPalette` drop the uppercase mono style for plain sans text.
+- 73d4072: `ICommandPalette` leaves out the keyboard-hint footer unless `footer` is set. Add `footer` to keep it.
+- 670e564: `ICommandPalette` sets the part of each label that matches the search in bold, ignoring case and accents. Turn it off with `:highlight="false"`. The `item` slot now receives `query`, and `highlightParts` is exported for custom rows.
+- 9062622: Popovers, menus, hover cards, tooltips, the combobox and the date picker now grow out of their trigger instead of fading in place, and leave faster than they arrive. `ISelect` gains the same entrance. Inside `IApp`, tooltips share one hover timer, so moving from one open tooltip to the next opens it instantly; `ITooltip`'s `delay` now applies per tooltip.
+- 2203dfe: `IButton` and `IToggle` now shrink to 97% when pressed instead of nudging down a pixel, so an `IButton` no longer claims `translate` (it claims `scale` instead). `IToggle` had no press feedback before. The press, `ISwitch`'s thumb and `IRating`'s stars use the new `ease-out-strong` curve.
+- 8ae9af5: `ICommandPalette` gains `spotlight`: it opens as a single search field, with an `Esc` hint, and commands appear only as results once the reader types. The dialog, drawer and command palette backdrops are lighter, at 30% black instead of 50%.
+
+### Patch Changes
+
+- fbfa348: `IAvatarGroup` avatars lift on hover with the library's quicker ease-out curve, at 200ms instead of 300ms.
+- 8d0cb38: Bars and donut slices dim on hover with the library's ease-out curve.
+- c3bf5a7: `IBarChart` and `ILineChart` honour `:legend="false"` with two or more series, so an `IChartLegend` placed beside the chart no longer appears twice.
+- c3bf5a7: `IChartLegend` has no bottom padding of its own, so it lines up with a title when placed beside one. The charts keep the gap under the legend they draw.
+- 5fc1863: The `ICode` copy button cross-fades its icon to the tick instead of swapping it, and shrinks slightly on press.
+- 47527ef: `IAlert` and `IBanner` fade out when dismissed instead of vanishing.
+- 66b978f: Expanding sections move with the library's motion curves: chevrons rotate on the strong ease-out, the tabs indicator and sidebar width ease in and out. `INavigationMenu` scales its panel in like a popover and slides content toward the trigger you move to.
+- b5a647a: The close buttons on `IAlert`, `IBanner` and toasts, and the toast action, shrink on press like other buttons. The `IBanner` close button now fades on hover; one of its two transition classes was overriding the other.
+- aa79d70: Invalid fields, required markers and form errors use the `danger` token instead of Tailwind's raw `red-500`, so they follow the theme in both modes.
+- efeadf3: Gradient fills on `IButton`, `IBanner`, `IPagination` and `IStepper` no longer show a thin line of the opposite end of the gradient along their top and bottom edges.
+- fe6ffbd: `IKbd` keys render in the sans font in every variant, instead of the browser's monospace default.
+- 1991cea: `INavigationMenu` links and triggers tighten their padding on the icon side, like `IButton`.
+- 05ae785: `INavigationMenu` moves at a relaxed pace between panels: content slides 48px over 250ms, and the panel resizes over 300ms.
+- 12ffa86: `INavigationMenu` centres its panel under the menu instead of moving it under each trigger, so it opens in place and only resizes, with the content sliding, as you move between triggers.
+- a3d4593: `IPagination` pages shrink on press like buttons, and the current page sits on the field shadow like a solid button.
+- 6f30a00: Disabled `ICommandPalette` items fade like disabled menu and select items, instead of carrying a faint strikethrough.
+- 30f8b83: `IProgress` and the `IStepper` connector move on the library's ease-out curve; the connector now fades to its completed colour.
+- 66c8211: `ISelect` and `ICombobox` show the selected item's check mark at the end of the row instead of the start, so labels line up whether or not they are selected.
+- f6c5397: `ISidebar` collapses and expands smoothly. Icons hold their place while the width changes, labels and section headings fade, and open groups fold shut before they turn into menus. The collapsed rail is now 58px, which centres the icons at their expanded inset. Picking from a collapsed group's menu no longer pops its tooltip up, and the nav no longer shows a scrollbar mid-animation.
+- 6ec3014: Offsets and sizes that were hard-coded in `rem` now follow the spacing scale, so a project that changes `--spacing` moves them with everything else. `IScrollFade`'s default `size` is now `calc(var(--spacing) * 8)`, which is still 2rem at the default scale.
+- fd3d0bd: The vertical `IStepper` connector now runs from one circle to the next, with no gap at either end. Each title lines up with the centre of its circle.
+- 768695f: The `ITable` expand chevron now turns instead of snapping to its open angle.
+- c3e019e: Toasts sit on a lighter shadow (`shadow-md`, as on tooltips and select lists).
+
 ## 1.2.3
 
 ### Patch Changes
