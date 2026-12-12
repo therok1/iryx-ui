@@ -21,14 +21,14 @@ export const kbdTheme = tv({
     separator: 'text-current',
   },
   variants: {
-    variant: {
-      outline: { key: 'border border-current/25' },
-      plain: { key: 'font-sans' },
-    },
     size: {
       xs: { root: 'gap-0.5', key: 'h-4 min-w-4 px-1 text-[0.625rem]', separator: 'px-0.5 text-[0.625rem]' },
       sm: { root: 'gap-0.5', key: 'h-5 min-w-5 px-1 text-xs', separator: 'px-0.5 text-xs' },
       md: { root: 'gap-1', key: 'h-6 min-w-6 px-1.5 text-sm', separator: 'px-0.5 text-sm' },
+    },
+    variant: {
+      outline: { key: 'border border-current/25' },
+      plain: { key: 'min-w-0 px-0.5 font-sans' },
     },
   },
   defaultVariants: {
