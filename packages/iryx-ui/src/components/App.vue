@@ -3,7 +3,7 @@ import type { ConfigProviderProps } from 'reka-ui'
 import type { ClassValue } from '../class-value'
 import type { Appearance } from '../composables/appearance'
 import type { Theme, ThemePresetName } from '../theme/presets'
-import { ConfigProvider, Primitive } from 'reka-ui'
+import { ConfigProvider, Primitive, TooltipProvider } from 'reka-ui'
 import { computed, provide, reactive, watch } from 'vue'
 import { initAppearance, useAppearance } from '../composables/appearance'
 import { defaultConfig, iryxUiConfigKey, useIryxUiConfig } from '../config'
@@ -92,8 +92,10 @@ const configProviderProps = computed<ConfigProviderProps>(() => ({
 
 <template>
   <ConfigProvider v-bind="configProviderProps">
-    <Primitive :as="props.as" :class="props.class">
-      <slot />
-    </Primitive>
+    <TooltipProvider>
+      <Primitive :as="props.as" :class="props.class">
+        <slot />
+      </Primitive>
+    </TooltipProvider>
   </ConfigProvider>
 </template>

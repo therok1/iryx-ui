@@ -96,6 +96,8 @@ The side is a preference: the tooltip flips when there is not enough room on tha
 ```
 </Demo>
 
+Inside [`IApp`](/components/app), every tooltip shares one timer: once one is open, moving to the next opens it at once, with no delay and no animation. Outside it, each tooltip waits on its own.
+
 ## Rich content
 
 Use the `content` slot when the tooltip needs markup. It closes as soon as the pointer leaves, so anything the reader has to interact with belongs in an [`IPopover`](/components/popover) or a dialog.

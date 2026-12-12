@@ -10,7 +10,7 @@ export const comboboxTheme = tv({
     tag: 'inline-flex shrink-0 items-center rounded-control border border-border bg-background font-medium whitespace-nowrap text-foreground data-[state=active]:border-primary data-[state=active]:bg-accent',
     tagText: 'truncate',
     tagDelete: 'flex shrink-0 cursor-pointer items-center rounded-full text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:text-danger focus-visible:ring-2 focus-visible:ring-primary/50',
-    content: 'z-50 max-h-64 w-(--reka-combobox-trigger-width) min-w-32 overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-md',
+    content: 'z-50 max-h-64 w-(--reka-combobox-trigger-width) min-w-32 origin-(--reka-popper-transform-origin) overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-md data-[state=closed]:animate-popover-out data-[state=open]:animate-popover-in',
     viewport: 'max-h-64 overflow-y-auto p-1',
     item: 'relative flex w-full cursor-pointer items-center rounded-xl py-1.5 pr-2 pl-8 text-sm outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground',
     itemIndicator: 'absolute left-2 flex items-center justify-center text-primary [&_svg]:size-4',

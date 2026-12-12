@@ -4,7 +4,7 @@ eyebrow: Layout & structure
 
 # IApp
 
-The root wrapper. It provides the reactive config every component reads, applies a theme, sets the starting appearance, and forwards Reka UI's `ConfigProvider` options for direction and locale.
+The root wrapper. It provides the reactive config every component reads, applies a theme, sets the starting appearance, and forwards Reka UI's `ConfigProvider` options for direction and locale. It also shares one hover timer across every [`ITooltip`](/components/tooltip), so moving between tooltips skips the delay.
 
 ```vue
 <template>

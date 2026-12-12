@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import type { FunctionalComponent } from 'vue'
 import type { ClassValue } from '../class-value'
 import {
+  injectTooltipProviderContext,
   TooltipArrow,
   TooltipContent,
   TooltipPortal,
@@ -40,6 +42,9 @@ const props = withDefaults(defineProps<TooltipProps>(), {
   unstyled: undefined,
 })
 
+const sharedProvider = injectTooltipProviderContext(null)
+const Passthrough: FunctionalComponent = (_, { slots }) => slots.default?.()
+
 const open = defineModel<boolean | undefined>('open', { default: undefined })
 
 const config = useIryxUiConfig()
@@ -58,8 +63,8 @@ const arrowClass = computed(() =>
 </script>
 
 <template>
-  <TooltipProvider :delay-duration="props.delay">
-    <TooltipRoot v-model:open="open" :disabled="props.disabled">
+  <component :is="sharedProvider ? Passthrough : TooltipProvider">
+    <TooltipRoot v-model:open="open" :disabled="props.disabled" :delay-duration="props.delay">
       <TooltipTrigger as-child>
         <slot name="trigger" />
       </TooltipTrigger>
@@ -78,5 +83,5 @@ const arrowClass = computed(() =>
         </TooltipContent>
       </TooltipPortal>
     </TooltipRoot>
-  </TooltipProvider>
+  </component>
 </template>
