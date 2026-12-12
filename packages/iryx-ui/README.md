@@ -136,6 +136,10 @@ Two knobs. `--iryx-radius` is `rounded-lg`, with the rest of the scale derived f
 
 `applyTheme({ radius, controlRadius })` sets the same pair at runtime.
 
+## Motion
+
+Three easing tokens, each with a Tailwind utility: `--iryx-ease-out` (`ease-out-strong`) for entering and leaving, `--iryx-ease-in-out` (`ease-in-out-strong`) for movement across the screen, `--iryx-ease-drawer` (`ease-drawer`) for drawers and expanding sections. Under `prefers-reduced-motion`, overlays and expanding sections fade instead of moving.
+
 ## TypeScript
 
 The plugin registers every component under the `I` prefix, and the package declares

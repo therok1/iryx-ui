@@ -188,15 +188,29 @@ app.use(createIryxUi({ unstyled: true }))
 
 ## Motion
 
-Every animation and transition in the library shortens to almost nothing when the reader's system asks for reduced motion. The guard ships in `theme.css`, so importing it is the whole setup: the preference is set once, for everything.
+Three curves drive every animation, each a token you can override and a Tailwind utility you can use in your own components:
+
+| Token | Utility | For |
+| --- | --- | --- |
+| `--iryx-ease-out` | `ease-out-strong` | Anything entering or leaving |
+| `--iryx-ease-in-out` | `ease-in-out-strong` | Something moving across the screen |
+| `--iryx-ease-drawer` | `ease-drawer` | Drawers, sheets and expanding sections |
+
+```css
+:root {
+  --iryx-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+}
+```
+
+When the reader's system asks for reduced motion, nothing moves but nothing pops either: dialogs, drawers, toasts and expanding sections fade instead of scaling or sliding, and transitions finish instantly. The guard ships in `theme.css`, so importing it is the whole setup: the preference is set once, for everything.
 
 ```css
 @import "tailwindcss";
 @import "iryx-ui/theme.css"; /* the guard comes with it */
 ```
 
-Shortened rather than removed, and the difference matters. Reka unmounts a dialog, drawer, popover or toast when its exit animation raises `animationend`; with `animation: none` that event never fires, so the overlay stays mounted forever with nothing on screen to close. A `0.01ms` duration finishes imperceptibly and still fires the event.
+The moving keyframes are swapped for fades rather than removed, and the difference matters. Reka unmounts a dialog, drawer, popover or toast when its exit animation raises `animationend`; with `animation: none` that event never fires, so the overlay stays mounted forever with nothing on screen to close.
 
-The two looping indicators are handled separately, because "run once, instantly" leaves an animation wherever its last keyframe lands. The indeterminate [`IProgress`](/components/progress) bar travels past the end of its own track, so it is parked at the start instead; [`ITable`](/components/table)'s loading bar becomes a steady rule. Both still read as busy without moving.
+The two looping indicators are handled separately. The indeterminate [`IProgress`](/components/progress) bar travels past the end of its own track, so it is parked at the start instead; [`ITable`](/components/table)'s loading bar becomes a steady rule. Both still read as busy without moving.
 
-If you animate your own components, the same rule is worth following — shorten, don't remove, anything an unmount is waiting on.
+If you animate your own components, the same rule is worth following — fade, don't remove, anything an unmount is waiting on.

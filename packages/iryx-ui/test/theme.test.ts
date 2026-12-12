@@ -26,7 +26,7 @@ function tokensIn(source: string): string[] {
  * do not change between light and dark, so redeclaring them under `.dark` would
  * be noise that every future theme has to keep in sync for no benefit.
  */
-const modeAgnosticTokens = ['--iryx-font-sans', '--iryx-radius', '--iryx-control-radius']
+const modeAgnosticTokens = ['--iryx-font-sans', '--iryx-radius', '--iryx-control-radius', '--iryx-ease-out', '--iryx-ease-in-out', '--iryx-ease-drawer']
 
 /**
  * A token is only usable if it is declared for both modes and exposed to
@@ -189,9 +189,14 @@ describe('reduced motion', () => {
     expect(themeCss).toContain('@media (prefers-reduced-motion: reduce)')
   })
 
-  it('shortens animations rather than removing them', () => {
-    expect(guard).toContain('animation-duration: 0.01ms !important')
+  it('trades every moving keyframe for a fade', () => {
     expect(guard).toContain('transition-duration: 0.01ms !important')
+    const moving = [...themeCss.matchAll(/@keyframes ([\w-]+) \{[^@]*?(?:transform|translate|scale|height):/g)]
+      .map(([, name]) => name)
+      .filter(name => !/^(?:progress-indeterminate|toast-swipe-out|iryx-)/.test(name!))
+    expect(moving.length).toBeGreaterThan(10)
+    for (const name of moving)
+      expect(guard).toMatch(new RegExp(`@keyframes ${name} \\{ (?:from|to) \\{ opacity: 0; \\} \\}`))
   })
 
   it('does not disable animation globally, which would strand Presence', () => {
@@ -269,6 +274,10 @@ describe('rounded-control merging', () => {
 
   it('loses to a consumer class too', () => {
     expect(buttonTheme({ class: 'rounded-md' })).not.toContain('rounded-control')
+  })
+
+  it('lets a consumer easing replace a custom curve', () => {
+    expect(buttonTheme({ class: 'ease-out-strong ease-linear' })).not.toContain('ease-out-strong')
   })
 
   it('lets a consumer replace a custom keyframe animation', () => {

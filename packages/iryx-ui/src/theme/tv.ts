@@ -23,6 +23,7 @@ export const tv = createTV({
          * on a slot do not fight.
          */
         animate: [{ animate: [() => true] }],
+        ease: [{ ease: ['out-strong', 'in-out-strong', 'drawer'] }],
       },
     },
   },
