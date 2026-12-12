@@ -9,15 +9,17 @@ export const stepperTheme = tv({
     content: 'flex flex-col gap-0.5',
     title: 'text-sm font-medium text-foreground',
     description: 'text-xs text-muted-foreground',
-    separator: 'h-px flex-1 bg-border group-data-[state=completed]:bg-primary',
+    separator: 'h-px flex-1 bg-border transition-colors group-data-[state=completed]:bg-primary',
   },
   variants: {
     orientation: {
       horizontal: {},
       vertical: {
-        root: 'flex-col gap-2',
-        item: 'flex-none flex-col items-stretch gap-2',
-        separator: 'ml-4 h-6 w-px flex-none',
+        root: 'flex-col',
+        item: 'flex-none flex-col items-stretch pb-6 last:pb-0',
+        trigger: 'items-start',
+        content: 'pt-1.5',
+        separator: 'absolute top-8 bottom-0 left-4 h-auto w-px flex-none -translate-x-1/2',
       },
     },
   },
