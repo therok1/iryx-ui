@@ -15,7 +15,7 @@ export const tableTheme = tv({
     headGutter: 'w-px border-b border-border px-3 py-3 align-middle',
     actions: 'w-px px-3 py-3 text-end align-middle whitespace-nowrap',
     headActions: 'w-px border-b border-border px-3 py-3 align-middle',
-    expandButton: 'inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-[transform,color,background-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-4',
+    expandButton: 'inline-flex size-6 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-[rotate,color,background-color,box-shadow] duration-200 ease-out-strong outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-4',
     expandedRow: 'bg-muted/30',
     expandedCell: 'p-0',
     empty: 'px-3 py-10 text-center text-sm text-muted-foreground',

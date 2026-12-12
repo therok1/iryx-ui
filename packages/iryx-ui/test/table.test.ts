@@ -251,6 +251,11 @@ describe('iTable expansion', () => {
     expect(wrapper.findAll('tbody button')[0]!.attributes('aria-expanded')).toBe('true')
   })
 
+  it('animates the chevron on rotate, which a transform transition misses', () => {
+    const wrapper = mount(Table, { props: { rows, columns, expandable: true } })
+    expect(wrapper.get('tbody button').classes()).toContain('transition-[rotate,color,background-color,box-shadow]')
+  })
+
   it('hides the chevron on a row that cannot expand', () => {
     const wrapper = mount(Table, {
       props: { rows, columns, expandable: true, canExpandRow: (row: any) => row.id === 1 },

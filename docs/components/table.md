@@ -225,6 +225,32 @@ Bind `v-model:selection` to get a checkbox column, with the header checkbox hand
 ```
 </Demo>
 
+## Expandable rows
+
+Set `expandable` for a chevron at the start of each row, and fill the `expanded` slot with what opens under it. `v-model:expanded` holds the open row keys.
+
+<Demo stack>
+<template #demo>
+<ICard padding="none" class="w-full overflow-hidden">
+<ITable :columns="columns" :rows="rows" row-key="id" expandable>
+<template #expanded="{ row }">
+<p class="px-4 py-3 text-sm text-muted-foreground">{{ row.client }} was invoiced {{ row.total }} on {{ row.reference }}.</p>
+</template>
+</ITable>
+</ICard>
+</template>
+
+```vue
+<ITable :columns="columns" :rows="rows" row-key="id" expandable>
+  <template #expanded="{ row }">
+    <p class="px-4 py-3 text-sm text-muted-foreground">
+      {{ row.client }} was invoiced {{ row.total }} on {{ row.reference }}.
+    </p>
+  </template>
+</ITable>
+```
+</Demo>
+
 ## Client or server
 
 The presence of `total` decides the mode, and nothing else:
