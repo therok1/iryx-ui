@@ -69,6 +69,23 @@ export function pushRecent(recent: string[], id: string, limit: number): string[
   return [id, ...recent.filter(existing => existing !== id)].slice(0, Math.max(0, limit))
 }
 
+/** Splits `text` around the first stretch that equals `query` under `collator`. */
+export function highlightParts(text: string, query: string, collator: Intl.Collator): { text: string, match: boolean }[] {
+  const typed = query.trim()
+  if (!typed)
+    return [{ text, match: false }]
+  for (let i = 0; i + typed.length <= text.length; i++) {
+    if (collator.compare(text.slice(i, i + typed.length), typed) === 0) {
+      return [
+        { text: text.slice(0, i), match: false },
+        { text: text.slice(i, i + typed.length), match: true },
+        { text: text.slice(i + typed.length), match: false },
+      ].filter(part => part.text)
+    }
+  }
+  return [{ text, match: false }]
+}
+
 /**
  * Everything a query should match against: the label, the group it sits in,
  * and any keywords. Joined rather than tested separately so a query spanning

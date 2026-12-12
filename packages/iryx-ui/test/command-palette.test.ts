@@ -2,7 +2,7 @@ import { mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
 import { CommandPalette } from '../src'
-import { commandHaystack, commandId, matchesHotkey, pushRecent, toCommandGroups } from '../src/composables/command-palette'
+import { commandHaystack, commandId, highlightParts, matchesHotkey, pushRecent, toCommandGroups } from '../src/composables/command-palette'
 
 const items = [
   {
@@ -363,5 +363,35 @@ describe('recent helpers', () => {
   it('moves a repeat to the front and trims to the limit', () => {
     expect(pushRecent(['a', 'b', 'c'], 'c', 5)).toEqual(['c', 'a', 'b'])
     expect(pushRecent(['a', 'b', 'c'], 'd', 3)).toEqual(['d', 'a', 'b'])
+  })
+})
+
+describe('highlighting', () => {
+  const collator = new Intl.Collator('en', { sensitivity: 'base' })
+
+  it('splits around the first match, ignoring case and accents', () => {
+    expect(highlightParts('Create Invoice', 'invoice', collator)).toEqual([
+      { text: 'Create ', match: false },
+      { text: 'Invoice', match: true },
+    ])
+    expect(highlightParts('Résumé', 'resume', collator)).toEqual([{ text: 'Résumé', match: true }])
+  })
+
+  it('leaves a label alone when the query matched elsewhere', () => {
+    expect(highlightParts('Go to invoices', 'billing', collator)).toEqual([{ text: 'Go to invoices', match: false }])
+  })
+
+  it('marks the match in the list, unless turned off', async () => {
+    for (const highlight of [true, false]) {
+      const wrapper = openPalette({ highlight })
+      await nextTick()
+      const input = document.body.querySelector('input') as HTMLInputElement
+      input.value = 'create'
+      input.dispatchEvent(new Event('input'))
+      await nextTick()
+      expect(document.body.querySelector('mark')?.textContent).toBe(highlight ? 'Create' : undefined)
+      wrapper.unmount()
+      document.body.innerHTML = ''
+    }
   })
 })

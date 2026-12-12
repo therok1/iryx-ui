@@ -18,7 +18,7 @@ import {
   VisuallyHidden,
 } from 'reka-ui'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { commandHaystack, commandId, matchesHotkey, pushRecent, toCommandGroups } from '../composables/command-palette'
+import { commandHaystack, commandId, highlightParts, matchesHotkey, pushRecent, toCommandGroups } from '../composables/command-palette'
 import { useIryxUiConfig } from '../config'
 import { commandPaletteTheme } from '../theme/command-palette'
 import Icon from './Icon.vue'
@@ -53,12 +53,14 @@ export interface CommandPaletteProps {
   footer?: boolean
   /** Just a search field until the reader types; commands appear only as results. */
   spotlight?: boolean
+  /** Emphasise the part of each label that matches the search. */
+  highlight?: boolean
   /** Skip built-in classes; you take over styling entirely. */
   unstyled?: boolean
   class?: ClassValue
   ui?: Partial<Record<
     'overlay' | 'content' | 'header' | 'icon' | 'input' | 'viewport' | 'group'
-    | 'groupLabel' | 'item' | 'itemIcon' | 'itemLabel' | 'shortcut' | 'key' | 'empty' | 'footer' | 'list',
+    | 'groupLabel' | 'item' | 'itemIcon' | 'itemLabel' | 'shortcut' | 'key' | 'empty' | 'footer' | 'list' | 'match',
     string
   >>
 }
@@ -70,6 +72,7 @@ const props = withDefaults(defineProps<CommandPaletteProps>(), {
   hotkey: 'mod+k',
   closeOnSelect: true,
   footer: undefined,
+  highlight: true,
   recentLimit: 5,
   recentLabel: 'Recent',
   unstyled: undefined,
@@ -95,6 +98,11 @@ watch(open, (value) => {
 })
 
 const { contains } = useFilter({ sensitivity: 'base' })
+const collator = new Intl.Collator(undefined, { sensitivity: 'base' })
+
+function labelParts(label: string) {
+  return props.highlight ? highlightParts(label, query.value, collator) : [{ text: label, match: false }]
+}
 
 const groups = computed(() => toCommandGroups(props.items))
 
@@ -284,11 +292,11 @@ function keysOf(shortcut: string): string[] {
                 :class="slotClass('item')"
                 @select="onSelect(item, group.sources[itemIndex] ?? group.label)"
               >
-                <slot name="item" :item="item">
+                <slot name="item" :item="item" :query="query">
                   <span v-if="item.icon" :class="slotClass('itemIcon')">
                     <Icon :icon="item.icon" />
                   </span>
-                  <span :class="slotClass('itemLabel')">{{ item.label }}</span>
+                  <span :class="slotClass('itemLabel')"><template v-for="(part, partIndex) in labelParts(item.label)" :key="partIndex"><mark v-if="part.match" :class="slotClass('match')">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template></span>
                   <!--
                     Rendered by `IKbd` rather than inline, so a shortcut in the
                     palette and one shown anywhere else are the same chips —

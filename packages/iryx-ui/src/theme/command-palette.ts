@@ -14,6 +14,7 @@ export const commandPaletteTheme = tv({
     item: 'flex cursor-pointer items-center gap-3 rounded-xl px-2 py-2 text-sm outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:text-muted-foreground data-[disabled]:line-through data-[disabled]:decoration-border data-[disabled]:opacity-60 data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground',
     itemIcon: 'shrink-0 text-muted-foreground [&_svg]:size-4',
     itemLabel: 'min-w-0 flex-1 truncate',
+    match: 'bg-transparent font-semibold text-current',
     shortcut: 'pointer-events-none ms-auto flex shrink-0 gap-1',
     key: 'rounded border border-border px-1.5 py-0.5 font-mono text-xs text-muted-foreground',
     empty: 'px-2 py-8 text-center text-sm text-muted-foreground',
