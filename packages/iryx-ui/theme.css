@@ -44,8 +44,8 @@
   --iryx-danger-muted-foreground: oklch(0.505 0.213 27.518);
   --iryx-danger-border: oklch(0.885 0.062 18.334);
 
-  --iryx-field-shadow: 0 1px 2px 0 oklch(0 0 0 / 0.06);
-  --iryx-field-shadow-hover: 0 2px 4px 0 oklch(0 0 0 / 0.08);
+  --iryx-field-shadow: 0 2px 2px 0 oklch(0 0 0 / 0.04);
+  --iryx-field-shadow-hover: 0 2px 2px 0 oklch(0 0 0 / 0.04), 0 8px 8px -8px oklch(0 0 0 / 0.04);
   --iryx-info: oklch(0.546 0.245 262.881);
   --iryx-info-foreground: oklch(1 0 0);
   --iryx-info-muted: oklch(0.97 0.014 254.604);
