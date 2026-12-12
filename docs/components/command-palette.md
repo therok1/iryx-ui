@@ -192,7 +192,7 @@ The demos on this page pass `:hotkey="null"` so they cannot fight the site's own
 
 ## Disabled commands
 
-A command with `disabled` still appears, struck through and carrying `aria-disabled`, but cannot be chosen and is skipped by the arrow keys. That is **Archive invoice** in the first palette on this page.
+A command with `disabled` still appears, faded and carrying `aria-disabled`, but cannot be chosen and is skipped by the arrow keys. That is **Archive invoice** in the first palette on this page.
 
 ## Links
 
