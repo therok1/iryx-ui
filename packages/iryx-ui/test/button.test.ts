@@ -61,22 +61,22 @@ describe('button transitions', () => {
   it('animates colour and motion but never geometry', () => {
     const classes = mount(Button).attributes('class') ?? ''
     expect(classes).not.toContain('transition-all')
-    expect(classes).toContain('transition-[color,background-color,border-color,box-shadow,opacity,filter,translate]')
+    expect(classes).toContain('transition-[color,background-color,border-color,box-shadow,opacity,filter,scale]')
   })
 })
 
 describe('button press', () => {
-  it('nudges down on press for surface variants', () => {
+  it('shrinks on press for surface variants', () => {
     for (const variant of ['solid', 'outline', 'ghost'] as const) {
       expect(mount(Button, { props: { variant } }).attributes('class'))
-        .toContain('active:translate-y-px')
+        .toContain('active:scale-97')
     }
   })
 
   it('leaves the link variant in place', () => {
     // The base class is still present, so the override must cancel it.
     expect(mount(Button, { props: { variant: 'link' } }).attributes('class'))
-      .toContain('active:translate-y-0')
+      .toContain('active:scale-100')
   })
 })
 

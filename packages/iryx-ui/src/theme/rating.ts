@@ -17,7 +17,7 @@ export const ratingTheme = tv({
     },
     interactive: {
       true: {
-        item: 'cursor-pointer transition-transform hover:scale-110 active:scale-95',
+        item: 'cursor-pointer transition-transform ease-out-strong hover:scale-110 active:scale-95',
         items: 'gap-0.5',
       },
       false: { items: 'gap-0.5' },

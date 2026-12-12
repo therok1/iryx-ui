@@ -1,13 +1,13 @@
 import { tv } from './tv'
 
 export const buttonTheme = tv({
-  base: 'inline-flex shrink-0 touch-manipulation items-center justify-center gap-2 rounded-control border border-transparent font-medium no-underline transition-[color,background-color,border-color,box-shadow,opacity,filter,translate] outline-none focus-visible:ring-2 focus-visible:ring-primary/50 active:translate-y-px disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  base: 'inline-flex shrink-0 touch-manipulation items-center justify-center gap-2 rounded-control border border-transparent font-medium no-underline transition-[color,background-color,border-color,box-shadow,opacity,filter,scale] ease-out-strong outline-none focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-97 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   variants: {
     variant: {
       solid: 'bg-linear-to-b from-primary-from to-primary-to text-primary-foreground hover:brightness-110 active:brightness-95',
       outline: 'border-border bg-input text-foreground hover:bg-accent hover:text-accent-foreground',
       ghost: 'text-foreground hover:bg-accent hover:text-accent-foreground',
-      link: 'text-primary underline-offset-4 hover:underline active:translate-y-0',
+      link: 'text-primary underline-offset-4 hover:underline active:scale-100',
     },
     size: {
       xs: 'h-7 gap-1.5 px-2 text-xs has-[[data-icon=inline-end]]:pr-1.5 has-[[data-icon=inline-start]]:pl-1.5 [&_svg]:size-3.5',
