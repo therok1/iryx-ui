@@ -61,7 +61,7 @@ export interface LineChartProps {
    * data changes underneath it.
    */
   animate?: ChartAnimate
-  /** Drop the legend. Only honoured for a single series. */
+  /** Drop the legend, e.g. to place an `IChartLegend` yourself. Keep one in view from two series up. */
   legend?: boolean
   /**
    * Force zero onto the axis. Off by default: a line is read by its shape, and
@@ -121,8 +121,7 @@ const series = computed<ChartSeries[]>(() => {
 
 const isMulti = computed(() => series.value.length > 1)
 
-/** Mandatory from two series up: colour alone is not a dependable identity. */
-const showLegend = computed(() => isMulti.value || (props.legend && series.value[0]!.name != null))
+const showLegend = computed(() => props.legend && (isMulti.value || series.value[0]!.name != null))
 
 function readValue(datum: LineChartDatum, key: string): SparseValue {
   const raw = datum[key]
@@ -431,7 +430,7 @@ function slotClass(slot: keyof NonNullable<LineChartProps['ui']>, extra?: ClassV
     :aria-label="props.label"
     :class="slotClass('root', props.class)"
   >
-    <ChartLegend v-if="showLegend" :series="series" :unstyled="props.unstyled" />
+    <ChartLegend v-if="showLegend" :series="series" :unstyled="props.unstyled" :class="isUnstyled ? undefined : 'pb-4'" />
 
     <div :class="isUnstyled ? undefined : theme.plot()">
       <svg

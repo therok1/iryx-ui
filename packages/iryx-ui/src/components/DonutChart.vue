@@ -436,6 +436,7 @@ function sliceClass(index: number) {
       :series="legendSeries"
       :active="hovered == null ? undefined : slices.findIndex(slice => slice.index === hovered)"
       :unstyled="props.unstyled"
+      :class="isUnstyled ? undefined : 'pb-4'"
     />
 
     <div :class="isUnstyled ? undefined : theme.plot()">

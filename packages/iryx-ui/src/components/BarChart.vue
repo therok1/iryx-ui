@@ -55,7 +55,7 @@ export interface BarChartProps {
    * the data changes underneath it.
    */
   animate?: ChartAnimate
-  /** Drop the legend. Only honoured for a single series — see below. */
+  /** Drop the legend, e.g. to place an `IChartLegend` yourself. Keep one in view from two series up. */
   legend?: boolean
   /** Word for the stacked tooltip's sum — override for non-English apps. */
   totalLabel?: string
@@ -109,12 +109,7 @@ const series = computed<ChartSeries[]>(() => {
 
 const isMulti = computed(() => series.value.length > 1)
 
-/**
- * Colour alone is not a dependable identity channel, so from two series up the
- * legend is not optional — `legend: false` only silences the single-series
- * case, where the chart's own title already names what is plotted.
- */
-const showLegend = computed(() => isMulti.value || (props.legend && series.value[0]!.name != null))
+const showLegend = computed(() => props.legend && (isMulti.value || series.value[0]!.name != null))
 
 function readValue(datum: BarChartDatum, key: string): SparseValue {
   const raw = datum[key]
@@ -462,7 +457,7 @@ function barClass(bar: Bar) {
     :aria-label="props.label"
     :class="slotClass('root', props.class)"
   >
-    <ChartLegend v-if="showLegend" :series="series" :unstyled="props.unstyled" />
+    <ChartLegend v-if="showLegend" :series="series" :unstyled="props.unstyled" :class="isUnstyled ? undefined : 'pb-4'" />
 
     <div :class="isUnstyled ? undefined : theme.plot()">
       <svg

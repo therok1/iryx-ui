@@ -133,7 +133,7 @@ const regions = [
 ```
 </Demo>
 
-A legend appears automatically from two series up; `legend` is honoured only for a single series. When series come and go, give each one a `slot` so its colour stays with the entity.
+A legend appears automatically from two series up. Turn it off with `:legend="false"` only when you place an [`IChartLegend`](/components/chart-legend) yourself: colour alone cannot tell the series apart. When series come and go, give each one a `slot` so its colour stays with the entity.
 
 ## Stacked
 
@@ -291,7 +291,7 @@ It plays **once**, on the first paint with something to draw — not again when 
 | `ticks` | `number` | `5` | Target tick count; the axis lands on round numbers |
 | `axis` | `boolean` | `true` | Draw the value axis and its gridlines |
 | `animate` | `boolean` or `{ duration, easing }` | `true` | Reveal on the first paint; `false` turns it off |
-| `legend` | `boolean` | `true` | Only honoured for a single series |
+| `legend` | `boolean` | `true` | Draw the legend; turn off to place an `IChartLegend` yourself |
 | `zero` | `boolean` | `false` | Force zero onto the axis |
 | `locale` | `string` | — | Locale for every number in the chart |
 | `format` | `Intl.NumberFormatOptions` | — | Options for every number in the chart |

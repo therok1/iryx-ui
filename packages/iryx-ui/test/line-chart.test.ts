@@ -271,14 +271,15 @@ describe('multi-series charts', () => {
     expect(colors[1]).toContain('--iryx-chart-2')
   })
 
-  /**
-   * Colour alone is never a dependable identity channel, so the legend is not
-   * optional once there are two series to tell apart.
-   */
-  it('forces a legend on for two or more series', async () => {
-    const wrapper = await mountChart({ data: multi, series: twoSeries, legend: false })
+  it('draws a legend for two or more series', async () => {
+    const wrapper = await mountChart({ data: multi, series: twoSeries })
     expect(wrapper.get('ul').text()).toContain('Revenue')
     expect(wrapper.get('ul').text()).toContain('Expenses')
+  })
+
+  it('drops the legend for two series when asked, for one placed elsewhere', async () => {
+    const wrapper = await mountChart({ data: multi, series: twoSeries, legend: false })
+    expect(wrapper.find('ul').exists()).toBe(false)
   })
 
   it('leaves the legend off for a single unnamed series', async () => {
