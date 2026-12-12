@@ -177,10 +177,10 @@
   --animate-drawer-out-top: drawer-out-top 250ms var(--iryx-ease-drawer);
   --animate-drawer-in-bottom: drawer-in-bottom 300ms var(--iryx-ease-drawer);
   --animate-drawer-out-bottom: drawer-out-bottom 250ms var(--iryx-ease-drawer);
-  --animate-nav-from-start: nav-from-start 200ms var(--iryx-ease-out);
-  --animate-nav-from-end: nav-from-end 200ms var(--iryx-ease-out);
-  --animate-nav-to-start: nav-to-start 200ms var(--iryx-ease-out);
-  --animate-nav-to-end: nav-to-end 200ms var(--iryx-ease-out);
+  --animate-nav-from-start: nav-from-start 150ms var(--iryx-ease-out);
+  --animate-nav-from-end: nav-from-end 150ms var(--iryx-ease-out);
+  --animate-nav-to-start: nav-to-start 150ms var(--iryx-ease-out);
+  --animate-nav-to-end: nav-to-end 150ms var(--iryx-ease-out);
   --animate-collapsible-down: collapsible-down 240ms var(--iryx-ease-drawer);
   --animate-collapsible-up: collapsible-up 180ms var(--iryx-ease-drawer);
   --animate-accordion-up: collapsible-up 240ms var(--iryx-ease-drawer);
@@ -273,28 +273,28 @@
 @keyframes nav-from-start {
   from {
     opacity: 0;
-    translate: --spacing(-4) 0;
+    translate: --spacing(-2) 0;
   }
 }
 
 @keyframes nav-from-end {
   from {
     opacity: 0;
-    translate: --spacing(4) 0;
+    translate: --spacing(2) 0;
   }
 }
 
 @keyframes nav-to-start {
   to {
     opacity: 0;
-    translate: --spacing(-4) 0;
+    translate: --spacing(-2) 0;
   }
 }
 
 @keyframes nav-to-end {
   to {
     opacity: 0;
-    translate: --spacing(4) 0;
+    translate: --spacing(2) 0;
   }
 }
 
