@@ -27,7 +27,7 @@ export const fileUploadTheme = tv({
       true: { dropzone: 'border-primary bg-accent' },
     },
     invalid: {
-      true: { dropzone: 'border-red-500 focus-within:ring-red-500/40' },
+      true: { dropzone: 'border-danger focus-within:ring-danger/40' },
     },
     disabled: {
       true: { dropzone: 'pointer-events-none opacity-50' },

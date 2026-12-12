@@ -43,7 +43,7 @@ export const comboboxTheme = tv({
       },
     },
     invalid: {
-      true: { anchor: 'border-red-500 focus-within:ring-red-500/40' },
+      true: { anchor: 'border-danger focus-within:ring-danger/40' },
     },
     disabled: {
       true: { anchor: 'cursor-not-allowed opacity-50' },

@@ -27,7 +27,7 @@ describe('input', () => {
   it('applies size and invalid state', () => {
     const wrapper = mount(Input, { props: { size: 'lg', invalid: true } })
     expect(wrapper.classes()).toContain('h-10')
-    expect(wrapper.classes()).toContain('border-red-500')
+    expect(wrapper.classes()).toContain('border-danger')
     expect(wrapper.get('input').attributes('aria-invalid')).toBe('true')
   })
 

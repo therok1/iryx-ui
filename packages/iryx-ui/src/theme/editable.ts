@@ -16,7 +16,7 @@ export const editableTheme = tv({
       lg: { root: 'text-base' },
     },
     invalid: {
-      true: { preview: 'text-red-500', input: 'text-red-500' },
+      true: { preview: 'text-danger', input: 'text-danger' },
     },
   },
   defaultVariants: {

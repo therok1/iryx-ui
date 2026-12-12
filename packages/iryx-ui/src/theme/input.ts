@@ -20,7 +20,7 @@ export const inputTheme = tv({
       lg: { root: 'h-10 gap-2 px-4', input: 'text-base' },
     },
     invalid: {
-      true: { root: 'border-red-500 focus-within:ring-red-500/40' },
+      true: { root: 'border-danger focus-within:ring-danger/40' },
     },
     nearLimit: {
       true: { count: 'text-danger' },
@@ -40,7 +40,7 @@ export const textareaTheme = tv({
       lg: 'min-h-24 px-4 py-2.5 text-base',
     },
     invalid: {
-      true: 'border-red-500 focus-visible:ring-red-500/40',
+      true: 'border-danger focus-visible:ring-danger/40',
     },
     autosize: {
       true: 'min-h-0 resize-none',

@@ -14,7 +14,7 @@ export const timeFieldTheme = tv({
       lg: { root: 'h-10 px-4 text-base' },
     },
     invalid: {
-      true: { root: 'border-red-500 focus-within:ring-red-500/40' },
+      true: { root: 'border-danger focus-within:ring-danger/40' },
     },
   },
   defaultVariants: {

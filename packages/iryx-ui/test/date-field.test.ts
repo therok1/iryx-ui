@@ -60,7 +60,7 @@ describe('dateField', () => {
   it('marks itself invalid for assistive tech', () => {
     const wrapper = mount(DateField, { props: { modelValue: '2026-08-15', invalid: true } })
     expect(wrapper.attributes('aria-invalid')).toBe('true')
-    expect(wrapper.classes().join(' ')).toContain('border-red-500')
+    expect(wrapper.classes().join(' ')).toContain('border-danger')
   })
 
   it('drops every built-in class when unstyled', () => {
@@ -79,7 +79,7 @@ describe('dateField bounds', () => {
   it('marks a value before the minimum invalid', () => {
     const wrapper = mount(DateField, { props: { ...bounded, modelValue: '2016-01-01' } })
     expect(wrapper.attributes('aria-invalid')).toBe('true')
-    expect(wrapper.classes().join(' ')).toContain('border-red-500')
+    expect(wrapper.classes().join(' ')).toContain('border-danger')
   })
 
   it('marks a value after the maximum invalid', () => {

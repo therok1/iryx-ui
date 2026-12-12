@@ -28,7 +28,7 @@ export const switchTheme = tv({
       true: {},
     },
     invalid: {
-      true: { root: 'ring-2 ring-red-500/40' },
+      true: { root: 'ring-2 ring-danger/40' },
     },
   },
   compoundVariants: [

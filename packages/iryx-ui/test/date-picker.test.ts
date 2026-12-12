@@ -97,7 +97,7 @@ describe('datePicker', () => {
   it('marks itself invalid for the form layer', () => {
     const wrapper = mount(DatePicker, { props: { invalid: true }, attachTo: document.body })
     expect(wrapper.get('button').attributes('aria-invalid')).toBe('true')
-    expect(wrapper.get('button').classes()).toContain('border-red-500')
+    expect(wrapper.get('button').classes()).toContain('border-danger')
   })
 })
 

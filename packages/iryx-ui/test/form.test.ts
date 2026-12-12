@@ -87,7 +87,7 @@ describe('form', () => {
     const input = wrapper.get('input')
     expect(input.attributes('aria-invalid')).toBe('true')
     // The red border is on Input's wrapper, which carries the field chrome.
-    expect(input.element.parentElement?.className).toContain('border-red-500')
+    expect(input.element.parentElement?.className).toContain('border-danger')
     const describedBy = input.attributes('aria-describedby')!
     expect(wrapper.get(`#${describedBy}`).text()).toBe('Must be a valid email')
   })

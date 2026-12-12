@@ -10,7 +10,7 @@ export const signaturePadTheme = tv({
   },
   variants: {
     invalid: {
-      true: { root: 'border-red-500 focus-within:ring-red-500/40' },
+      true: { root: 'border-danger focus-within:ring-danger/40' },
     },
     disabled: {
       true: { root: 'cursor-not-allowed opacity-50' },

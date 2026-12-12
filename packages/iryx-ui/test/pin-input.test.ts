@@ -103,7 +103,7 @@ describe('pinInput', () => {
   it('marks every cell invalid', () => {
     const wrapper = mount(PinInput, { props: { invalid: true, length: 3 } })
     expect(cells(wrapper).every(c => c.attributes('aria-invalid') === 'true')).toBe(true)
-    expect(cell(wrapper).classes()).toContain('border-red-500')
+    expect(cell(wrapper).classes()).toContain('border-danger')
   })
 
   it('disables every cell', () => {

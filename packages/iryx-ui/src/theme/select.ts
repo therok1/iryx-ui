@@ -18,7 +18,7 @@ export const selectTheme = tv({
       lg: { trigger: 'h-10 px-4 text-base' },
     },
     invalid: {
-      true: { trigger: 'border-red-500 focus-visible:ring-red-500/40' },
+      true: { trigger: 'border-danger focus-visible:ring-danger/40' },
     },
   },
   defaultVariants: {

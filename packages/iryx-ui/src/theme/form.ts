@@ -8,7 +8,7 @@ export const formFieldTheme = tv({
     hint: 'text-sm leading-none text-muted-foreground',
     description: 'text-sm leading-snug text-muted-foreground',
     control: '',
-    error: 'text-sm leading-snug text-red-500',
+    error: 'text-sm leading-snug text-danger',
     help: 'text-sm leading-snug text-muted-foreground',
   },
 })

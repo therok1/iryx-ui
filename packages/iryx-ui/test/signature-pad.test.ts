@@ -113,7 +113,7 @@ describe('signaturePad', () => {
 
   it('marks the pad invalid', () => {
     const wrapper = mount(SignaturePad, { props: { invalid: true } })
-    expect(wrapper.classes()).toContain('border-red-500')
+    expect(wrapper.classes()).toContain('border-danger')
   })
 
   it('takes its height from the prop', () => {

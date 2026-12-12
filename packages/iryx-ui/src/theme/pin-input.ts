@@ -13,7 +13,7 @@ export const pinInputTheme = tv({
       lg: { root: 'gap-2.5', input: 'size-12 text-lg', separator: 'px-1 text-lg' },
     },
     invalid: {
-      true: { input: 'border-red-500 focus-visible:border-red-500 focus-visible:ring-red-500/40' },
+      true: { input: 'border-danger focus-visible:border-danger focus-visible:ring-danger/40' },
     },
   },
   defaultVariants: {

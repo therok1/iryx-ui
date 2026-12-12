@@ -118,7 +118,7 @@ describe('tagsInput', () => {
   it('marks the field invalid', () => {
     const wrapper = mount(TagsInput, { props: { modelValue: [], invalid: true } })
     expect(field(wrapper).attributes('aria-invalid')).toBe('true')
-    expect(wrapper.classes()).toContain('border-red-500')
+    expect(wrapper.classes()).toContain('border-danger')
   })
 
   it('disables the field', () => {

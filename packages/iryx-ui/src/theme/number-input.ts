@@ -16,7 +16,7 @@ export const numberInputTheme = tv({
       lg: { input: 'h-10 px-4 text-base', stepper: 'w-9' },
     },
     invalid: {
-      true: { input: 'border-red-500 focus-visible:ring-red-500/40' },
+      true: { input: 'border-danger focus-visible:ring-danger/40' },
     },
     withStepper: {
       true: {},

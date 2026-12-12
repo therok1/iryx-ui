@@ -80,7 +80,7 @@ describe('timeField', () => {
   it('marks the field invalid', () => {
     const wrapper = mount(TimeField, { props: { invalid: true } })
     expect(wrapper.attributes('aria-invalid')).toBe('true')
-    expect(wrapper.classes()).toContain('border-red-500')
+    expect(wrapper.classes()).toContain('border-danger')
   })
 
   it('disables every segment', () => {
