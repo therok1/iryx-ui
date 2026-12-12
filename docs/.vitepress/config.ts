@@ -399,6 +399,21 @@ export default defineConfig({
     ],
   ],
   themeConfig: {
+    search: {
+      provider: 'local',
+      options: {
+        miniSearch: { options: { storeFields: ['title', 'titles', 'text'] } },
+        // Excerpts are shown to readers, so index the prose and leave out code, scripts and demo markup.
+        _render(src, env, md) {
+          const prose = src
+            .replace(/^```[\s\S]+?^```/gm, '')
+            .replace(/<script[\s\S]*?<\/script>/g, '')
+            .replace(/<Demo[\s\S]*?<\/Demo>/g, '')
+            .replace(/\{\{[\s\S]*?\}\}/g, '')
+          return md.render(prose, env)
+        },
+      },
+    },
     sidebar,
     nav: [
       { text: 'Guide', link: '/guide/' },

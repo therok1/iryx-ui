@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import { Content, useData, useRoute, useRouter, withBase } from 'vitepress'
-import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, shallowRef, watch } from 'vue'
 import AppearanceToggle from './components/AppearanceToggle.vue'
 import SidebarNav from './components/SidebarNav.vue'
+import { excerpt, loadIndex, markTerms } from './search'
 
 const { frontmatter, theme, site } = useData()
 const route = useRoute()
@@ -31,22 +32,39 @@ watch(() => route.component, scrollToHash)
 onMounted(() => window.addEventListener('hashchange', scrollToHash))
 onUnmounted(() => window.removeEventListener('hashchange', scrollToHash))
 
-// Titles only, sourced from the sidebar so there is no second index to keep in step.
 const searchOpen = ref(false)
+const searchQuery = ref('')
+const searchResults = shallowRef<{ label: string, items: SearchItem[] }[]>([])
 
-const searchItems = computed(() =>
-  (theme.value.sidebar ?? []).map((section: any) => ({
-    label: section.title,
-    items: section.items.map((item: any) => ({
-      label: item.text,
-      href: withBase(item.link),
-      // The component name is what a reader knows: someone hunting ISwitch
-      // types "iswitch", not "switch".
-      keywords: [`I${item.text.replace(/\s+/g, '')}`, section.title],
-      onSelect: () => router.go(withBase(item.link)),
-    })),
-  })),
-)
+interface SearchItem { label: string, id: string, href: string, terms: string[], excerpt: string, onSelect: () => void }
+
+watch(searchOpen, (open) => {
+  if (open)
+    loadIndex()
+})
+
+watch(searchQuery, async (query) => {
+  const typed = query.trim()
+  const hits = typed ? (await loadIndex()).search(typed).slice(0, 30) : []
+  if (searchQuery.value !== query)
+    return
+  const groups = new Map<string, SearchItem[]>()
+  for (const hit of hits) {
+    const page = hit.titles[0] ?? hit.title
+    const href = withBase(hit.id)
+    if (!groups.has(page))
+      groups.set(page, [])
+    groups.get(page)!.push({
+      label: hit.title,
+      id: hit.id,
+      href,
+      terms: hit.terms,
+      excerpt: excerpt(hit.text, hit.terms),
+      onSelect: () => router.go(href),
+    })
+  }
+  searchResults.value = [...groups].map(([label, items]) => ({ label, items }))
+})
 
 const mobileNavOpen = ref(false)
 watch(() => route.path, () => {
@@ -211,12 +229,25 @@ watch(() => route.path, () => {
     -->
     <ICommandPalette
       v-model:open="searchOpen"
-      :items="searchItems"
+      v-model:query="searchQuery"
+      :items="searchResults"
+      ignore-filter
       spotlight
+      :ui="{ viewport: 'max-h-[60vh]' }"
       placeholder="Search"
       empty-text="Nothing here by that name."
       label="Search"
     >
+      <template #item="{ item }">
+        <span class="flex min-w-0 flex-1 flex-col gap-0.5">
+          <span class="truncate font-medium">
+            <template v-for="(part, index) in markTerms(item.label, item.terms)" :key="index"><mark v-if="part.match" class="rounded-sm bg-primary/15 text-current">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template>
+          </span>
+          <span class="line-clamp-2 text-xs text-muted-foreground">
+            <template v-for="(part, index) in markTerms(item.excerpt, item.terms)" :key="index"><mark v-if="part.match" class="rounded-sm bg-primary/15 text-current">{{ part.text }}</mark><template v-else>{{ part.text }}</template></template>
+          </span>
+        </span>
+      </template>
       <template #trailing="{ close }">
         <button
           type="button"
