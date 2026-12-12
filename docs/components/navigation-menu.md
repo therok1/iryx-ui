@@ -74,7 +74,7 @@ Give an entry `items` and it becomes a trigger. Every panel shares one viewport,
 
 <Demo stack>
 <template #demo>
-<INavigationMenu :items="panels" />
+<INavigationMenu :items="panels" class="mb-48" />
 </template>
 
 ```vue
@@ -112,7 +112,7 @@ The same data laid out as a column. For a primary side navigation with sections,
 
 <Demo stack>
 <template #demo>
-<INavigationMenu :items="panels" orientation="vertical" class="w-56" />
+<INavigationMenu :items="panels" orientation="vertical" class="w-56 self-start" />
 </template>
 
 ```vue
@@ -126,7 +126,7 @@ Panels open on hover after `delayDuration` milliseconds. `disableHoverTrigger` s
 
 <Demo stack>
 <template #demo>
-<INavigationMenu :items="panels" disable-hover-trigger />
+<INavigationMenu :items="panels" disable-hover-trigger class="mb-48" />
 </template>
 
 ```vue
