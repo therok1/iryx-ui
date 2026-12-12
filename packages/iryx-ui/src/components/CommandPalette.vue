@@ -49,14 +49,16 @@ export interface CommandPaletteProps {
   recentLimit?: number
   /** Heading over the recent commands. Override for non-English apps. */
   recentLabel?: string
-  /** Hint row along the bottom. Set `false` to drop it. */
+  /** Hint row along the bottom. On by default, off under `spotlight`. */
   footer?: boolean
+  /** Just a search field until the reader types; commands appear only as results. */
+  spotlight?: boolean
   /** Skip built-in classes; you take over styling entirely. */
   unstyled?: boolean
   class?: ClassValue
   ui?: Partial<Record<
     'overlay' | 'content' | 'header' | 'icon' | 'input' | 'viewport' | 'group'
-    | 'groupLabel' | 'item' | 'itemIcon' | 'itemLabel' | 'shortcut' | 'key' | 'empty' | 'footer' | 'list',
+    | 'groupLabel' | 'item' | 'itemIcon' | 'itemLabel' | 'shortcut' | 'key' | 'empty' | 'footer' | 'list' | 'hint',
     string
   >>
 }
@@ -67,7 +69,7 @@ const props = withDefaults(defineProps<CommandPaletteProps>(), {
   label: 'Command palette',
   hotkey: 'mod+k',
   closeOnSelect: true,
-  footer: true,
+  footer: undefined,
   recentLimit: 5,
   recentLabel: 'Recent',
   unstyled: undefined,
@@ -158,6 +160,9 @@ const results = computed(() => {
   return !typed && recentGroup.value ? [recentGroup.value, ...filtered] : filtered
 })
 
+const showResults = computed(() => !props.spotlight || query.value.trim() !== '')
+const showFooter = computed(() => props.footer ?? !props.spotlight)
+
 const isEmpty = computed(() => results.value.length === 0)
 
 /**
@@ -202,7 +207,7 @@ onBeforeUnmount(() => window.removeEventListener('keydown', onKeydown))
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
-const theme = computed(() => commandPaletteTheme())
+const theme = computed(() => commandPaletteTheme({ spotlight: props.spotlight }))
 
 type Slot = keyof NonNullable<CommandPaletteProps['ui']>
 
@@ -245,9 +250,10 @@ function keysOf(shortcut: string): string[] {
               :placeholder="props.placeholder"
               :class="slotClass('input')"
             />
+            <Kbd v-if="props.spotlight" keys="escape" :class="slotClass('hint')" :ui="{ key: props.ui?.key }" />
           </div>
 
-          <ListboxContent :class="slotClass('viewport')">
+          <ListboxContent v-if="showResults" :class="slotClass('viewport')">
             <p v-if="isEmpty" :class="slotClass('empty')">
               <slot name="empty" :query="query">
                 {{ props.emptyText }}
@@ -296,7 +302,7 @@ function keysOf(shortcut: string): string[] {
           </ListboxContent>
         </ListboxRoot>
 
-        <div v-if="props.footer" :class="slotClass('footer')">
+        <div v-if="showFooter" :class="slotClass('footer')">
           <slot name="footer">
             <span><Kbd :keys="['up', 'down']" :ui="{ key: props.ui?.key }" /> to navigate</span>
             <span><Kbd keys="enter" :ui="{ key: props.ui?.key }" /> to select</span>

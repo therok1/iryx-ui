@@ -18,6 +18,7 @@ import { ref } from 'vue'
 
 const open = ref(false)
 const grouped = ref(false)
+const spotlight = ref(false)
 const chosen = ref('')
 
 const flat = [
@@ -125,6 +126,21 @@ Groups are optional. A bare array is a single list, and entries written before o
 ```
 </Demo>
 
+## Spotlight
+
+`spotlight` opens as a single search field. Commands appear only once the reader starts typing, and only the ones that match; the hint row is dropped unless `footer` asks for it.
+
+<Demo stack>
+<template #demo>
+<IButton variant="outline" @click="spotlight = true">Open spotlight</IButton>
+<ICommandPalette v-model:open="spotlight" :items="groups" :hotkey="null" spotlight placeholder="Search" />
+</template>
+
+```vue
+<ICommandPalette :items="commands" spotlight placeholder="Search" />
+```
+</Demo>
+
 ## The shortcut that opens it
 
 `hotkey` defaults to `mod+k`, where `mod` is Command on Apple platforms and Control everywhere else. It is bound on the window, so it works wherever focus is.
@@ -175,10 +191,11 @@ const command = { label: 'Documentation', href: '/docs', onSelect: () => track('
 | `recentKey` | `string` | — | `localStorage` key for remembering recent commands; unset remembers nothing |
 | `recentLimit` | `number` | `5` | How many recent commands to keep |
 | `recentLabel` | `string` | `'Recent'` | Heading over the recent commands |
-| `footer` | `boolean` | `true` | The keyboard-hint row along the bottom |
+| `footer` | `boolean` | `true`, `false` under `spotlight` | The keyboard-hint row along the bottom |
+| `spotlight` | `boolean` | `false` | Open as a bare search field; commands appear only as results once the reader types |
 | `unstyled` | `boolean` | — | Drop built-in classes |
 | `class` | `string` | — | Merged onto the panel |
-| `ui` | `{ overlay?, content?, header?, icon?, input?, viewport?, group?, groupLabel?, item?, itemIcon?, itemLabel?, shortcut?, key?, empty?, footer? }` | — | Per-element class overrides |
+| `ui` | `{ overlay?, content?, header?, icon?, input?, viewport?, group?, groupLabel?, item?, itemIcon?, itemLabel?, shortcut?, key?, empty?, footer?, hint? }` | — | Per-element class overrides |
 
 `v-model:open` controls it. Nothing is rendered while it is closed.
 

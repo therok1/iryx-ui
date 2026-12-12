@@ -2,7 +2,7 @@ import { tv } from './tv'
 
 export const dialogTheme = tv({
   slots: {
-    overlay: 'fixed inset-0 z-50 bg-black/50 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in',
+    overlay: 'fixed inset-0 z-50 bg-black/30 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in',
     content: 'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-var(--spacing)*8)] w-[calc(100vw-var(--spacing)*8)] -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overscroll-contain rounded-2xl border border-border bg-background p-6 text-foreground shadow-lg outline-none data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in',
     header: 'flex flex-col gap-1',
     title: 'text-base leading-none font-semibold',

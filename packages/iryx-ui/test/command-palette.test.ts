@@ -135,6 +135,33 @@ describe('commandPalette', () => {
   })
 })
 
+describe('commandPalette spotlight', () => {
+  it('shows only the field until the reader types', async () => {
+    const wrapper = openPalette({ spotlight: true })
+    await nextTick()
+
+    expect(document.body.textContent).not.toContain('Go to invoices')
+    expect(document.body.textContent).not.toContain('to navigate')
+
+    const input = document.body.querySelector('input') as HTMLInputElement
+    input.value = 'invoice'
+    input.dispatchEvent(new Event('input'))
+    await nextTick()
+
+    expect(document.body.textContent).toContain('Go to invoices')
+    expect(document.body.textContent).not.toContain('Go to clients')
+    wrapper.unmount()
+  })
+
+  it('keeps the footer when asked for', async () => {
+    const wrapper = openPalette({ spotlight: true, footer: true })
+    await nextTick()
+
+    expect(document.body.textContent).toContain('to navigate')
+    wrapper.unmount()
+  })
+})
+
 /*
  * The hotkey is the one part that has to work before the component exists in
  * the DOM, so it is a window listener rather than anything the palette owns.
