@@ -21,7 +21,7 @@ export interface ScrollFadeProps {
 
 const props = withDefaults(defineProps<ScrollFadeProps>(), {
   orientation: 'vertical',
-  size: '2rem',
+  size: 'calc(var(--spacing) * 8)',
   fadeStart: true,
   fadeEnd: true,
   unstyled: undefined,

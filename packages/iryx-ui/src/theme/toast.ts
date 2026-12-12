@@ -21,9 +21,9 @@ export const toastTheme = tv({
       loading: { icon: 'text-muted-foreground [&_svg]:animate-spin' },
     },
     position: {
-      'top-left': { viewport: 'top-0 left-0 [--iryx-toast-enter-y:-0.5rem]' },
-      'top-center': { viewport: 'top-0 left-1/2 -translate-x-1/2 [--iryx-toast-enter-y:-0.5rem]' },
-      'top-right': { viewport: 'top-0 right-0 [--iryx-toast-enter-y:-0.5rem]' },
+      'top-left': { viewport: 'top-0 left-0 [--iryx-toast-enter-y:--spacing(-2)]' },
+      'top-center': { viewport: 'top-0 left-1/2 -translate-x-1/2 [--iryx-toast-enter-y:--spacing(-2)]' },
+      'top-right': { viewport: 'top-0 right-0 [--iryx-toast-enter-y:--spacing(-2)]' },
       'bottom-left': { viewport: 'bottom-0 left-0 flex-col-reverse' },
       'bottom-center': { viewport: 'bottom-0 left-1/2 -translate-x-1/2 flex-col-reverse' },
       'bottom-right': { viewport: 'right-0 bottom-0 flex-col-reverse' },

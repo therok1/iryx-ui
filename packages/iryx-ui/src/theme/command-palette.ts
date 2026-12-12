@@ -3,7 +3,7 @@ import { tv } from './tv'
 export const commandPaletteTheme = tv({
   slots: {
     overlay: 'fixed inset-0 z-50 bg-black/50',
-    content: 'fixed top-[12vh] left-1/2 z-50 flex max-h-[min(70vh,32rem)] w-[calc(100vw-2rem)] max-w-xl -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-lg outline-none',
+    content: 'fixed top-[12vh] left-1/2 z-50 flex max-h-[min(70vh,var(--spacing)*128)] w-[calc(100vw-var(--spacing)*8)] max-w-xl -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-border bg-background text-foreground shadow-lg outline-none',
     list: 'flex min-h-0 flex-1 flex-col',
     header: 'flex items-center gap-3 border-b border-border px-4',
     icon: 'shrink-0 text-muted-foreground [&_svg]:size-4',

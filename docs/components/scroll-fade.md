@@ -143,7 +143,7 @@ The default slot receives the same three as props, for content that has to react
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `orientation` | `'vertical' \| 'horizontal'` | `'vertical'` | Which way it scrolls |
-| `size` | `string` | `'2rem'` | Length of the fade, as any CSS length |
+| `size` | `string` | `'calc(var(--spacing) * 8)'` | Length of the fade, as any CSS length |
 | `fadeStart` | `boolean` | `true` | Fade the leading edge |
 | `fadeEnd` | `boolean` | `true` | Fade the trailing edge |
 | `unstyled` | `boolean` | — | Drop built-in classes |
