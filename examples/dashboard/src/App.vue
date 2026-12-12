@@ -214,7 +214,7 @@ const account: DropdownMenuEntry[] = [
         </ISidebar>
       </template>
 
-      <IContainer size="full" class="py-6">
+      <IContainer class="py-6">
         <component
           :is="pages[page]"
           :key="page === 'invoices' ? `invoices-${invoiceFilter}` : page"
