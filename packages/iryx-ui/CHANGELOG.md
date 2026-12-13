@@ -1,5 +1,15 @@
 # iryx-ui
 
+## 1.4.0
+
+### Minor Changes
+
+- d67ec63: Add `IScatterChart`: points on two numeric axes, up to three series, nearest-point hover tooltip, and the data exposed as a table.
+
+### Patch Changes
+
+- e45a656: Theme classes use Tailwind's canonical spellings (`data-disabled:` over `data-[disabled]:`, `has-data-icon:` over `has-[[data-icon]]:`, `p-3` over `px-3 py-3`). No visual change; overrides through `class` and `ui` merge as before.
+
 ## 1.3.1
 
 ### Patch Changes
