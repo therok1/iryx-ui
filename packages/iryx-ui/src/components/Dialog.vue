@@ -20,6 +20,8 @@ export interface DialogProps {
   title?: string
   description?: string
   size?: 'sm' | 'md' | 'lg' | 'xl'
+  /** `tray` sets body and footer on an inner panel, with the title on the tray above it. */
+  variant?: 'default' | 'tray'
   /** Clicking the overlay or pressing Escape closes it. Set false to force a choice. */
   dismissible?: boolean
   /** Render the corner dismiss button. */
@@ -36,6 +38,8 @@ export interface DialogProps {
     header?: string
     title?: string
     description?: string
+    /** Wraps body and footer; the inner panel in the tray variant. */
+    panel?: string
     body?: string
     footer?: string
     close?: string
@@ -54,7 +58,7 @@ const open = defineModel<boolean>('open', { default: false })
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
-const theme = computed(() => dialogTheme({ size: props.size }))
+const theme = computed(() => dialogTheme({ size: props.size, variant: props.variant }))
 
 const overlayClass = computed(() =>
   isUnstyled.value ? props.ui?.overlay : theme.value.overlay({ class: props.ui?.overlay }),
@@ -90,6 +94,9 @@ const slots = useSlots()
  */
 const describedByAttrs = computed(() =>
   props.description || slots.description ? {} : { 'aria-describedby': undefined },
+)
+const panelClass = computed(() =>
+  isUnstyled.value ? props.ui?.panel : theme.value.panel({ class: props.ui?.panel }),
 )
 const bodyClass = computed(() =>
   isUnstyled.value ? props.ui?.body : theme.value.body({ class: props.ui?.body }),
@@ -149,12 +156,14 @@ function close() {
           <DialogTitle>{{ props.closeLabel }}</DialogTitle>
         </VisuallyHidden>
 
-        <div :class="bodyClass">
-          <slot />
-        </div>
+        <div :class="panelClass">
+          <div :class="bodyClass">
+            <slot />
+          </div>
 
-        <div v-if="$slots.footer" :class="footerClass">
-          <slot name="footer" :close="close" />
+          <div v-if="$slots.footer" :class="footerClass">
+            <slot name="footer" :close="close" />
+          </div>
         </div>
 
         <!-- A plain button, not DialogClose: this must close even when the

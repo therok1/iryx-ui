@@ -11,6 +11,7 @@ export interface ConfirmDialogProps {
   /** Fallback cancel label, used when a request doesn't supply one. */
   cancelLabel?: string
   size?: 'sm' | 'md' | 'lg' | 'xl'
+  variant?: 'default' | 'tray'
   /** Skip built-in classes; you take over styling entirely. */
   unstyled?: boolean
   class?: ClassValue
@@ -42,6 +43,7 @@ const open = computed({
     :title="request.title"
     :description="request.description"
     :size="props.size"
+    :variant="props.variant"
     :close-label="request.cancelLabel ?? props.cancelLabel"
     :show-close="false"
     :unstyled="props.unstyled"

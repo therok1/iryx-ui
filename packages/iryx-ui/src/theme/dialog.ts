@@ -7,11 +7,24 @@ export const dialogTheme = tv({
     header: 'flex flex-col gap-1',
     title: 'text-base leading-none font-semibold',
     description: 'text-sm text-muted-foreground',
+    // `contents` so the default variant lays body and footer out as direct children of the content.
+    panel: 'contents',
     body: '-m-1 min-h-0 flex-1 overflow-y-auto p-1',
     footer: 'flex flex-wrap items-center justify-end gap-2',
     close: 'absolute top-4 right-4 rounded-lg p-1 text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-4',
   },
   variants: {
+    variant: {
+      default: {},
+      // Inner panel radius = tray radius − p-1; fill contrast alone separates it, so no border of its own.
+      tray: {
+        content: 'gap-0 border-transparent bg-canvas p-1 dark:border-border',
+        header: 'px-3 pt-1.5 pr-10 pb-2.5',
+        title: 'text-sm font-normal text-muted-foreground',
+        panel: 'flex min-h-0 flex-1 flex-col gap-4 rounded-xl bg-background p-6',
+        close: 'top-2.5 right-2.5',
+      },
+    },
     size: {
       sm: { content: 'sm:max-w-sm' },
       md: { content: 'sm:max-w-md' },
@@ -20,6 +33,7 @@ export const dialogTheme = tv({
     },
   },
   defaultVariants: {
+    variant: 'default',
     size: 'md',
   },
 })
