@@ -7,7 +7,6 @@ import {
   Invoice01Icon,
   Logout01Icon,
   Moon02Icon,
-  MoreHorizontalIcon,
   Search01Icon,
   Settings01Icon,
   SidebarLeftIcon,
@@ -100,19 +99,27 @@ const account: DropdownMenuEntry[] = [
   <IApp>
     <IAppShell
       scroll="main"
-      :ui="{ navDrawerBody: 'pt-0', panel: 'md:mt-0', main: '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden' }"
+      :ui="{ navDrawerBody: 'pt-0', main: '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden' }"
     >
-      <template #topbar>
-        <div class="flex h-14 items-center gap-3 px-4 max-md:hidden">
-          <span class="flex w-56 items-center gap-2.5 font-semibold tracking-tight">
-            <img src="/logo.svg" alt="" class="h-4 w-auto">
-            Iryx UI
-          </span>
+      <template #header>
+        <div class="flex h-12 items-center gap-3 px-4">
+          <IButton
+            variant="ghost"
+            size="sm"
+            square
+            class="-ml-2 max-md:hidden"
+            :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
+            :aria-pressed="!collapsed"
+            @click="collapsed = !collapsed"
+          >
+            <IIcon :icon="SidebarLeftIcon" data-icon />
+          </IButton>
+          <IBreadcrumb :items="crumbs" class="mr-auto text-sm" />
 
           <IInput
             placeholder="Search invoices, customers…"
             size="sm"
-            class="ml-auto w-72"
+            class="w-72 max-lg:hidden"
           >
             <template #leading>
               <IIcon :icon="Search01Icon" />
@@ -126,10 +133,11 @@ const account: DropdownMenuEntry[] = [
             size="sm"
             icon-only
             aria-label="Appearance"
+            class="max-md:hidden"
             @update:model-value="value => value && setAppearance(value as 'light' | 'dark')"
           />
 
-          <IButton size="sm">
+          <IButton size="sm" class="max-md:hidden">
             <IIcon :icon="Download01Icon" data-icon="inline-start" />
             Export
           </IButton>
@@ -162,37 +170,19 @@ const account: DropdownMenuEntry[] = [
         </div>
       </template>
 
-      <template #header>
-        <div class="flex h-11 items-center gap-3 px-4">
-          <IButton
-            variant="ghost"
-            size="sm"
-            square
-            class="-ml-2 max-md:hidden"
-            :aria-label="collapsed ? 'Expand sidebar' : 'Collapse sidebar'"
-            :aria-pressed="!collapsed"
-            @click="collapsed = !collapsed"
-          >
-            <IIcon :icon="SidebarLeftIcon" data-icon />
-          </IButton>
-          <IBreadcrumb :items="crumbs" class="text-sm" />
-          <IButton variant="ghost" size="sm" square aria-label="More" class="ml-auto">
-            <IIcon :icon="MoreHorizontalIcon" data-icon />
-          </IButton>
-        </div>
-      </template>
-
       <template #sidebar="{ inDrawer }">
         <ISidebar
           v-model:collapsed="collapsed"
           :items="items"
           :class="!collapsed || inDrawer ? 'w-60' : undefined"
-          :ui="inDrawer ? { ...sidebarUi, header: '-mt-1 mb-3 h-6 px-3 py-0' } : sidebarUi"
+          :ui="{ ...sidebarUi, header: inDrawer ? '-mt-1 mb-3 h-6 px-3 py-0' : collapsed ? 'mt-2 h-12 py-0' : 'mt-2 h-12 px-5 py-0' }"
         >
-          <template v-if="inDrawer" #header>
+          <template #header>
             <span class="flex items-center gap-2.5 font-semibold tracking-tight">
               <img src="/logo.svg" alt="" class="h-4 w-auto">
-              Iryx UI
+              <template v-if="!collapsed || inDrawer">
+                Iryx UI
+              </template>
             </span>
           </template>
 
