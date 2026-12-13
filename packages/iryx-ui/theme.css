@@ -65,15 +65,15 @@
 .dark {
   color-scheme: dark;
 
-  --iryx-background: oklch(0.145 0 0);
-  --iryx-canvas: oklch(0.1 0 0);
-  --iryx-foreground: oklch(0.985 0 0);
-  --iryx-accent: oklch(0.269 0 0);
+  --iryx-background: hsl(233 2% 6.5%);
+  --iryx-canvas: hsl(233 2% 3%);
+  --iryx-foreground: hsl(0 0% 94%);
+  --iryx-accent: hsl(233 2% 9.5%);
   --iryx-accent-foreground: oklch(0.985 0 0);
-  --iryx-muted: oklch(0.269 0 0);
-  --iryx-muted-foreground: oklch(0.708 0 0);
+  --iryx-muted: hsl(233 2% 9.5%);
+  --iryx-muted-foreground: hsl(233 2% 52%);
   --iryx-border: oklch(1 0 0 / 7%);
-  --iryx-input: oklch(0.205 0 0);
+  --iryx-input: hsl(233 2% 9.5%);
   --iryx-primary: oklch(0.62 0.22 293);
   --iryx-primary-foreground: oklch(0.985 0.005 248);
   --iryx-primary-from: oklch(0.62 0.22 293);
