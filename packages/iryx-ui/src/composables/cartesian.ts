@@ -221,17 +221,25 @@ let warnedSlots = false
  * instead, which also lets the whole branch be dropped from a production
  * build — the same thing Vue and Reka do.
  */
-export function warnOnSlotOverflow(count: number): void {
+export function warnOnSlotOverflow(count: number, limit = SERIES_SLOTS): void {
   // eslint-disable-next-line node/prefer-global/process
-  if (count <= SERIES_SLOTS || warnedSlots || process.env.NODE_ENV === 'production')
+  if (count <= limit || warnedSlots || process.env.NODE_ENV === 'production')
     return
   warnedSlots = true
-  console.warn(
-    `[iryx-ui] ${count} chart series exceeds the ${SERIES_SLOTS} categorical slots. `
+  console.warn(limit === SERIES_SLOTS
+    ? `[iryx-ui] ${count} chart series exceeds the ${SERIES_SLOTS} categorical slots. `
     + 'Colours past the eighth repeat and stop identifying anything — fold the tail '
-    + 'into "Other", or use small multiples.',
-  )
+    + 'into "Other", or use small multiples.'
+    : `[iryx-ui] ${count} chart series exceeds the ${limit} colours that stay distinct `
+      + 'when every pair can touch — use small multiples instead.')
 }
+
+/**
+ * Where any two series can sit next to each other, as in a scatter, every pair
+ * of colours has to separate rather than only neighbours. The palette passes
+ * that for its first three slots and fails at four.
+ */
+export const ALL_PAIRS_SLOTS = 3
 
 /**
  * Keep a tooltip inside the chart's own box. Estimated from the text rather

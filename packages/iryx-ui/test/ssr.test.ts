@@ -42,6 +42,7 @@ const props: Record<string, Record<string, unknown>> = {
   Pagination: { total: 100 },
   Progress: { modelValue: 40, label: 'Uploading' },
   RadioGroup: { items: [{ label: 'A', value: 'a' }] },
+  ScatterChart: { data: [{ x: 1, y: 3 }] },
   Select: { items: ['One'] },
   Sparkline: { data: [1, 2, 3] },
   Stat: { label: 'Revenue', value: '12,400' },

@@ -62,6 +62,7 @@ export const componentNames = [
   'Progress',
   'RadioGroup',
   'Rating',
+  'ScatterChart',
   'ScrollArea',
   'ScrollFade',
   'Select',
