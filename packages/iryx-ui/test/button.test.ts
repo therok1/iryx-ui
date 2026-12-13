@@ -11,11 +11,11 @@ import { Button } from '../src'
 describe('button icon padding', () => {
   it('carries a per-side rule for each size', () => {
     for (const [size, start, end] of [
-      ['xs', 'has-[[data-icon=inline-start]]:pl-1.5', 'has-[[data-icon=inline-end]]:pr-1.5'],
-      ['sm', 'has-[[data-icon=inline-start]]:pl-2', 'has-[[data-icon=inline-end]]:pr-2'],
-      ['md', 'has-[[data-icon=inline-start]]:pl-3', 'has-[[data-icon=inline-end]]:pr-3'],
-      ['lg', 'has-[[data-icon=inline-start]]:pl-4', 'has-[[data-icon=inline-end]]:pr-4'],
-      ['xl', 'has-[[data-icon=inline-start]]:pl-5', 'has-[[data-icon=inline-end]]:pr-5'],
+      ['xs', 'has-data-[icon=inline-start]:pl-1.5', 'has-data-[icon=inline-end]:pr-1.5'],
+      ['sm', 'has-data-[icon=inline-start]:pl-2', 'has-data-[icon=inline-end]:pr-2'],
+      ['md', 'has-data-[icon=inline-start]:pl-3', 'has-data-[icon=inline-end]:pr-3'],
+      ['lg', 'has-data-[icon=inline-start]:pl-4', 'has-data-[icon=inline-end]:pr-4'],
+      ['xl', 'has-data-[icon=inline-start]:pl-5', 'has-data-[icon=inline-end]:pr-5'],
     ] as const) {
       const classes = mount(Button, { props: { size } }).attributes('class') ?? ''
       expect(classes).toContain(start)
@@ -37,7 +37,7 @@ describe('button icon padding', () => {
     expect(classes).toContain('w-9')
     expect(classes).toContain('px-0')
     // A marked icon must not re-add padding to a square button.
-    expect(classes).toContain('has-[[data-icon]]:px-0')
+    expect(classes).toContain('has-data-icon:px-0')
   })
 
   it('matches the square width to each height', () => {

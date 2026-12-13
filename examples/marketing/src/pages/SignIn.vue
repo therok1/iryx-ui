@@ -37,7 +37,7 @@ function signInWith(provider: AuthProvider): void {
       </a>
 
       <blockquote class="max-w-md">
-        <p class="text-lg leading-relaxed text-balance">
+        <p class="text-lg/relaxed text-balance">
           &ldquo;{{ testimonial.quote }}&rdquo;
         </p>
         <footer class="mt-4 text-sm text-muted-foreground">

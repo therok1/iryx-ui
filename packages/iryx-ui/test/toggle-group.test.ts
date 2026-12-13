@@ -82,14 +82,14 @@ describe('toggleGroup', () => {
    */
   it('collapses adjacent borders when joined', () => {
     const wrapper = mount(ToggleGroup, { props: { items: views } })
-    expect(item(wrapper).classes()).toContain('[&:not(:first-child)]:-ml-px')
-    expect(item(wrapper).classes()).toContain('[&:not(:last-child)]:rounded-r-none')
+    expect(item(wrapper).classes()).toContain('not-first:-ml-px')
+    expect(item(wrapper).classes()).toContain('not-last:rounded-r-none')
   })
 
   it('leaves a gap and no joining when plain', () => {
     const wrapper = mount(ToggleGroup, { props: { items: views, variant: 'plain' as const } })
     expect(wrapper.classes()).toContain('gap-1')
-    expect(item(wrapper).classes()).not.toContain('[&:not(:first-child)]:-ml-px')
+    expect(item(wrapper).classes()).not.toContain('not-first:-ml-px')
   })
 
   it('renders its items as the same button IToggle does', () => {

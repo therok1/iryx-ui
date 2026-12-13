@@ -193,7 +193,7 @@ describe('contextMenu', () => {
     const wrapper = mount(ContextMenu, { props: { items: entries }, slots: { trigger } })
     await rightClick(wrapper)
     const item = body().querySelector('[role="menuitem"]')
-    expect(item?.className).toContain('data-[highlighted]:bg-accent')
+    expect(item?.className).toContain('data-highlighted:bg-accent')
     expect(body().querySelector('[role="separator"]')).not.toBeNull()
   })
 

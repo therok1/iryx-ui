@@ -155,7 +155,7 @@ describe('tabs overflow', () => {
   it('scrolls sideways with the scrollbar hidden', () => {
     const list = mount(Tabs, { props: { items: many } }).get('[role="tablist"]')
     expect(list.classes()).toContain('overflow-x-auto')
-    expect(list.classes()).toContain('[scrollbar-width:none]')
+    expect(list.classes()).toContain('scrollbar-none')
   })
 
   it('scrolls vertically when vertical', () => {

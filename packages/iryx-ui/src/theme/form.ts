@@ -6,10 +6,10 @@ export const formFieldTheme = tv({
     header: 'flex items-center justify-between gap-2',
     label: '',
     hint: 'text-sm leading-none text-muted-foreground',
-    description: 'text-sm leading-snug text-muted-foreground',
+    description: 'text-sm/snug text-muted-foreground',
     control: '',
-    error: 'text-sm leading-snug text-danger',
-    help: 'text-sm leading-snug text-muted-foreground',
+    error: 'text-sm/snug text-danger',
+    help: 'text-sm/snug text-muted-foreground',
   },
 })
 

@@ -92,7 +92,7 @@ async function copy() {
 
       <button
         type="button"
-        class="ms-auto grid size-7 place-items-center rounded-lg text-muted-foreground transition-[color,background-color,scale] ease-out-strong outline-none *:col-start-1 *:row-start-1 *:transition-[opacity,scale,filter] *:duration-200 *:ease-out-strong *:last:scale-25 *:last:opacity-0 *:last:blur-xs hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-97 data-[copied]:*:first:scale-25 data-[copied]:*:first:opacity-0 data-[copied]:*:first:blur-xs data-[copied]:*:last:scale-100 data-[copied]:*:last:opacity-100 data-[copied]:*:last:blur-none motion-reduce:*:transition-opacity"
+        class="ms-auto grid size-7 place-items-center rounded-lg text-muted-foreground transition-[color,background-color,scale] ease-out-strong outline-none *:col-start-1 *:row-start-1 *:transition-[opacity,scale,filter] *:duration-200 *:ease-out-strong *:last:scale-25 *:last:opacity-0 *:last:blur-xs hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 active:scale-97 data-copied:*:first:scale-25 data-copied:*:first:opacity-0 data-copied:*:first:blur-xs data-copied:*:last:scale-100 data-copied:*:last:opacity-100 data-copied:*:last:blur-none motion-reduce:*:transition-opacity"
         :data-copied="copied || undefined"
         :aria-label="copied ? 'Command copied' : 'Copy the install command'"
         @click="copy"

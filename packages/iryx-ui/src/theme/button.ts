@@ -10,11 +10,11 @@ export const buttonTheme = tv({
       link: 'text-primary underline-offset-4 hover:underline active:scale-100',
     },
     size: {
-      xs: 'h-7 gap-1.5 px-2 text-xs has-[[data-icon=inline-end]]:pr-1.5 has-[[data-icon=inline-start]]:pl-1.5 [&_svg]:size-3.5',
-      sm: 'h-8 px-3 text-sm has-[[data-icon=inline-end]]:pr-2 has-[[data-icon=inline-start]]:pl-2 [&_svg]:size-4',
-      md: 'h-9 px-4 text-sm has-[[data-icon=inline-end]]:pr-3 has-[[data-icon=inline-start]]:pl-3 [&_svg]:size-4',
-      lg: 'h-10 px-5 text-base has-[[data-icon=inline-end]]:pr-4 has-[[data-icon=inline-start]]:pl-4 [&_svg]:size-5',
-      xl: 'h-12 px-6 text-base has-[[data-icon=inline-end]]:pr-5 has-[[data-icon=inline-start]]:pl-5 [&_svg]:size-5',
+      xs: 'h-7 gap-1.5 px-2 text-xs has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&_svg]:size-3.5',
+      sm: 'h-8 px-3 text-sm has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 [&_svg]:size-4',
+      md: 'h-9 px-4 text-sm has-data-[icon=inline-end]:pr-3 has-data-[icon=inline-start]:pl-3 [&_svg]:size-4',
+      lg: 'h-10 px-5 text-base has-data-[icon=inline-end]:pr-4 has-data-[icon=inline-start]:pl-4 [&_svg]:size-5',
+      xl: 'h-12 px-6 text-base has-data-[icon=inline-end]:pr-5 has-data-[icon=inline-start]:pl-5 [&_svg]:size-5',
     },
     square: { true: '', false: '' },
     block: {
@@ -22,11 +22,11 @@ export const buttonTheme = tv({
     },
   },
   compoundVariants: [
-    { square: true, size: 'xs', class: 'w-7 px-0 has-[[data-icon]]:px-0' },
-    { square: true, size: 'sm', class: 'w-8 px-0 has-[[data-icon]]:px-0' },
-    { square: true, size: 'md', class: 'w-9 px-0 has-[[data-icon]]:px-0' },
-    { square: true, size: 'lg', class: 'w-10 px-0 has-[[data-icon]]:px-0' },
-    { square: true, size: 'xl', class: 'w-12 px-0 has-[[data-icon]]:px-0' },
+    { square: true, size: 'xs', class: 'w-7 px-0 has-data-icon:px-0' },
+    { square: true, size: 'sm', class: 'w-8 px-0 has-data-icon:px-0' },
+    { square: true, size: 'md', class: 'w-9 px-0 has-data-icon:px-0' },
+    { square: true, size: 'lg', class: 'w-10 px-0 has-data-icon:px-0' },
+    { square: true, size: 'xl', class: 'w-12 px-0 has-data-icon:px-0' },
   ],
   defaultVariants: {
     variant: 'solid',

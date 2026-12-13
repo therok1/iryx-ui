@@ -240,7 +240,7 @@ function slotClass(name: keyof NonNullable<ColorPickerProps['ui']>, extra?: Clas
         :class="slotClass('swatch')"
       >
         <!-- Reka publishes the colour as a CSS variable; painting it is ours. -->
-        <ColorSwatchPickerItemSwatch class="size-full rounded-[inherit] bg-[var(--reka-color-swatch-color)]" />
+        <ColorSwatchPickerItemSwatch class="size-full rounded-[inherit] bg-(--reka-color-swatch-color)" />
       </ColorSwatchPickerItem>
     </ColorSwatchPickerRoot>
   </div>

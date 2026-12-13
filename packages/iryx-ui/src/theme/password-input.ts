@@ -13,10 +13,10 @@ export const passwordInputTheme = tv({
   variants: {
     score: {
       0: {},
-      1: { segment: 'data-[filled]:bg-danger' },
-      2: { segment: 'data-[filled]:bg-warning' },
-      3: { segment: 'data-[filled]:bg-info' },
-      4: { segment: 'data-[filled]:bg-success' },
+      1: { segment: 'data-filled:bg-danger' },
+      2: { segment: 'data-filled:bg-warning' },
+      3: { segment: 'data-filled:bg-info' },
+      4: { segment: 'data-filled:bg-success' },
     },
   },
   defaultVariants: {

@@ -108,7 +108,7 @@ const view = ref<'home' | 'signIn'>('home')
 
           <template #media>
             <IBrowserFrame url="app.iryx.example/invoices" :ratio="16 / 10" class="mx-auto max-w-4xl">
-              <div class="shot grid h-full w-full place-items-center">
+              <div class="shot grid size-full place-items-center">
                 <span class="text-sm text-muted-foreground">Product screenshot</span>
               </div>
             </IBrowserFrame>

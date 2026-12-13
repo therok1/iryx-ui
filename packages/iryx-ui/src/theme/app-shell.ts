@@ -14,7 +14,7 @@ export const appShellTheme = tv({
     main: 'flex min-w-0 flex-1 flex-col',
     footer: 'shrink-0 border-t border-border',
     navDrawer: '',
-    navDrawerBody: 'p-0 pt-12 [&>*]:h-full [&>*]:w-full [&>*]:border-0',
+    navDrawerBody: 'p-0 pt-12 *:size-full *:border-0',
   },
   variants: {
     scroll: {
@@ -26,7 +26,7 @@ export const appShellTheme = tv({
       page: {
         root: 'min-h-svh',
         // Sticky header redraws the card's top margin, border and corners, which scroll away.
-        header: 'sticky top-0 border-b-0 bg-canvas md:-mx-px md:-mt-[9px] md:rounded-none md:pt-2',
+        header: 'sticky top-0 border-b-0 bg-canvas md:-mx-px md:mt-[-9px] md:rounded-none md:pt-2',
         headerRow: 'border-b border-border bg-background md:overflow-hidden md:rounded-t-xl md:border-x md:border-t',
         sidebar: 'sticky top-0 h-svh self-start overflow-y-auto',
       },

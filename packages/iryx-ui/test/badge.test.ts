@@ -83,9 +83,9 @@ describe('badge', () => {
    */
   it('tightens the padding on the side an icon sits on', () => {
     for (const [size, start, end] of [
-      ['sm', 'has-[[data-icon=inline-start]]:pl-1', 'has-[[data-icon=inline-end]]:pr-1'],
-      ['md', 'has-[[data-icon=inline-start]]:pl-1.5', 'has-[[data-icon=inline-end]]:pr-1.5'],
-      ['lg', 'has-[[data-icon=inline-start]]:pl-2', 'has-[[data-icon=inline-end]]:pr-2'],
+      ['sm', 'has-data-[icon=inline-start]:pl-1', 'has-data-[icon=inline-end]:pr-1'],
+      ['md', 'has-data-[icon=inline-start]:pl-1.5', 'has-data-[icon=inline-end]:pr-1.5'],
+      ['lg', 'has-data-[icon=inline-start]:pl-2', 'has-data-[icon=inline-end]:pr-2'],
     ] as const) {
       const classes = mount(Badge, { props: { size } }).attributes('class') ?? ''
       expect(classes).toContain(start)

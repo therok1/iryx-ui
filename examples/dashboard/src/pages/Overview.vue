@@ -144,7 +144,7 @@ const columns: TableColumn[] = [
     </div>
 
     <ITray label="Revenue vs. channel" :icon="Analytics01Icon">
-      <ICard padding="md" class="flex-[2]">
+      <ICard padding="md" class="flex-2">
         <div class="mb-4 flex flex-wrap items-center gap-3">
           <div>
             <p class="text-sm font-medium">

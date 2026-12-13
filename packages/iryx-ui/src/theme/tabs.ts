@@ -26,13 +26,13 @@ export const tabsTheme = tv({
     },
     orientation: {
       horizontal: {
-        list: '[scrollbar-width:none] overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden',
+        list: 'scrollbar-none overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden',
         indicator: 'w-(--reka-tabs-indicator-size) translate-x-(--reka-tabs-indicator-position)',
       },
       vertical: {
         root: 'flex-row',
         frame: 'min-h-0 flex-col',
-        list: '[scrollbar-width:none] flex-col items-stretch overflow-y-auto scroll-smooth [&::-webkit-scrollbar]:hidden',
+        list: 'scrollbar-none flex-col items-stretch overflow-y-auto scroll-smooth [&::-webkit-scrollbar]:hidden',
         indicator: 'h-(--reka-tabs-indicator-size) translate-y-(--reka-tabs-indicator-position)',
         trigger: 'justify-start',
       },

@@ -7,7 +7,7 @@ export const progressTheme = tv({
     label: 'font-medium text-foreground',
     value: 'text-muted-foreground tabular-nums',
     track: 'relative w-full overflow-hidden rounded-full bg-muted',
-    indicator: 'h-full w-full flex-1 rounded-full transition-transform duration-300 ease-out-strong',
+    indicator: 'size-full flex-1 rounded-full transition-transform duration-300 ease-out-strong',
     segment: 'h-full transition-[width] duration-300 ease-out-strong first:rounded-l-full last:rounded-r-full',
     legend: 'flex flex-wrap items-center gap-x-4 gap-y-1',
     legendItem: 'flex items-center gap-1.5 text-xs text-muted-foreground',

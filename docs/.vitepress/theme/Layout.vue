@@ -205,7 +205,7 @@ watch(() => route.path, () => {
         </IScrollFade>
       </aside>
 
-      <main id="content" class="prose min-w-0 flex-1 py-14 lg:max-w-[46rem]" :style="pageBadge ? { '--page-badge': JSON.stringify(pageBadge) } : undefined">
+      <main id="content" class="prose min-w-0 flex-1 py-14 lg:max-w-184" :style="pageBadge ? { '--page-badge': JSON.stringify(pageBadge) } : undefined">
         <!--
           The running head of a specimen sheet. It has to live outside
           `<Content>` because markdown always emits the `h1` first, and this

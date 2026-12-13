@@ -8,7 +8,7 @@ export const colorPickerTheme = tv({
     thumb: 'size-4 rounded-full border-2 border-gray-300 bg-white transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-primary/50',
     sliderThumb: 'absolute top-1/2 -mt-2',
     slider: 'relative h-3 w-full rounded-full',
-    checkerboard: 'absolute inset-0 rounded-full bg-[repeating-conic-gradient(theme(colors.gray.400)_0_25%,transparent_0_50%)] bg-[length:8px_8px]',
+    checkerboard: 'absolute inset-0 rounded-full bg-[repeating-conic-gradient(var(--color-gray-400)_0_25%,transparent_0_50%)] bg-size-[8px_8px]',
     track: 'absolute inset-0 rounded-full',
     field: `flex items-center ${fieldBase} h-9 gap-2 px-3`,
     input: 'w-full min-w-0 flex-1 bg-transparent font-mono text-sm uppercase outline-none',

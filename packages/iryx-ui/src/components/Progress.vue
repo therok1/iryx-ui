@@ -330,7 +330,7 @@ const indicatorStyle = computed(() =>
       v-bind="$attrs"
       :class="trackClass"
     >
-      <div v-if="isStacked" class="flex h-full w-full">
+      <div v-if="isStacked" class="flex size-full">
         <div
           v-for="(run, index) in runs"
           :key="run.label ?? index"

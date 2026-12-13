@@ -9,8 +9,8 @@ export const radioGroupTheme = tv({
     indicator: 'flex size-full items-center justify-center after:block after:rounded-full after:bg-primary',
     icon: 'text-muted-foreground transition-colors',
     content: 'grid gap-1',
-    label: 'text-sm leading-5 text-foreground select-none',
-    description: 'text-sm leading-snug text-muted-foreground',
+    label: 'text-sm/5 text-foreground select-none',
+    description: 'text-sm/snug text-muted-foreground',
   },
   variants: {
     variant: {
@@ -22,7 +22,7 @@ export const radioGroupTheme = tv({
         mark: 'mt-0.5',
       },
       tile: {
-        item: 'flex w-full flex-col items-center gap-2 rounded-lg border border-border bg-background text-center shadow-field hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=checked]:[&_[data-slot=icon]]:text-primary',
+        item: 'flex w-full flex-col items-center gap-2 rounded-lg border border-border bg-background text-center shadow-field hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=checked]:**:data-[slot=icon]:text-primary',
         content: 'justify-items-center gap-0.5',
         label: 'font-medium',
       },

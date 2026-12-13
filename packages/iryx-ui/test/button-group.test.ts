@@ -70,7 +70,7 @@ describe('buttonGroup', () => {
   it('splits the width between children when block', () => {
     const classes = mount(ButtonGroup, { props: { block: true } }).attributes('class') ?? ''
     expect(classes).toContain('w-full')
-    expect(classes).toContain('[&>*]:flex-1')
+    expect(classes).toContain('*:flex-1')
   })
 
   it('drops built-in classes when unstyled', () => {

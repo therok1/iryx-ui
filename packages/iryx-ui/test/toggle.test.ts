@@ -66,13 +66,13 @@ describe('toggle', () => {
   it('tightens the padding on the side a marked icon sits on', () => {
     const classes = control(mount(Toggle, { props: { size: 'md' } })).classes()
     expect(classes).toContain('px-4')
-    expect(classes).toContain('has-[[data-icon=inline-start]]:pl-3')
-    expect(classes).toContain('has-[[data-icon=inline-end]]:pr-3')
+    expect(classes).toContain('has-data-[icon=inline-start]:pl-3')
+    expect(classes).toContain('has-data-[icon=inline-end]:pr-3')
   })
 
   it('zeroes the icon padding when square, where there is none to tighten', () => {
     expect(control(mount(Toggle, { props: { square: true, size: 'md' } })).classes())
-      .toContain('has-[[data-icon]]:px-0')
+      .toContain('has-data-icon:px-0')
   })
 
   it('does not respond while disabled', async () => {

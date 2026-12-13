@@ -6,10 +6,10 @@ export const sliderTheme = tv({
     header: 'flex text-sm',
     label: 'font-medium text-foreground select-none',
     value: 'text-muted-foreground tabular-nums',
-    slider: 'relative flex touch-none items-center select-none data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-44 data-[orientation=vertical]:flex-col',
+    slider: 'relative flex touch-none items-center select-none data-disabled:cursor-not-allowed data-disabled:opacity-50 data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-44 data-[orientation=vertical]:flex-col',
     track: 'relative grow overflow-hidden rounded-full bg-muted data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full',
     range: 'absolute rounded-full bg-linear-to-b from-primary-from to-primary-to data-[orientation=horizontal]:h-full data-[orientation=vertical]:w-full',
-    thumb: 'block shrink-0 rounded-full border-2 border-primary bg-background shadow-sm transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-primary/50 data-[disabled]:cursor-not-allowed',
+    thumb: 'block shrink-0 rounded-full border-2 border-primary bg-background shadow-sm transition-shadow outline-none focus-visible:ring-2 focus-visible:ring-primary/50 data-disabled:cursor-not-allowed',
     scale: 'flex justify-between text-xs text-muted-foreground tabular-nums',
   },
   variants: {
