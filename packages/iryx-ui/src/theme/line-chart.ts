@@ -6,7 +6,7 @@ export const lineChartTheme = tv({
     plot: 'relative',
     svg: 'block w-full overflow-visible',
     grid: 'stroke-border',
-    tick: 'fill-muted-foreground text-xs [font-variant-numeric:tabular-nums]',
+    tick: 'fill-muted-foreground text-xs tabular-nums',
     category: 'fill-muted-foreground text-xs',
     line: 'fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]',
     area: 'stroke-none',
@@ -17,7 +17,7 @@ export const lineChartTheme = tv({
     hit: 'fill-transparent',
     tooltip: 'pointer-events-none absolute z-10 flex items-baseline gap-1.5 rounded-lg border border-border bg-background px-2 py-1 text-xs whitespace-nowrap text-foreground shadow-md',
     tooltipLabel: 'text-muted-foreground',
-    tooltipValue: 'font-medium [font-variant-numeric:tabular-nums]',
+    tooltipValue: 'font-medium tabular-nums',
     table: 'sr-only',
   },
 })

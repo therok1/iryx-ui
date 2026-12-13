@@ -10,8 +10,8 @@ export const donutChartTheme = tv({
     center: 'pointer-events-none absolute flex flex-col items-center justify-center text-center text-foreground',
     tooltip: 'pointer-events-none absolute z-10 flex items-baseline gap-1.5 rounded-lg border border-border bg-background px-2 py-1 text-xs whitespace-nowrap text-foreground shadow-md',
     tooltipLabel: 'text-muted-foreground',
-    tooltipValue: 'font-medium [font-variant-numeric:tabular-nums]',
-    tooltipShare: 'text-muted-foreground [font-variant-numeric:tabular-nums]',
+    tooltipValue: 'font-medium tabular-nums',
+    tooltipShare: 'text-muted-foreground tabular-nums',
     table: 'sr-only',
   },
 })
