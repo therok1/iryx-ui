@@ -2,7 +2,7 @@
 import { useData, useRoute, withBase } from 'vitepress'
 import { computed, nextTick, onMounted, useTemplateRef, watch } from 'vue'
 
-interface NavItem { text: string, link: string }
+interface NavItem { text: string, link: string, badge?: string }
 interface NavGroup { title: string, items: NavItem[] }
 
 const { theme } = useData()
@@ -84,9 +84,12 @@ watch(current, () => nextTick(revealCurrent))
           <a
             :href="withBase(item.link)"
             :aria-current="normalise(item.link) === current ? 'page' : undefined"
-            class="block py-1 text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+            class="flex items-center gap-2 py-1 text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:font-medium aria-[current=page]:text-foreground"
           >
             {{ item.text }}
+            <IBadge v-if="item.badge" size="sm" variant="warning">
+              {{ item.badge }}
+            </IBadge>
           </a>
         </li>
       </ul>

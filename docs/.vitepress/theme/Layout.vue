@@ -10,6 +10,15 @@ const route = useRoute()
 
 const isHome = computed(() => frontmatter.value.layout === 'home')
 
+// Read off the nav entry, so a badge is declared once in the config and shows in both places.
+const pageBadge = computed<string | undefined>(() => {
+  const path = route.path.replace(/(index)?\.html$/, '').replace(/\/$/, '')
+  return theme.value.sidebar
+    ?.flatMap((group: { items: { link: string, badge?: string }[] }) => group.items)
+    .find((item: { link: string }) => withBase(item.link) === path)
+    ?.badge
+})
+
 const router = useRouter()
 
 /*
@@ -196,7 +205,7 @@ watch(() => route.path, () => {
         </IScrollFade>
       </aside>
 
-      <main id="content" class="prose min-w-0 flex-1 py-14 lg:max-w-[46rem]">
+      <main id="content" class="prose min-w-0 flex-1 py-14 lg:max-w-[46rem]" :style="pageBadge ? { '--page-badge': JSON.stringify(pageBadge) } : undefined">
         <!--
           The running head of a specimen sheet. It has to live outside
           `<Content>` because markdown always emits the `h1` first, and this

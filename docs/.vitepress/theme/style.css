@@ -27,6 +27,12 @@ body {
     @apply text-[clamp(2.5rem,1.6rem+3.6vw,4rem)]/[0.95] font-semibold tracking-[-0.045em];
   }
 
+  /* `--page-badge` is set on <main> from the nav config; markdown always renders the h1 itself. */
+  .prose h1:not(.not-prose *)::after {
+    content: var(--page-badge, none);
+    @apply ml-1 inline-block rounded-md border border-warning-border bg-warning-muted px-1.5 py-0.5 align-middle text-xs font-medium tracking-normal text-warning-muted-foreground;
+  }
+
   .prose :is(h1, h2, h3):not(.not-prose *) {
     @apply scroll-mt-24;
   }
