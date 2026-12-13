@@ -11,7 +11,7 @@ export const cardTheme = tv({
   },
   variants: {
     variant: {
-      outline: { root: 'border border-border bg-background' },
+      outline: { root: 'border-(length:--iryx-card-border-width,1px) border-border bg-background' },
       soft: { root: 'bg-muted' },
     },
     padding: {
