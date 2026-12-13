@@ -4,7 +4,7 @@ eyebrow: Layout & structure
 
 # ITray
 
-A muted panel with a titled header. Put flat cards, a chart or a table inside; direct children get the tray's inner radius and lose their shadow. Children sit side by side, and stack below `lg`.
+A recessed panel with a titled header. Put cards, a chart or a table inside; direct children get the tray's inner radius and lose their border and shadow, so the fill alone sets them apart. Children sit side by side, and stack below `lg`.
 
 <Demo stack>
 <template #demo>

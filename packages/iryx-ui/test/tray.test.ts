@@ -15,6 +15,6 @@ describe('tray', () => {
   })
 
   it('drops built-in classes when unstyled', () => {
-    expect(mount(Tray, { props: { unstyled: true } }).classes()).not.toContain('bg-muted/60')
+    expect(mount(Tray, { props: { unstyled: true } }).classes()).not.toContain('bg-canvas')
   })
 })
