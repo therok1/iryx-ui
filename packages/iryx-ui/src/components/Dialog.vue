@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { ClassValue } from '../class-value'
+import type { IconLike } from '../composables/icon'
 import { Cancel01Icon } from '@hugeicons/core-free-icons'
 import {
   DialogContent,
@@ -18,6 +19,8 @@ import Icon from './Icon.vue'
 
 export interface DialogProps {
   title?: string
+  /** Shown before the title, as on `ITray`. */
+  icon?: IconLike
   description?: string
   size?: 'sm' | 'md' | 'lg' | 'xl'
   /** `tray` sets body and footer on an inner panel, with the title on the tray above it. */
@@ -37,6 +40,7 @@ export interface DialogProps {
     content?: string
     header?: string
     title?: string
+    icon?: string
     description?: string
     /** Wraps body and footer; the inner panel in the tray variant. */
     panel?: string
@@ -70,6 +74,9 @@ const contentClass = computed(() =>
 )
 const headerClass = computed(() =>
   isUnstyled.value ? props.ui?.header : theme.value.header({ class: props.ui?.header }),
+)
+const iconClass = computed(() =>
+  isUnstyled.value ? props.ui?.icon : theme.value.icon({ class: props.ui?.icon }),
 )
 const titleClass = computed(() =>
   isUnstyled.value ? props.ui?.title : theme.value.title({ class: props.ui?.title }),
@@ -139,6 +146,7 @@ function close() {
         <div v-if="props.title || props.description || $slots.header" :class="headerClass">
           <slot name="header">
             <DialogTitle :class="titleClass">
+              <Icon v-if="props.icon" :icon="props.icon" :class="iconClass" />
               <slot name="title">
                 {{ props.title }}
               </slot>

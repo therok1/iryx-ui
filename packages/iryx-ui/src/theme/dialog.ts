@@ -5,7 +5,8 @@ export const dialogTheme = tv({
     overlay: 'fixed inset-0 z-50 bg-black/30 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in',
     content: 'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-var(--spacing)*8)] w-[calc(100vw-var(--spacing)*8)] -translate-1/2 flex-col gap-4 overscroll-contain rounded-2xl border border-border bg-background p-6 text-foreground shadow-lg outline-none data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in',
     header: 'flex flex-col gap-1',
-    title: 'text-base leading-none font-semibold',
+    title: 'flex items-center gap-2 text-base leading-none font-semibold',
+    icon: 'size-4 shrink-0 text-muted-foreground',
     description: 'text-sm text-muted-foreground',
     // `contents` so the default variant lays body and footer out as direct children of the content.
     panel: 'contents',
@@ -18,11 +19,11 @@ export const dialogTheme = tv({
       default: {},
       // Inner panel radius = tray radius − p-1; fill contrast alone separates it, so no border of its own.
       tray: {
-        content: 'gap-0 border-transparent bg-canvas p-1 dark:border-border',
-        header: 'px-3 pt-1.5 pr-10 pb-2.5',
+        content: 'gap-0 rounded-3xl bg-canvas p-1',
+        header: 'px-4 pt-1.5 pr-10 pb-2.5',
         title: 'text-sm font-normal text-muted-foreground',
-        panel: 'flex min-h-0 flex-1 flex-col gap-4 rounded-xl bg-background p-6',
-        close: 'top-2.5 right-2.5',
+        panel: 'flex min-h-0 flex-1 flex-col gap-4 rounded-[calc(var(--radius-3xl)-var(--spacing))] bg-background p-6',
+        close: 'top-2.5 right-2.5 hover:bg-background',
       },
     },
     size: {

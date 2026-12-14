@@ -1,3 +1,4 @@
+import { UserIcon } from '@hugeicons/core-free-icons'
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { nextTick } from 'vue'
@@ -84,6 +85,15 @@ describe('dialog', () => {
     await nextTick()
     expect(query('[role="dialog"]')!.className).toContain('bg-canvas')
     expect(query('#b')!.parentElement!.parentElement!.className).toContain('bg-background')
+  })
+
+  it('puts the icon inside the title', async () => {
+    mount(Dialog, {
+      props: { open: true, title: 'T', icon: UserIcon },
+      attachTo: document.body,
+    })
+    await nextTick()
+    expect(query('h2 svg')).not.toBeNull()
   })
 
   it('labels the dismiss button and allows overriding it', async () => {
