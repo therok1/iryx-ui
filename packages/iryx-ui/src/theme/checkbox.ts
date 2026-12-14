@@ -17,10 +17,10 @@ export const checkboxTheme = tv({
         root: 'flex shrink-0 items-center justify-center rounded border border-border bg-background text-primary-foreground shadow-field data-[state=checked]:border-primary data-[state=checked]:bg-primary data-[state=indeterminate]:border-primary data-[state=indeterminate]:bg-primary',
       },
       card: {
-        root: 'flex w-full items-start gap-3 rounded-lg border border-border bg-background text-left shadow-field hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=indeterminate]:border-primary',
+        root: 'flex w-full items-start gap-3 rounded-xl border border-border bg-background text-left shadow-field hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=indeterminate]:border-primary',
       },
       tile: {
-        root: 'flex w-full flex-col items-center gap-2 rounded-lg border border-border bg-background text-center shadow-field hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=checked]:**:data-[slot=icon]:text-primary',
+        root: 'flex w-full flex-col items-center gap-2 rounded-xl border border-border bg-background text-center shadow-field hover:bg-accent/50 data-[state=checked]:border-primary data-[state=checked]:bg-primary/5 data-[state=checked]:**:data-[slot=icon]:text-primary',
         content: 'justify-items-center gap-0.5',
       },
     },

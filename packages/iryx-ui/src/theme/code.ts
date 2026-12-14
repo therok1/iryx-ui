@@ -9,7 +9,7 @@ export const codeTheme = tv({
   variants: {
     block: {
       true: {
-        root: 'relative overflow-hidden rounded-lg border border-border bg-muted',
+        root: 'relative overflow-hidden rounded-xl border border-border bg-muted',
         code: 'block overflow-x-auto py-4 pr-14 pl-4 text-sm text-foreground',
         copy: 'absolute top-2 right-2 size-7 border border-border bg-background',
       },

@@ -232,7 +232,7 @@ body {
 
 .card-canvas {
   position: relative;
-  border-radius: 0.75rem;
+  border-radius: var(--radius-xl);
   border: 1px solid color-mix(in oklab, var(--iryx-border) 65%, transparent);
   background:
     radial-gradient(
@@ -297,57 +297,6 @@ body {
   .home-card::after {
     display: none;
   }
-}
-
-.home-grid {
-  position: absolute;
-  top: -4rem;
-  bottom: -5rem;
-  left: 50%;
-  width: 100vw;
-  transform: translateX(-50%);
-  z-index: -10;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--iryx-border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--iryx-border) 1px, transparent 1px);
-  background-size: 72px 72px;
-  background-position: 0 0;
-  opacity: 0.6;
-  mask-image: radial-gradient(115% 130% at 14% 0%, black 0%, black 28%, transparent 78%);
-}
-
-.card-canvas {
-  position: relative;
-  border-radius: 0.75rem;
-  border: 1px solid color-mix(in oklab, var(--iryx-border) 65%, transparent);
-  background:
-    radial-gradient(
-      100% 75% at 50% -15%,
-      color-mix(in oklab, var(--iryx-primary) 10%, transparent),
-      transparent 65%
-    ),
-    color-mix(in oklab, var(--iryx-muted) 40%, transparent);
-  overflow: hidden;
-}
-
-.card-canvas::before {
-  content: '';
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in oklab, var(--iryx-foreground) 14%, transparent),
-    transparent
-  );
-  pointer-events: none;
-}
-
-.card-canvas > * {
-  position: relative;
-  z-index: 1;
 }
 
 @layer components {

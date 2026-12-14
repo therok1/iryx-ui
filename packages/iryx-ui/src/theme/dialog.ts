@@ -3,13 +3,13 @@ import { tv } from './tv'
 export const dialogTheme = tv({
   slots: {
     overlay: 'fixed inset-0 z-50 bg-black/30 data-[state=closed]:animate-fade-out data-[state=open]:animate-fade-in',
-    content: 'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-var(--spacing)*8)] w-[calc(100vw-var(--spacing)*8)] -translate-1/2 flex-col gap-4 overscroll-contain rounded-2xl border border-border bg-background p-6 text-foreground shadow-lg outline-none data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in',
+    content: 'fixed top-1/2 left-1/2 z-50 flex max-h-[calc(100dvh-var(--spacing)*8)] w-[calc(100vw-var(--spacing)*8)] -translate-1/2 flex-col gap-4 overscroll-contain rounded-3xl border border-border bg-background p-6 text-foreground shadow-lg outline-none data-[state=closed]:animate-dialog-out data-[state=open]:animate-dialog-in',
     header: 'flex flex-col gap-1',
     title: 'flex items-center gap-2 text-base leading-none font-semibold',
     description: 'text-sm text-muted-foreground',
     body: '-m-1 min-h-0 flex-1 overflow-y-auto p-1',
     footer: 'flex flex-wrap items-center justify-end gap-2',
-    close: 'absolute top-4 right-4 rounded-lg p-1 text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-4',
+    close: 'absolute top-4 right-4 rounded-control p-1 text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-4',
   },
   variants: {
     size: {

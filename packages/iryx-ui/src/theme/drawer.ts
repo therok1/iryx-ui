@@ -10,7 +10,7 @@ export const drawerTheme = tv({
     description: 'text-sm text-muted-foreground',
     body: '-m-1 min-h-0 flex-1 touch-auto overflow-y-auto p-1',
     footer: 'flex flex-wrap items-center justify-end gap-2',
-    close: 'absolute top-4 right-4 rounded-lg p-1 text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-4',
+    close: 'absolute top-4 right-4 rounded-control p-1 text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-4',
   },
   variants: {
     side: {
@@ -23,11 +23,11 @@ export const drawerTheme = tv({
         handle: 'absolute top-1/2 right-1.5 h-10 w-1 -translate-y-1/2',
       },
       top: {
-        content: 'inset-x-0 top-0 w-full rounded-b-2xl border-b pb-4 data-[state=closed]:animate-drawer-out-top data-[state=open]:animate-drawer-in-top',
+        content: 'inset-x-0 top-0 w-full rounded-b-3xl border-b pb-4 data-[state=closed]:animate-drawer-out-top data-[state=open]:animate-drawer-in-top',
         handle: 'order-last mx-auto h-1 w-10',
       },
       bottom: {
-        content: 'inset-x-0 bottom-0 w-full rounded-t-2xl border-t pt-4 data-[state=closed]:animate-drawer-out-bottom data-[state=open]:animate-drawer-in-bottom',
+        content: 'inset-x-0 bottom-0 w-full rounded-t-3xl border-t pt-4 data-[state=closed]:animate-drawer-out-bottom data-[state=open]:animate-drawer-in-bottom',
         handle: 'mx-auto h-1 w-10',
       },
     },
