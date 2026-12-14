@@ -226,6 +226,6 @@ const account: DropdownMenuEntry[] = [
     </IAppShell>
 
     <IToaster />
-    <IConfirmDialog variant="tray" />
+    <IConfirmDialog />
   </IApp>
 </template>

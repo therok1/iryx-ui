@@ -154,7 +154,6 @@ The store behind it is a module-level singleton, so `confirm()` can be called fr
 | `confirmLabel` | `string` | `'Confirm'` | Fallback for requests that supply none |
 | `cancelLabel` | `string` | `'Cancel'` | Fallback for requests that supply none |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'sm'` | Dialog width; a question needs little room |
-| `variant` | `'default' \| 'tray'` | `'default'` | See [IDialog's tray](/components/dialog#tray) |
 | `unstyled` | `boolean` | — | Drop built-in classes |
 | `class` | `string` | — | Merged with the built-in classes |
 

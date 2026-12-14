@@ -3,12 +3,10 @@ eyebrow: Overlays
 ---
 
 <script setup lang="ts">
-import { Wallet01Icon } from '@hugeicons/core-free-icons'
 import { ref } from 'vue'
 
 const open = ref(false)
 const blocking = ref(false)
-const tray = ref(false)
 </script>
 
 # IDialog
@@ -91,41 +89,6 @@ The `footer` slot receives `close`, so the common case needs no state handling o
 ```
 </Demo>
 
-## Tray
-
-`variant="tray"` sets the content on a panel inside a recessed tray, the same build as [`ITray`](/components/tray). The title sits on the tray, after `icon` if you pass one; the body and footer share the panel.
-
-<Demo>
-<template #demo>
-<IButton variant="outline" @click="tray = true">Open tray dialog</IButton>
-<IDialog v-model:open="tray" variant="tray" title="Withdraw balance" :icon="Wallet01Icon">
-<div class="flex flex-col gap-1">
-<span class="text-sm text-muted-foreground">Available</span>
-<span class="text-3xl font-semibold tabular-nums">€1,240.00</span>
-</div>
-<template #footer="{ close }">
-<IButton variant="outline" @click="close()">Cancel</IButton>
-<IButton @click="close()">Withdraw</IButton>
-</template>
-</IDialog>
-</template>
-
-```vue
-<IDialog v-model:open="open" variant="tray" title="Withdraw balance" :icon="Wallet01Icon">
-  …
-
-  <template #footer="{ close }">
-    <IButton variant="outline" @click="close()">
-      Cancel
-    </IButton>
-    <IButton @click="close()">
-      Withdraw
-    </IButton>
-  </template>
-</IDialog>
-```
-</Demo>
-
 ## Sizes
 
 `sm`, `md` (default), `lg` and `xl` cap the width from the `sm` breakpoint up. Below it the dialog is full-width minus a margin.
@@ -151,17 +114,15 @@ if (await confirm({ title: 'Delete this draft?', danger: true }))
 | --- | --- | --- | --- |
 | `open` | `boolean` | `false` | `v-model:open` |
 | `title` | `string` | — | Heading, and the accessible name |
-| `icon` | `IconLike` | — | Shown before the title |
 | `description` | `string` | — | Sits under the title, wired via `aria-describedby` |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Maximum width from `sm` up |
-| `variant` | `'default' \| 'tray'` | `'default'` | `tray` sets body and footer on an inner panel |
 | `dismissible` | `boolean` | `true` | Escape and overlay click close it |
 | `showClose` | `boolean` | `true` | Render the corner dismiss button |
 | `closeLabel` | `string` | `'Close'` | Accessible name for that button |
 | `unstyled` | `boolean` | — | Drop built-in classes |
 | `class` | `string` | — | Merged onto the content panel |
-| `ui` | `object` | — | `overlay`, `content`, `header`, `title`, `icon`, `description`, `panel` (wraps body and footer), `body`, `footer`, `close` |
+| `ui` | `object` | — | `overlay`, `content`, `header`, `title`, `description`, `body`, `footer`, `close` |
 
-Slots: `trigger`, `header`, `title`, `description`, default (body), and `footer` (receives `close`).
+Slots: `trigger`, `header`, `title` (an icon placed here lines up before the text), `description`, default (body), and `footer` (receives `close`).
 
 The corner button closes the dialog even when `dismissible` is `false`; hide it with `:show-close="false"`.

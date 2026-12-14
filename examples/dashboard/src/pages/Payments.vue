@@ -94,7 +94,7 @@ const columns: TableColumn[] = [
       </ICard>
     </ITray>
 
-    <IDialog v-model:open="exporting" variant="tray" title="Export payments" :icon="Download01Icon" size="sm">
+    <IDialog v-model:open="exporting" title="Export payments" description="Download a file of every payment in the chosen period." size="sm">
       <div class="flex flex-col gap-4">
         <IFormField name="range" label="Period">
           <ISelect v-model="exportOptions.range" :items="ranges" />

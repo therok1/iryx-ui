@@ -69,7 +69,7 @@ function send(close: () => void) {
       </ICard>
     </ITray>
 
-    <IDialog v-model:open="inviting" variant="tray" title="Invite a teammate" :icon="UserAdd01Icon" size="sm">
+    <IDialog v-model:open="inviting" title="Invite a teammate" size="sm">
       <div class="flex flex-col gap-4">
         <IFormField name="email" label="Email">
           <IInput v-model="invite.email" type="email" placeholder="name@company.example" />

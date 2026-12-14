@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import type { ClassValue } from '../class-value'
-import type { IconLike } from '../composables/icon'
 import { Cancel01Icon } from '@hugeicons/core-free-icons'
 import {
   DialogContent,
@@ -19,12 +18,8 @@ import Icon from './Icon.vue'
 
 export interface DialogProps {
   title?: string
-  /** Shown before the title, as on `ITray`. */
-  icon?: IconLike
   description?: string
   size?: 'sm' | 'md' | 'lg' | 'xl'
-  /** `tray` sets body and footer on an inner panel, with the title on the tray above it. */
-  variant?: 'default' | 'tray'
   /** Clicking the overlay or pressing Escape closes it. Set false to force a choice. */
   dismissible?: boolean
   /** Render the corner dismiss button. */
@@ -40,10 +35,7 @@ export interface DialogProps {
     content?: string
     header?: string
     title?: string
-    icon?: string
     description?: string
-    /** Wraps body and footer; the inner panel in the tray variant. */
-    panel?: string
     body?: string
     footer?: string
     close?: string
@@ -62,7 +54,7 @@ const open = defineModel<boolean>('open', { default: false })
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
-const theme = computed(() => dialogTheme({ size: props.size, variant: props.variant }))
+const theme = computed(() => dialogTheme({ size: props.size }))
 
 const overlayClass = computed(() =>
   isUnstyled.value ? props.ui?.overlay : theme.value.overlay({ class: props.ui?.overlay }),
@@ -74,9 +66,6 @@ const contentClass = computed(() =>
 )
 const headerClass = computed(() =>
   isUnstyled.value ? props.ui?.header : theme.value.header({ class: props.ui?.header }),
-)
-const iconClass = computed(() =>
-  isUnstyled.value ? props.ui?.icon : theme.value.icon({ class: props.ui?.icon }),
 )
 const titleClass = computed(() =>
   isUnstyled.value ? props.ui?.title : theme.value.title({ class: props.ui?.title }),
@@ -101,9 +90,6 @@ const slots = useSlots()
  */
 const describedByAttrs = computed(() =>
   props.description || slots.description ? {} : { 'aria-describedby': undefined },
-)
-const panelClass = computed(() =>
-  isUnstyled.value ? props.ui?.panel : theme.value.panel({ class: props.ui?.panel }),
 )
 const bodyClass = computed(() =>
   isUnstyled.value ? props.ui?.body : theme.value.body({ class: props.ui?.body }),
@@ -146,7 +132,6 @@ function close() {
         <div v-if="props.title || props.description || $slots.header" :class="headerClass">
           <slot name="header">
             <DialogTitle :class="titleClass">
-              <Icon v-if="props.icon" :icon="props.icon" :class="iconClass" />
               <slot name="title">
                 {{ props.title }}
               </slot>
@@ -164,14 +149,12 @@ function close() {
           <DialogTitle>{{ props.closeLabel }}</DialogTitle>
         </VisuallyHidden>
 
-        <div :class="panelClass">
-          <div :class="bodyClass">
-            <slot />
-          </div>
+        <div :class="bodyClass">
+          <slot />
+        </div>
 
-          <div v-if="$slots.footer" :class="footerClass">
-            <slot name="footer" :close="close" />
-          </div>
+        <div v-if="$slots.footer" :class="footerClass">
+          <slot name="footer" :close="close" />
         </div>
 
         <!-- A plain button, not DialogClose: this must close even when the
