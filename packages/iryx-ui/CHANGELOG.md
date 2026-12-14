@@ -1,5 +1,15 @@
 # iryx-ui
 
+## 1.4.1
+
+### Patch Changes
+
+- db1d2f8: `IAppShell`'s panel is rounder: `rounded-3xl` instead of `rounded-xl`, header corners to match.
+- 3c1da9e: Darker, Polar-style dark neutrals: a near-black canvas, surfaces one step up, and muted and accent fills close to the surface. Light theme unchanged.
+- 304f4ca: `IDialog`'s title lays out as a row, so an icon placed in the `title` slot lines up before the text. `ITray`'s header label is muted and regular weight.
+- 722dea4: Radius pass: close buttons on `IDialog`, `IDrawer`, `IPopover`, `IAlert`, `IBanner` and toasts follow the control radius (a circle by default), as do the small icon buttons in `IInput` (clear), `ITable` (sort, expand), `ICode` (copy), `IFileUpload`, `ISignaturePad` and the `IAppShell` nav trigger. `IDialog`, `IConfirmDialog` and top/bottom `IDrawer` sheets use `rounded-3xl`, matching `IAppShell` and `ITray`. Card-style `IRadioGroup` and `ICheckbox` items and `ICode` blocks are `rounded-xl`, matching the textarea and file dropzone.
+- 5ede0d7: `ITray` is a solid recessed panel: it fills with the canvas colour, has a hairline border and `rounded-3xl` corners, and cards inside it drop their border, including cards nested in a grid; other direct children drop border and shadow.
+
 ## 1.4.0
 
 ### Minor Changes
