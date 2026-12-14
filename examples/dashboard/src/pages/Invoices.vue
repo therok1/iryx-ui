@@ -176,34 +176,30 @@ async function voidInvoice(row: Invoice): Promise<void> {
       </template>
     </IPageHeader>
 
-    <ITray label="All invoices" :icon="Invoice01Icon">
-      <template #actions>
-        <div class="flex flex-1 flex-wrap items-center gap-2">
-          <IInput
-            v-model="query"
-            placeholder="Search invoice or customer"
-            clearable
-            size="sm"
-            class="min-w-0 flex-1 sm:w-64 sm:flex-none"
-            @update:model-value="resetPage"
-          >
-            <template #leading>
-              <IIcon :icon="Search01Icon" />
-            </template>
-          </IInput>
-          <ISelect
-            v-model="status"
-            :items="statuses"
-            placeholder="All statuses"
-            size="sm"
-            class="w-36 sm:w-40"
-            @update:model-value="resetPage"
-          />
+    <div class="-mb-3 flex flex-wrap items-center gap-2">
+      <IInput
+        v-model="query"
+        placeholder="Search invoice or customer"
+        clearable
+        class="min-w-0 flex-1 sm:w-72 sm:flex-none"
+        @update:model-value="resetPage"
+      >
+        <template #leading>
+          <IIcon :icon="Search01Icon" />
+        </template>
+      </IInput>
+      <ISelect
+        v-model="status"
+        :items="statuses"
+        placeholder="All statuses"
+        class="w-40"
+        @update:model-value="resetPage"
+      />
+    </div>
 
-          <IBadge v-if="selection.length" variant="info">
-            {{ selection.length }} selected
-          </IBadge>
-        </div>
+    <ITray label="All invoices" :icon="Invoice01Icon">
+      <template v-if="selection.length" #actions>
+        <span class="text-foreground">{{ selection.length }} selected</span>
       </template>
 
       <ICard padding="none" class="flex-1 overflow-hidden">

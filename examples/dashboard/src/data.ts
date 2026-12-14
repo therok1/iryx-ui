@@ -83,6 +83,58 @@ export const activity: ActivityEntry[] = [
   { title: 'Payment retried', description: 'Card for Bramble & Co declined a second time.', at: '2026-08-18T11:05:00Z', status: 'warning' },
 ]
 
+export interface Payment {
+  id: string
+  invoice: string
+  customer: string
+  method: 'Transfer' | 'Card' | 'Direct debit'
+  amount: string
+  at: string
+  status: 'succeeded' | 'pending' | 'failed'
+}
+
+export const payments: Payment[] = [
+  { id: 'p1', invoice: 'INV-2052', customer: 'Vantage Rail', method: 'Transfer', amount: '845.60', at: '2026-08-24', status: 'succeeded' },
+  { id: 'p2', invoice: 'INV-2049', customer: 'Stillwater Cider', method: 'Card', amount: '1899.99', at: '2026-08-22', status: 'succeeded' },
+  { id: 'p3', invoice: 'INV-2047', customer: 'Bramble & Co', method: 'Card', amount: '480.00', at: '2026-08-18', status: 'failed' },
+  { id: 'p4', invoice: 'INV-2048', customer: 'Halcyon Labs', method: 'Direct debit', amount: '7315.40', at: '2026-08-17', status: 'pending' },
+  { id: 'p5', invoice: 'INV-2046', customer: 'Meridian Foods', method: 'Transfer', amount: '2140.75', at: '2026-08-12', status: 'succeeded' },
+  { id: 'p6', invoice: 'INV-2044', customer: 'Copperline Media', method: 'Direct debit', amount: '660.25', at: '2026-08-10', status: 'pending' },
+  { id: 'p7', invoice: 'INV-2041', customer: 'Meridian Foods', method: 'Transfer', amount: '4820.00', at: '2026-08-06', status: 'succeeded' },
+  { id: 'p8', invoice: 'INV-2039', customer: 'Northgate Supply', method: 'Card', amount: '1180.00', at: '2026-08-02', status: 'succeeded' },
+]
+
+export const paymentVariant = {
+  succeeded: 'success',
+  pending: 'warning',
+  failed: 'danger',
+} as const
+
+export const monthly = [
+  { label: 'Mar', invoiced: 44800, collected: 41200 },
+  { label: 'Apr', invoiced: 43100, collected: 38950 },
+  { label: 'May', invoiced: 49600, collected: 46100 },
+  { label: 'Jun', invoiced: 55200, collected: 52300 },
+  { label: 'Jul', invoiced: 53900, collected: 49870 },
+  { label: 'Aug', invoiced: 59500, collected: 58420 },
+]
+
+export interface Member {
+  name: string
+  email: string
+  role: 'owner' | 'admin' | 'accountant' | 'viewer'
+  active: string
+  status: 'online' | 'away' | 'offline'
+}
+
+export const team: Member[] = [
+  { name: user.name, email: user.email, role: 'owner', active: 'Now', status: 'online' },
+  { name: 'Theo Marsh', email: 'theo@iryx.example', role: 'admin', active: '12 min ago', status: 'online' },
+  { name: 'Ines Okafor', email: 'ines@iryx.example', role: 'accountant', active: '2 h ago', status: 'away' },
+  { name: 'Jonah Pell', email: 'jonah@iryx.example', role: 'accountant', active: 'Yesterday', status: 'offline' },
+  { name: 'Mara Quist', email: 'mara@iryx.example', role: 'viewer', active: '3 days ago', status: 'offline' },
+]
+
 const money = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR' })
 
 /** Renders a decimal string as money without ever turning it into a float. */

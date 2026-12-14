@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import type { DropdownMenuEntry, IconLike, SidebarItems } from 'iryx-ui'
 import {
+  Analytics02Icon,
+  CreditCardIcon,
   Download01Icon,
   File01Icon,
   Home01Icon,
@@ -12,6 +14,7 @@ import {
   SidebarLeftIcon,
   Sun03Icon,
   UserGroupIcon,
+  UserMultiple02Icon,
 } from '@hugeicons/core-free-icons'
 import { useAppearance } from 'iryx-ui'
 import { computed, ref } from 'vue'
@@ -20,9 +23,12 @@ import { invoices, user } from './data'
 import Customers from './pages/Customers.vue'
 import Invoices from './pages/Invoices.vue'
 import Overview from './pages/Overview.vue'
+import Payments from './pages/Payments.vue'
+import Reports from './pages/Reports.vue'
 import Settings from './pages/Settings.vue'
+import Team from './pages/Team.vue'
 
-const pages = { overview: Overview, invoices: Invoices, customers: Customers, settings: Settings }
+const pages = { overview: Overview, invoices: Invoices, payments: Payments, customers: Customers, reports: Reports, team: Team, settings: Settings }
 type PageName = keyof typeof pages
 
 const page = ref<PageName>('overview')
@@ -30,7 +36,10 @@ const page = ref<PageName>('overview')
 const nav: { name: PageName, label: string, icon: IconLike, badge?: string }[] = [
   { name: 'overview', label: 'Overview', icon: Home01Icon },
   { name: 'invoices', label: 'Invoices', icon: Invoice01Icon },
+  { name: 'payments', label: 'Payments', icon: CreditCardIcon },
   { name: 'customers', label: 'Customers', icon: UserGroupIcon },
+  { name: 'reports', label: 'Reports', icon: Analytics02Icon },
+  { name: 'team', label: 'Team', icon: UserMultiple02Icon },
   { name: 'settings', label: 'Settings', icon: Settings01Icon },
 ]
 
@@ -71,7 +80,7 @@ const items = computed<SidebarItems>(() => nav.map((entry) => {
 const collapsed = ref(false)
 
 const sidebarUi = {
-  footer: 'flex-col items-stretch gap-2 px-2',
+  footer: 'flex-col items-stretch gap-2 px-2 pt-3 pb-2',
   linkBadge: 'flex size-5 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background',
 }
 
@@ -175,27 +184,30 @@ const account: DropdownMenuEntry[] = [
           v-model:collapsed="collapsed"
           :items="items"
           :class="!collapsed || inDrawer ? 'w-60' : undefined"
-          :ui="{ ...sidebarUi, header: inDrawer ? '-mt-1 mb-3 h-6 px-3 py-0' : collapsed ? 'mt-2 h-12 py-0' : 'mt-2 h-12 px-5 py-0' }"
+          :ui="{ ...sidebarUi, header: inDrawer ? '-mt-1 mb-3 h-6 px-3 py-0' : 'mt-2 h-12 justify-start px-2.5 py-0' }"
         >
+          <!-- One inset for both states centres the 39px mark in the 58px rail, so it never jumps. -->
           <template #header>
-            <span class="flex items-center gap-2.5 font-semibold tracking-tight">
-              <img src="/logo.svg" alt="" class="h-4 w-auto">
-              <template v-if="!collapsed || inDrawer">
+            <span class="flex items-center gap-2.5 font-semibold tracking-tight whitespace-nowrap">
+              <img src="/logo.svg" alt="" class="h-4 w-auto shrink-0">
+              <span class="transition-opacity duration-200 ease-in-out-strong" :class="[collapsed && !inDrawer && 'opacity-0']">
                 Iryx UI
-              </template>
+              </span>
             </span>
           </template>
 
           <template #footer>
-            <div v-if="!collapsed || inDrawer" class="min-w-52 rounded-xl border border-border bg-background p-3 text-xs">
-              <p class="flex items-center gap-2 text-sm font-medium">
-                <IIcon :icon="File01Icon" class="size-4 text-muted-foreground" />
+            <div v-if="!collapsed || inDrawer" class="min-w-52 rounded-3xl border border-border bg-background p-4 text-xs shadow-xs">
+              <p class="flex items-center gap-2.5 text-sm font-medium">
+                <span class="flex size-7 items-center justify-center rounded-lg bg-muted">
+                  <IIcon :icon="File01Icon" class="size-4 text-muted-foreground" />
+                </span>
                 August statement
               </p>
-              <p class="mt-1 mb-3 text-muted-foreground">
+              <p class="mt-2.5 mb-4 leading-relaxed text-muted-foreground">
                 Every invoice and payment from last month, ready to download.
               </p>
-              <IButton variant="outline" size="xs" block>
+              <IButton variant="outline" size="sm" block>
                 <IIcon :icon="Download01Icon" data-icon="inline-start" />
                 Download PDF
               </IButton>
@@ -214,6 +226,6 @@ const account: DropdownMenuEntry[] = [
     </IAppShell>
 
     <IToaster />
-    <IConfirmDialog />
+    <IConfirmDialog variant="tray" />
   </IApp>
 </template>

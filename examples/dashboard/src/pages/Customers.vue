@@ -30,39 +30,30 @@ const customers = computed(() => {
     <IPageHeader title="Customers" :description="`${customers.length} accounts billed this quarter.`" />
 
     <ITray label="Accounts" :icon="UserGroupIcon">
-      <div class="grid flex-1 gap-1 sm:grid-cols-2 xl:grid-cols-3">
-        <ICard
-          v-for="customer in customers"
-          :key="customer.name"
-          padding="none"
-          class="overflow-hidden"
-        >
-          <div class="flex items-start gap-3 border-b border-border p-4">
-            <IAvatar :name="customer.name" size="md" class="bg-muted" />
+      <ICard padding="none" class="flex-1 overflow-hidden">
+        <ul class="divide-y divide-border">
+          <li v-for="customer in customers" :key="customer.name" class="flex flex-wrap items-center gap-x-4 gap-y-2 px-6 py-4">
+            <IAvatar :name="customer.name" class="bg-muted" />
 
             <div class="min-w-0 flex-1">
-              <p class="truncate font-medium">
+              <p class="flex items-center gap-2 truncate text-sm font-medium">
                 {{ customer.name }}
+                <IBadge v-if="customer.overdue" variant="danger" size="sm">
+                  {{ customer.overdue }} overdue
+                </IBadge>
               </p>
               <p class="truncate text-sm text-muted-foreground">
                 {{ customer.email }}
               </p>
             </div>
 
-            <IBadge v-if="customer.overdue" variant="danger" size="sm">
-              {{ customer.overdue }} overdue
-            </IBadge>
-          </div>
+            <span class="w-20 text-xs text-muted-foreground max-sm:hidden">
+              {{ customer.count }} {{ customer.count === 1 ? 'invoice' : 'invoices' }}
+            </span>
 
-          <div class="flex items-end justify-between gap-3 p-4 pb-0">
-            <div>
-              <p class="text-sm text-muted-foreground">
-                Billed
-              </p>
-              <p class="text-lg font-semibold tabular-nums">
-                {{ formatMoney((customer.cents / 100).toFixed(2)) }}
-              </p>
-            </div>
+            <span class="w-28 text-right text-sm font-medium tabular-nums">
+              {{ formatMoney((customer.cents / 100).toFixed(2)) }}
+            </span>
 
             <IButton
               as="a"
@@ -73,13 +64,9 @@ const customers = computed(() => {
               <IIcon :icon="Mail01Icon" data-icon="inline-start" />
               Email
             </IButton>
-          </div>
-
-          <p class="px-4 pt-2 pb-4 text-xs text-muted-foreground">
-            {{ customer.count }} {{ customer.count === 1 ? 'invoice' : 'invoices' }}
-          </p>
-        </ICard>
-      </div>
+          </li>
+        </ul>
+      </ICard>
     </ITray>
   </div>
 </template>

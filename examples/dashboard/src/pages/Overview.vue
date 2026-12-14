@@ -22,10 +22,10 @@ const collected = computed(() => sumCents(invoices.filter(row => row.status === 
 const outstanding = computed(() => sumCents(invoices.filter(row => row.status === 'sent' || row.status === 'overdue')))
 
 const byStatus = computed(() => ([
-  { label: 'Paid', status: 'paid', slot: 4 },
-  { label: 'Sent', status: 'sent', slot: 0 },
-  { label: 'Overdue', status: 'overdue', slot: 2 },
-  { label: 'Draft', status: 'draft', slot: 6 },
+  { label: 'Paid', status: 'paid', variant: 'success', dot: 'bg-success' },
+  { label: 'Sent', status: 'sent', variant: 'info', dot: 'bg-info' },
+  { label: 'Overdue', status: 'overdue', variant: 'danger', dot: 'bg-danger' },
+  { label: 'Draft', status: 'draft', variant: 'neutral', dot: 'bg-muted-foreground' },
 ] as const).map(entry => ({ ...entry, value: Number(sumCents(invoices.filter(row => row.status === entry.status))) })))
 
 const share = (value: number) => `${Math.round((value / Number(total.value)) * 100)}%`
@@ -67,8 +67,8 @@ const columns: TableColumn[] = [
 </script>
 
 <template>
-  <div class="flex flex-col gap-4">
-    <IPageHeader title="Overview">
+  <div class="@container flex flex-col gap-4">
+    <IPageHeader title="Overview" description="Invoicing, collections and revenue at a glance." class="mb-2">
       <template #actions>
         <IButton variant="outline" size="sm">
           <IIcon :icon="Calendar03Icon" data-icon="inline-start" />
@@ -77,38 +77,19 @@ const columns: TableColumn[] = [
       </template>
     </IPageHeader>
 
-    <div class="grid gap-4 xl:grid-cols-[1.15fr_1fr_0.85fr]">
-      <ITray label="Invoiced" :icon="Invoice01Icon">
+    <div class="grid gap-4 @2xl:grid-cols-2 @4xl:grid-cols-3">
+      <ITray label="Invoiced" :icon="Invoice01Icon" class="@2xl:col-span-2 @4xl:col-span-1">
         <ICard padding="md" class="flex flex-1 flex-col">
-          <div class="flex items-start gap-4">
-            <div class="min-w-0 flex-1 sm:flex-none sm:basis-3/5">
-              <IStat delta-placement="hint" :value="formatMoney(total)" :delta="9.4" hint="vs. last month" :ui="{ row: 'flex-nowrap' }" />
-              <ISeparator class="my-4" />
-              <ul class="space-y-1.5 text-xs">
-                <li v-for="row in byStatus" :key="row.label" class="flex items-center gap-2">
-                  <span class="size-1.5 rounded-full" :style="{ background: `var(--iryx-chart-${row.slot + 1})` }" />
-                  <span class="flex-1 text-muted-foreground">{{ row.label }}</span>
-                  <span class="font-medium tabular-nums">{{ share(row.value) }}</span>
-                </li>
-              </ul>
-            </div>
-            <div class="flex min-w-28 flex-1 justify-center max-sm:hidden">
-              <IDonutChart
-                :data="byStatus"
-                :size="112"
-                :thickness="12"
-                locale="en-IE"
-                :format="euro"
-                label="Invoiced total by status"
-                :legend="false"
-              >
-                <template #center>
-                  <span class="text-lg font-semibold tabular-nums">{{ share(byStatus[0]!.value) }}</span>
-                  <span class="text-[11px] text-muted-foreground">paid</span>
-                </template>
-              </IDonutChart>
-            </div>
-          </div>
+          <IStat delta-placement="hint" :value="formatMoney(total)" :delta="9.4" hint="vs. last month" />
+          <IProgress :segments="byStatus" :max="Number(total)" size="sm" class="my-4" label="Invoiced by status" :ui="{ header: 'sr-only', legend: 'hidden' }" />
+          <ul class="space-y-1.5 text-xs">
+            <li v-for="row in byStatus" :key="row.label" class="flex items-center gap-2">
+              <span class="size-1.5 rounded-full" :class="row.dot" />
+              <span class="text-muted-foreground">{{ row.label }}</span>
+              <span class="h-px flex-1 bg-border" />
+              <span class="font-medium tabular-nums">{{ share(row.value) }}</span>
+            </li>
+          </ul>
         </ICard>
       </ITray>
 
@@ -119,7 +100,8 @@ const columns: TableColumn[] = [
           <ul class="space-y-1.5 text-xs">
             <li v-for="row in collectionRows" :key="row.label" class="flex items-center gap-2">
               <span class="size-1.5 rounded-full" :class="row.dot" />
-              <span class="flex-1 text-muted-foreground">{{ row.label }}</span>
+              <span class="text-muted-foreground">{{ row.label }}</span>
+              <span class="h-px flex-1 bg-border" />
               <span class="font-medium tabular-nums">{{ row.amount }}</span>
             </li>
           </ul>
@@ -132,8 +114,9 @@ const columns: TableColumn[] = [
           <ISeparator class="my-4" />
           <ul class="space-y-1.5 text-xs">
             <li v-for="row in daysToPay" :key="row.label" class="flex items-center gap-2">
-              <span class="flex-1 text-muted-foreground">{{ row.label }}</span>
-              <span class="w-8 tabular-nums" :class="row.delta < 0 ? 'text-success' : 'text-danger'">
+              <span class="text-muted-foreground">{{ row.label }}</span>
+              <span class="h-px flex-1 bg-border" />
+              <span class="w-8 text-right tabular-nums" :class="row.delta < 0 ? 'text-success' : 'text-danger'">
                 {{ row.delta > 0 ? '+' : '' }}{{ row.delta }}
               </span>
               <span class="w-14 text-right font-medium tabular-nums">{{ row.days }} days</span>
@@ -143,7 +126,7 @@ const columns: TableColumn[] = [
       </ITray>
     </div>
 
-    <ITray label="Revenue vs. channel" :icon="Analytics01Icon">
+    <ITray label="Revenue vs. channel" :icon="Analytics01Icon" :ui="{ body: '@max-4xl:flex-col' }">
       <ICard padding="md" class="flex-2">
         <div class="mb-4 flex flex-wrap items-center gap-3">
           <div>
