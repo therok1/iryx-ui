@@ -80,7 +80,7 @@ const items = computed<SidebarItems>(() => nav.map((entry) => {
 const collapsed = ref(false)
 
 const sidebarUi = {
-  footer: 'flex-col items-stretch gap-2 px-2 pt-3 pb-2',
+  footer: 'flex-col items-stretch justify-start gap-2 overflow-hidden px-2 pt-3 pb-2',
   linkBadge: 'flex size-5 items-center justify-center rounded-full bg-foreground text-[10px] font-semibold text-background',
 }
 
@@ -210,7 +210,11 @@ const account: DropdownMenuEntry[] = [
           </template>
 
           <template #footer>
-            <div v-if="!collapsed || inDrawer" class="min-w-52 rounded-3xl border border-border bg-background p-4 text-xs shadow-xs">
+            <!-- Fixed width so the text never rewraps while the rail widens; it fades in once the width has settled. -->
+            <div
+              class="w-56 rounded-3xl border border-border bg-background p-4 text-xs shadow-xs transition-[opacity,visibility] duration-200 ease-out-strong"
+              :class="collapsed && !inDrawer ? 'invisible opacity-0 duration-100' : 'delay-150'"
+            >
               <p class="flex items-center gap-2.5 text-sm font-medium">
                 <span class="flex size-7 items-center justify-center rounded-lg bg-muted">
                   <IIcon :icon="File01Icon" class="size-4 text-muted-foreground" />
