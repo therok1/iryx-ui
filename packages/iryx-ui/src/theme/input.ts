@@ -11,7 +11,7 @@ export const inputTheme = tv({
     leading: 'flex shrink-0 items-center text-muted-foreground [&_svg]:size-4',
     trailing: 'flex shrink-0 items-center gap-1.5 text-muted-foreground [&_svg]:size-4',
     count: 'text-xs tabular-nums',
-    clear: 'flex items-center rounded-md text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-3.5',
+    clear: 'flex items-center rounded-control text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-3.5',
   },
   variants: {
     size: {

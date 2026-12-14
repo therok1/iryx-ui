@@ -10,7 +10,7 @@ export const appShellTheme = tv({
     header: 'z-30 shrink-0 border-b border-border bg-background md:rounded-t-3xl',
     headerRow: 'flex w-full items-center',
     headerContent: 'min-w-0 flex-1',
-    navTrigger: 'ms-2 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-lg text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-5',
+    navTrigger: 'ms-2 inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-control text-muted-foreground transition-[color,background-color,border-color,box-shadow] outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 [&_svg]:size-5',
     main: 'flex min-w-0 flex-1 flex-col',
     footer: 'shrink-0 border-t border-border',
     navDrawer: '',

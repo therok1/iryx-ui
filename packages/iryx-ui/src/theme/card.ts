@@ -2,7 +2,7 @@ import { tv } from './tv'
 
 export const cardTheme = tv({
   slots: {
-    root: 'rounded-(--iryx-card-radius,calc(var(--iryx-radius)*2)) text-foreground',
+    root: 'rounded-(--iryx-card-radius,var(--radius-2xl)) text-foreground',
     header: 'flex flex-col gap-1.5',
     title: 'text-base/snug font-semibold',
     description: 'text-sm text-muted-foreground',
