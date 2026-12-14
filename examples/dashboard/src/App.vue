@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { DropdownMenuEntry, IconLike, SidebarItems } from 'iryx-ui'
+import type { CommandEntry, DropdownMenuEntry, IconLike, SidebarItems } from 'iryx-ui'
 import {
   Analytics02Icon,
   CreditCardIcon,
@@ -98,6 +98,19 @@ const crumbs = computed(() => {
     : [{ label: 'Billing', onSelect: () => (page.value = 'overview') }, { label: current.label }]
 })
 
+const searchOpen = ref(false)
+
+const commands: CommandEntry[] = [
+  {
+    label: 'Go to',
+    items: nav.map(entry => ({ id: entry.name, label: entry.label, icon: entry.icon, onSelect: () => (page.value = entry.name) })),
+  },
+  {
+    label: 'Invoices',
+    items: invoices.slice(0, 4).map(row => ({ id: row.id, label: `${row.number} · ${row.customer.name}`, icon: Invoice01Icon, onSelect: () => (page.value = 'invoices') })),
+  },
+]
+
 const account: DropdownMenuEntry[] = [
   { label: 'Account settings', icon: Settings01Icon, onSelect: () => (page.value = 'settings') },
   { label: 'Sign out', icon: Logout01Icon, danger: true, onSelect: () => {} },
@@ -125,15 +138,15 @@ const account: DropdownMenuEntry[] = [
           </IButton>
           <IBreadcrumb :items="crumbs" class="mr-auto text-sm" />
 
-          <IInput
-            placeholder="Search invoices, customers…"
-            size="sm"
-            class="w-72 max-lg:hidden"
+          <button
+            type="button"
+            class="flex h-8 w-64 items-center gap-2 rounded-full border border-border bg-input px-3 text-xs text-muted-foreground shadow-field transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:ring-2 focus-visible:ring-primary/50 max-lg:hidden"
+            @click="searchOpen = true"
           >
-            <template #leading>
-              <IIcon :icon="Search01Icon" />
-            </template>
-          </IInput>
+            <IIcon :icon="Search01Icon" class="size-3.5" />
+            Search…
+            <IKbd keys="mod+k" size="xs" variant="plain" class="ms-auto" />
+          </button>
 
           <IToggleGroup
             :model-value="isDark ? 'dark' : 'light'"
@@ -224,6 +237,27 @@ const account: DropdownMenuEntry[] = [
         />
       </IContainer>
     </IAppShell>
+
+    <ICommandPalette
+      v-model:open="searchOpen"
+      :items="commands"
+      spotlight
+      :ui="{ viewport: 'max-h-[60vh]' }"
+      placeholder="Search…"
+      empty-text="No results"
+      label="Search"
+    >
+      <template #trailing="{ close }">
+        <button
+          type="button"
+          aria-label="Close"
+          class="inline-flex shrink-0 items-center rounded-md text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-primary/50"
+          @click="close"
+        >
+          <IKbd keys="escape" variant="plain" />
+        </button>
+      </template>
+    </ICommandPalette>
 
     <IToaster />
     <IConfirmDialog />
