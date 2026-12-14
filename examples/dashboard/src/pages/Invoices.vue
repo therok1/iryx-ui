@@ -176,72 +176,74 @@ async function voidInvoice(row: Invoice): Promise<void> {
       </template>
     </IPageHeader>
 
-    <div class="-mb-3 flex flex-wrap items-center gap-2">
-      <IInput
-        v-model="query"
-        placeholder="Search invoice or customer"
-        clearable
-        class="min-w-0 flex-1 sm:w-72 sm:flex-none"
-        @update:model-value="resetPage"
-      >
-        <template #leading>
-          <IIcon :icon="Search01Icon" />
-        </template>
-      </IInput>
-      <ISelect
-        v-model="status"
-        :items="statuses"
-        placeholder="All statuses"
-        class="w-40"
-        @update:model-value="resetPage"
-      />
-    </div>
-
-    <ITray label="All invoices" :icon="Invoice01Icon">
-      <template v-if="selection.length" #actions>
-        <span class="text-foreground">{{ selection.length }} selected</span>
-      </template>
-
-      <ICard padding="none" class="flex-1 overflow-hidden">
-        <ITable
-          v-model:selection="selection"
-          :rows="paged"
-          :columns="columns"
-          row-key="id"
-          :ui="{ table: '[&_th:first-child]:pl-6 [&_td:first-child]:pl-6 [&_th:last-child]:pr-6 [&_td:last-child]:pr-6' }"
-          selectable
-          striped
-          hoverable
-          label="Invoices"
-          empty-text="No invoices match those filters."
+    <div class="flex flex-col gap-3">
+      <div class="flex flex-wrap items-center gap-2">
+        <IInput
+          v-model="query"
+          placeholder="Search invoice or customer"
+          clearable
+          class="min-w-0 flex-1 sm:w-72 sm:flex-none"
+          @update:model-value="resetPage"
         >
-          <template #cell-issued="{ row }">
-            {{ formatDay(row.issued) }}
+          <template #leading>
+            <IIcon :icon="Search01Icon" />
           </template>
-          <template #cell-due="{ row }">
-            {{ formatDay(row.due) }}
-          </template>
-          <template #cell-total="{ row }">
-            {{ formatMoney(row.total) }}
-          </template>
-          <template #cell-status="{ row }">
-            <IBadge :variant="statusVariant[row.status as keyof typeof statusVariant]" size="sm" class="capitalize">
-              {{ row.status }}
-            </IBadge>
-          </template>
+        </IInput>
+        <ISelect
+          v-model="status"
+          :items="statuses"
+          placeholder="All statuses"
+          class="w-40"
+          @update:model-value="resetPage"
+        />
+      </div>
 
-          <template #row-actions="{ row }">
-            <IDropdownMenu :items="rowActions(row)" align="end">
-              <template #trigger>
-                <IButton variant="ghost" size="sm" square :aria-label="`Actions for ${row.number}`">
-                  <IIcon :icon="MoreVerticalIcon" data-icon />
-                </IButton>
-              </template>
-            </IDropdownMenu>
-          </template>
-        </ITable>
-      </ICard>
-    </ITray>
+      <ITray label="All invoices" :icon="Invoice01Icon">
+        <template v-if="selection.length" #actions>
+          <span class="text-foreground">{{ selection.length }} selected</span>
+        </template>
+
+        <ICard padding="none" class="flex-1 overflow-hidden">
+          <ITable
+            v-model:selection="selection"
+            :rows="paged"
+            :columns="columns"
+            row-key="id"
+            :ui="{ table: '[&_th:first-child]:pl-6 [&_td:first-child]:pl-6 [&_th:last-child]:pr-6 [&_td:last-child]:pr-6' }"
+            selectable
+            striped
+            hoverable
+            label="Invoices"
+            empty-text="No invoices match those filters."
+          >
+            <template #cell-issued="{ row }">
+              {{ formatDay(row.issued) }}
+            </template>
+            <template #cell-due="{ row }">
+              {{ formatDay(row.due) }}
+            </template>
+            <template #cell-total="{ row }">
+              {{ formatMoney(row.total) }}
+            </template>
+            <template #cell-status="{ row }">
+              <IBadge :variant="statusVariant[row.status as keyof typeof statusVariant]" size="sm" class="capitalize">
+                {{ row.status }}
+              </IBadge>
+            </template>
+
+            <template #row-actions="{ row }">
+              <IDropdownMenu :items="rowActions(row)" align="end">
+                <template #trigger>
+                  <IButton variant="ghost" size="sm" square :aria-label="`Actions for ${row.number}`">
+                    <IIcon :icon="MoreVerticalIcon" data-icon />
+                  </IButton>
+                </template>
+              </IDropdownMenu>
+            </template>
+          </ITable>
+        </ICard>
+      </ITray>
+    </div>
 
     <IDrawer
       v-model:open="creating"
