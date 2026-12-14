@@ -448,7 +448,7 @@ describe('appShell', () => {
     const card = wrapper.get('main').element.parentElement!
     expect(card.contains(wrapper.get('#hdr').element)).toBe(true)
     expect(card.contains(wrapper.get('#side').element)).toBe(false)
-    expect(card.className).toContain('md:rounded-xl')
+    expect(card.className).toContain('md:rounded-3xl')
     expect(card.className).toContain('md:ms-0')
     expect(mount(AppShell, { slots: { default: 'x' } }).get('main').element.parentElement!.className).not.toContain('md:ms-0')
   })
