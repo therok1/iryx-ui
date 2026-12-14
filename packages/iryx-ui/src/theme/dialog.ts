@@ -17,12 +17,12 @@ export const dialogTheme = tv({
   variants: {
     variant: {
       default: {},
-      // Inner panel radius = tray radius − p-1; fill contrast alone separates it, so no border of its own.
+      // Inner panel radius = tray radius − p-1 − border; fill contrast alone separates it, so no border of its own.
       tray: {
         content: 'gap-0 rounded-3xl bg-canvas p-1',
         header: 'px-4 pt-1.5 pr-10 pb-2.5',
         title: 'text-sm font-normal text-muted-foreground',
-        panel: 'flex min-h-0 flex-1 flex-col gap-4 rounded-[calc(var(--radius-3xl)-var(--spacing))] bg-background p-6',
+        panel: 'flex min-h-0 flex-1 flex-col gap-4 rounded-[calc(var(--radius-3xl)-var(--spacing)-1px)] bg-background p-6',
         close: 'top-2.5 right-2.5 hover:bg-background',
       },
     },
