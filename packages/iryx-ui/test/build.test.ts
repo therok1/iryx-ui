@@ -114,6 +114,11 @@ describe.skipIf(!built)('build output', () => {
     expect(readdirSync(components).length).toBeGreaterThan(40)
   })
 
+  // EasyPrivacy blocks "/stat.js?" in any letter case, which breaks unbundled dev servers.
+  it('ships no file named stat.js', () => {
+    expect(jsFiles(dist).filter(file => /[\\/]stat\.js$/i.test(file))).toEqual([])
+  })
+
   it('ships the theme stylesheet the exports map promises', () => {
     expect(existsSync(resolve(root, pkg.exports['./theme.css']))).toBe(true)
   })

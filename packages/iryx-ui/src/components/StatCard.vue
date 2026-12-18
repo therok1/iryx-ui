@@ -4,8 +4,17 @@ import { ArrowDown01Icon, ArrowRight01Icon, ArrowUp01Icon } from '@hugeicons/cor
 import { Primitive } from 'reka-ui'
 import { computed } from 'vue'
 import { useIryxUiConfig } from '../config'
-import { statTheme } from '../theme/stat'
+import { statTheme } from '../theme/stat-card'
 import Icon from './Icon.vue'
+
+// Vue would otherwise infer the devtools name from the file name.
+defineOptions({ name: 'Stat' })
+
+const props = withDefaults(defineProps<StatProps>(), {
+  as: 'div',
+  deltaPlacement: 'value',
+  unstyled: undefined,
+})
 
 export interface StatProps {
   /** Render as a different element or component. */
@@ -43,12 +52,6 @@ export interface StatProps {
     hintRow?: string
   }
 }
-
-const props = withDefaults(defineProps<StatProps>(), {
-  as: 'div',
-  deltaPlacement: 'value',
-  unstyled: undefined,
-})
 
 /**
  * Which way the number actually moved. Zero counts as neutral, so a flat
