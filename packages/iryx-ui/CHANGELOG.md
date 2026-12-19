@@ -1,5 +1,16 @@
 # iryx-ui
 
+## 1.5.0
+
+### Minor Changes
+
+- 827e162: `useConfirm()` requests take a `body` component, for content such as a table of amounts under the description. `IDialog` gains `describe-body`, which announces the body to screen readers along with the description; `IConfirmDialog` uses it for `body`.
+- 3163be1: `IPricingCard` gains `price-loading` (with `price-loading-label`), `cta-loading`, `cta-disabled`, a `level` prop for the name's heading and a `period` slot. The featured card keeps its primary outline inside an `ITray`. `IPricingCard` and `ICard` now follow slots that appear or disappear after the first render, so a removed `footer` slot no longer leaves an empty button behind.
+
+### Patch Changes
+
+- f0378c0: `IStat` no longer breaks a dev server when an ad blocker is on. Its built files were named `stat.js` and `Stat.js`, which EasyPrivacy blocks, so importing the package failed wherever its modules are served one by one. The files are renamed; the exports are unchanged.
+
 ## 1.4.1
 
 ### Patch Changes
