@@ -4,7 +4,7 @@ import type { ClassValue } from '../class-value'
 import type { IconLike } from '../composables/icon'
 import { Label, RadioGroupIndicator, RadioGroupItem, RadioGroupRoot, useForwardPropsEmits, useId } from 'reka-ui'
 import { computed } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { radioGroupTheme } from '../theme/radio-group'
 import Icon from './Icon.vue'
@@ -66,6 +66,7 @@ const field = useFormField()
 if (field)
   field.id.value = undefined
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -110,6 +111,7 @@ const iconClass = computed(() =>
 <template>
   <RadioGroupRoot
     v-bind="forwarded"
+    :disabled="isDisabled"
     :aria-labelledby="field?.labelId.value"
     :aria-invalid="isInvalid || undefined"
     :aria-describedby="field?.describedBy.value"

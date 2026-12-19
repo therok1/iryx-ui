@@ -15,7 +15,7 @@ Most need nothing else on screen. Four do: `useToast` and `useConfirm` need a ho
 | [`useElementSize`](/composables/use-element-size) | An element's rendered width and height, observed |
 | [`useToast`](/composables/use-toast) | Raise a toast from anywhere. Needs one `IToaster` mounted |
 | [`useConfirm`](/composables/use-confirm) | A promise-based confirmation. Needs one `IConfirmDialog` mounted |
-| [`useForm` / `useFormField`](/composables/use-form) | What `IForm` and `IFormField` provide to the controls inside them |
+| [`useForm` / `useFormField` / `useDisabled`](/composables/use-form) | What `IForm` and `IFormField` provide to the controls inside them |
 | [Decimal helpers](/composables/decimals) | Add, compare, round and format decimal **strings** without floating point |
 | [Date helpers](/composables/dates) | Convert between ISO `YYYY-MM-DD` strings and calendar dates |
 

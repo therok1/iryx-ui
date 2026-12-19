@@ -12,7 +12,7 @@ import {
   roundDecimal,
   toEditable,
 } from '../composables/decimal'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { numberInputTheme } from '../theme/number-input'
 import Icon from './Icon.vue'
@@ -87,6 +87,7 @@ const inputId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -203,7 +204,7 @@ function slotClass(slot: 'root' | 'input' | 'stepper' | 'step', extra?: ClassVal
       :aria-valuemin="props.min"
       :aria-valuemax="props.max"
       :placeholder="props.placeholder"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :required="props.required"
       :aria-invalid="isInvalid || undefined"
       :aria-describedby="field?.describedBy.value"
@@ -219,7 +220,7 @@ function slotClass(slot: 'root' | 'input' | 'stepper' | 'step', extra?: ClassVal
         type="button"
         tabindex="-1"
         :aria-label="props.incrementLabel"
-        :disabled="props.disabled || atMax"
+        :disabled="isDisabled || atMax"
         :class="slotClass('step')"
         @click="nudge(1)"
       >
@@ -229,7 +230,7 @@ function slotClass(slot: 'root' | 'input' | 'stepper' | 'step', extra?: ClassVal
         type="button"
         tabindex="-1"
         :aria-label="props.decrementLabel"
-        :disabled="props.disabled || atMin"
+        :disabled="isDisabled || atMin"
         :class="slotClass('step')"
         @click="nudge(-1)"
       >

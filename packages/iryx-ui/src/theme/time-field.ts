@@ -3,7 +3,7 @@ import { tv } from './tv'
 
 export const timeFieldTheme = tv({
   slots: {
-    root: `inline-flex items-center gap-0.5 ${fieldBase} w-auto focus-within:ring-2 focus-within:ring-primary/50`,
+    root: `inline-flex items-center gap-0.5 ${fieldBase} w-auto focus-within:ring-2 focus-within:ring-primary/50 data-disabled:cursor-not-allowed data-disabled:opacity-50`,
     segment: 'rounded px-0.5 text-foreground tabular-nums outline-none focus-visible:bg-primary focus-visible:text-primary-foreground data-disabled:cursor-not-allowed',
     literal: 'text-muted-foreground',
   },

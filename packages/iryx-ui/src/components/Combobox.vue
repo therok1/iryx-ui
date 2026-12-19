@@ -26,7 +26,7 @@ import {
   useForwardPropsEmits,
 } from 'reka-ui'
 import { computed, ref, watch, watchEffect } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { comboboxTheme } from '../theme/combobox'
 import Icon from './Icon.vue'
@@ -178,8 +178,10 @@ function setSelected(value: AcceptableValue | AcceptableValue[] | undefined): vo
   emits('update:modelValue', value as never)
 }
 
+const isDisabled = useDisabled(() => props.disabled)
+
 const showClear = computed(() => {
-  if (!props.clearable || props.disabled)
+  if (!props.clearable || isDisabled.value)
     return false
   const value = selected.value
   return Array.isArray(value) ? value.length > 0 : value != null && value !== ''
@@ -368,7 +370,7 @@ const theme = computed(() =>
     size: props.size,
     chips: showChips.value,
     invalid: isInvalid.value,
-    disabled: props.disabled,
+    disabled: isDisabled.value,
   }),
 )
 
@@ -393,6 +395,7 @@ const itemIndicatorClass = computed(() => (isUnstyled.value ? undefined : theme.
   -->
   <ComboboxRoot
     v-bind="forwarded"
+    :disabled="isDisabled"
     open-on-click
     :reset-model-value-on-clear="props.clearable || props.resetModelValueOnClear"
     class="contents"
@@ -424,7 +427,7 @@ const itemIndicatorClass = computed(() => (isUnstyled.value ? undefined : theme.
         v-if="props.multiple"
         v-model="taggedOptions"
         delimiter=""
-        :disabled="props.disabled"
+        :disabled="isDisabled"
         class="contents"
       >
         <TagsInputItem

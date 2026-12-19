@@ -2,7 +2,7 @@
 import type { ClassValue } from '../class-value'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { defaultCountLabel, useCharacterCount } from '../composables/character-count'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { textareaCountTheme, textareaTheme } from '../theme/input'
 
@@ -57,6 +57,7 @@ const inputId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -144,7 +145,7 @@ watch(() => [model.value, props.autosize, props.size], () => void nextTick(resiz
       :rows="props.autosize ? bounds.min : props.rows"
       :maxlength="props.maxlength"
       :placeholder="props.placeholder"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :required="props.required"
       :aria-invalid="isInvalid || undefined"
       :aria-describedby="field?.describedBy.value"
@@ -166,7 +167,7 @@ watch(() => [model.value, props.autosize, props.size], () => void nextTick(resiz
     :rows="props.autosize ? bounds.min : props.rows"
     :maxlength="props.maxlength"
     :placeholder="props.placeholder"
-    :disabled="props.disabled"
+    :disabled="isDisabled"
     :required="props.required"
     :aria-invalid="isInvalid || undefined"
     :aria-describedby="field?.describedBy.value"

@@ -10,7 +10,7 @@ import {
   TagsInputRoot,
 } from 'reka-ui'
 import { computed } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { tagsInputTheme } from '../theme/tags-input'
 import Icon from './Icon.vue'
@@ -88,6 +88,7 @@ const inputId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -109,7 +110,7 @@ function slotClass(name: keyof NonNullable<TagsInputProps['ui']>, extra?: ClassV
     :add-on-paste="props.addOnPaste"
     :add-on-tab="props.addOnTab"
     :add-on-blur="props.addOnBlur"
-    :disabled="props.disabled"
+    :disabled="isDisabled"
     :class="slotClass('root', props.class)"
     @update:model-value="value => emits('update:modelValue', value as string[])"
     @invalid="value => emits('invalidTag', String(value))"
@@ -145,7 +146,7 @@ function slotClass(name: keyof NonNullable<TagsInputProps['ui']>, extra?: ClassV
       :class="slotClass('input')"
     />
 
-    <TagsInputClear v-if="props.clearable && tags.length" aria-label="Clear all" :class="slotClass('clear')">
+    <TagsInputClear v-if="props.clearable && tags.length" :disabled="isDisabled" aria-label="Clear all" :class="slotClass('clear')">
       <slot name="clear">
         <Icon :icon="Cancel01Icon" />
       </slot>

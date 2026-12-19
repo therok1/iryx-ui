@@ -18,6 +18,7 @@ import {
   normalizeColor,
 } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
+import { useDisabled } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { colorPickerTheme } from '../theme/color-picker'
 
@@ -145,6 +146,8 @@ function onAlphaChange(next: Color) {
   return commit({ ...colour.value, alpha: convertToHsb(next).alpha })
 }
 
+const isDisabled = useDisabled(() => props.disabled)
+
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
@@ -174,7 +177,7 @@ function slotClass(name: keyof NonNullable<ColorPickerProps['ui']>, extra?: Clas
       x-channel="saturation"
       y-channel="brightness"
       :model-value="colour"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :class="slotClass('area')"
       @update:color="onAreaChange"
     >
@@ -187,7 +190,7 @@ function slotClass(name: keyof NonNullable<ColorPickerProps['ui']>, extra?: Clas
       color-space="hsb"
       channel="hue"
       :model-value="colour"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :class="slotClass('slider')"
       @update:color="onHueChange"
     >
@@ -204,7 +207,7 @@ function slotClass(name: keyof NonNullable<ColorPickerProps['ui']>, extra?: Clas
       color-space="hsb"
       channel="alpha"
       :model-value="colour"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :class="slotClass('slider')"
       @update:color="onAlphaChange"
     >
@@ -216,7 +219,7 @@ function slotClass(name: keyof NonNullable<ColorPickerProps['ui']>, extra?: Clas
     <ColorFieldRoot
       v-if="!props.hideField"
       :model-value="safeValue"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :class="slotClass('field')"
       @update:model-value="set"
     >
@@ -230,6 +233,8 @@ function slotClass(name: keyof NonNullable<ColorPickerProps['ui']>, extra?: Clas
     <ColorSwatchPickerRoot
       v-if="props.swatches?.length"
       :model-value="safeValue"
+      :disabled="isDisabled"
+      :inert="isDisabled"
       :class="slotClass('swatches')"
       @update:model-value="value => value && set(String(value))"
     >

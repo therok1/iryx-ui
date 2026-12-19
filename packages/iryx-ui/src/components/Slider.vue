@@ -3,7 +3,7 @@ import type { SliderRootProps } from 'reka-ui'
 import type { ClassValue } from '../class-value'
 import { SliderRange, SliderRoot, SliderThumb, SliderTrack, useId } from 'reka-ui'
 import { computed } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { sliderTheme } from '../theme/slider'
 
@@ -121,13 +121,15 @@ if (field)
 const labelId = computed(() => `${props.id ?? autoId}-label`)
 const hasHeader = computed(() => Boolean(props.label || props.showValue))
 
+const isDisabled = useDisabled(() => props.disabled)
+
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
 const slots = computed(() => sliderTheme({
   orientation: props.orientation,
   size: props.size,
-  disabled: props.disabled ?? false,
+  disabled: isDisabled.value,
 }))
 
 function slotClass(name: keyof NonNullable<SliderProps['ui']>, extra?: ClassValue) {
@@ -152,7 +154,7 @@ function slotClass(name: keyof NonNullable<SliderProps['ui']>, extra?: ClassValu
       :min="props.min"
       :max="props.max"
       :step="props.step"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :orientation="props.orientation"
       :inverted="props.inverted"
       :min-steps-between-thumbs="props.minStepsBetweenThumbs"

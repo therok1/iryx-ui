@@ -141,7 +141,7 @@ Validating on `input` marks a field invalid while it is still being typed, which
 
 ## Disabling
 
-`disabled` disables every control inside — useful while a submit is in flight.
+`disabled` disables every field inside — useful while a submit is in flight, or to lock a whole record as read-only. It wins over the fields: one with `:disabled="false"` is still disabled.
 
 ```vue
 <IForm :state="state" :schema="schema" :disabled="saving" @submit="save">
@@ -152,6 +152,12 @@ Validating on `input` marks a field invalid while it is still being typed, which
 </IForm>
 ```
 
+That covers every control that holds a value, including `ICalendar`, `IToggle`, `IToggleGroup` and an interactive `IRating`.
+
+`IButton` does not follow the form, so a Cancel or Close button keeps working. Disable the submit button yourself, with `loading` as above or with `disabled`. Menus, tabs and other navigation stay usable too.
+
+A native `<fieldset disabled>` disables the same fields, in or out of an `IForm`. There the browser also disables every button inside, `IButton` included.
+
 ## Props
 
 | Prop | Type | Default | Description |
@@ -160,7 +166,7 @@ Validating on `input` marks a field invalid while it is still being typed, which
 | `schema` | Standard Schema | — | Any compliant validator |
 | `validate` | `(state) => FormError[] \| Promise<FormError[]>` | — | Your own rules; merges with `schema` |
 | `validateOn` | `('blur' \| 'input' \| 'change')[]` | `['blur', 'change']` | When a field re-validates |
-| `disabled` | `boolean` | `false` | Disables every control inside |
+| `disabled` | `boolean` | `false` | Disables every field inside, but not `IButton` |
 | `class` | `string` | — | Classes on the `<form>` |
 
 ## Events
