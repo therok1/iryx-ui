@@ -1,5 +1,11 @@
 # iryx-ui
 
+## 1.6.1
+
+### Patch Changes
+
+- 22e78f1: `ITimeline`: the connector now ends on the edge of the next marker. It ran into icon markers and stopped short of plain dots.
+
 ## 1.6.0
 
 ### Minor Changes
