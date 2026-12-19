@@ -2,7 +2,7 @@ import type { IconLike } from './icon'
 
 export interface DropdownMenuItemOption {
   label: string
-  /** Leading icon component. */
+  /** Leading icon, or any component: `() => h(Avatar, { class: 'size-4' })`. */
   icon?: IconLike
   disabled?: boolean
   /** Style the item as destructive. */

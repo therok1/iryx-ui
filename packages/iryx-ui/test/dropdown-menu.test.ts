@@ -1,7 +1,7 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { h, nextTick } from 'vue'
-import { Button, DropdownMenu } from '../src'
+import { Avatar, Button, DropdownMenu } from '../src'
 
 // Menu content is portalled to body and outlives its wrapper.
 enableAutoUnmount(afterEach)
@@ -175,6 +175,23 @@ describe('dropdownMenu', () => {
     })
     await settle()
     expect(query('[role="menuitem"]')?.getAttribute('data-disabled')).not.toBeNull()
+  })
+
+  it('takes any component as an icon, on items and submenu triggers', async () => {
+    const icon = () => h(Avatar, { 'initials': 'N', 'class': 'size-4', 'aria-hidden': 'true' })
+    mount(DropdownMenu, {
+      props: {
+        open: true,
+        items: [
+          { label: 'Northwind', icon, onSelect: () => {} },
+          { label: 'More', icon, items: [{ label: 'Sub', onSelect: () => {} }] },
+        ],
+      },
+      slots: { trigger },
+      attachTo: document.body,
+    })
+    await settle()
+    expect(document.body.querySelectorAll('[role="menuitem"] > .size-4[aria-hidden="true"]')).toHaveLength(2)
   })
 
   it('drops built-in classes when unstyled', async () => {

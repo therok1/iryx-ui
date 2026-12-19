@@ -3,7 +3,9 @@ eyebrow: Actions
 ---
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { Avatar } from 'iryx-ui'
+import { PlusSignIcon } from '@hugeicons/core-free-icons'
+import { h, ref } from 'vue'
 
 const picked = ref('')
 const noop = (what) => () => { picked.value = what }
@@ -29,6 +31,16 @@ const labelled = [
   { label: 'This entry has no onSelect, so it is a heading' },
   { label: 'Edit', onSelect: noop('Edit') },
   { label: 'Duplicate', onSelect: noop('Duplicate') },
+]
+
+const workspaceIcon = initials => () =>
+  h(Avatar, { initials, 'shape': 'square', 'class': 'size-4 rounded', 'aria-hidden': 'true' })
+
+const workspaces = [
+  { label: 'Northwind', icon: workspaceIcon('N'), onSelect: noop('Northwind') },
+  { label: 'Brightline Studio', icon: workspaceIcon('B'), onSelect: noop('Brightline Studio') },
+  '-',
+  { label: 'New workspace', icon: PlusSignIcon, onSelect: noop('New workspace') },
 ]
 
 const sides = [
@@ -168,6 +180,42 @@ const items = [
   { label: 'Delete', icon: Delete02Icon, danger: true, onSelect: () => remove() },
 ]
 ```
+
+### An avatar or a logo
+
+`icon` takes any component, so a function returning `h()` puts an avatar or a logo in the same place. Give it `size-4`, the size of an icon, and the labels line up with the other entries. Hide it from screen readers, since the label already names the entry.
+
+<Demo>
+<template #demo>
+<IDropdownMenu :items="workspaces">
+<template #trigger>
+<IButton variant="outline">Workspaces</IButton>
+</template>
+</IDropdownMenu>
+</template>
+
+```ts
+import { PlusSignIcon } from '@hugeicons/core-free-icons'
+import { Avatar } from 'iryx-ui'
+import { h } from 'vue'
+
+const items = [
+  ...workspaces.map(workspace => ({
+    label: workspace.name,
+    icon: () => h(Avatar, {
+      'src': workspace.logo,
+      'name': workspace.name,
+      'shape': 'square',
+      'class': 'size-4 rounded',
+      'aria-hidden': 'true',
+    }),
+    onSelect: () => open(workspace),
+  })),
+  '-',
+  { label: 'New workspace', icon: PlusSignIcon, onSelect: () => create() },
+]
+```
+</Demo>
 
 ## A header
 
