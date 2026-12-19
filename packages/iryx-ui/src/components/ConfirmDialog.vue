@@ -41,12 +41,15 @@ const open = computed({
     v-model:open="open"
     :title="request.title"
     :description="request.description"
+    :describe-body="request.body != null"
     :size="props.size"
     :close-label="request.cancelLabel ?? props.cancelLabel"
     :show-close="false"
     :unstyled="props.unstyled"
     :class="props.class"
   >
+    <component :is="request.body" v-if="request.body" :key="request.id" />
+
     <template #footer>
       <Button variant="outline" @click="resolveConfirm(false)">
         {{ request.cancelLabel ?? props.cancelLabel }}

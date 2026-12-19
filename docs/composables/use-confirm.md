@@ -65,12 +65,16 @@ A string is shorthand for `{ title }`.
 interface ConfirmOptions {
   title: string
   description?: string
+  /** Content under the description: a component, or `() => h(Component, props)`. */
+  body?: Component
   confirmLabel?: string
   cancelLabel?: string
   /** Style the confirming button as destructive. */
   danger?: boolean
 }
 ```
+
+`body` renders a component under the description, such as a table of amounts. See [`IConfirmDialog`](/components/confirm-dialog#structured-content) for an example.
 
 Both labels are set per request, falling back to the `IConfirmDialog`'s own props. Name the action on the confirming button — "Delete invoice" rather than "OK".
 

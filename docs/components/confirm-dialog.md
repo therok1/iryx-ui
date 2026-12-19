@@ -4,7 +4,7 @@ eyebrow: Overlays
 
 <script setup lang="ts">
 import { useConfirm, useToast } from 'iryx-ui'
-import { ref } from 'vue'
+import { h, ref } from 'vue'
 
 const { confirm } = useConfirm()
 const toast = useToast()
@@ -22,6 +22,31 @@ async function remove() {
   lastAnswer.value = confirmed ? 'confirmed' : 'cancelled'
   if (confirmed)
     toast.success('Invoice deleted')
+}
+
+const rows = [
+  ['Studio, yearly', '€240.00'],
+  ['Unused time on Solo', '−€60.00'],
+  ['Due today', '€180.00'],
+]
+
+function PriceRows(props) {
+  return h('table', { class: 'w-full text-sm' }, h('tbody', props.rows.map(([label, amount]) =>
+    h('tr', { class: 'border-b border-border font-normal last:border-0 last:font-medium' }, [
+      h('th', { scope: 'row', class: 'py-2 text-left [font-weight:inherit]' }, label),
+      h('td', { class: 'py-2 text-right tabular-nums' }, amount),
+    ]),
+  )))
+}
+PriceRows.props = ['rows']
+
+async function switchPlan() {
+  await confirm({
+    title: 'Switch to Studio?',
+    description: 'You pay the difference now.',
+    body: () => h(PriceRows, { rows }),
+    confirmLabel: 'Pay and switch',
+  })
 }
 
 async function publish() {
@@ -96,6 +121,30 @@ if (await confirm('Publish this price list?'))
 ```
 </Demo>
 
+## Structured content
+
+`body` renders a component between the description and the buttons — a table of amounts, a list of what will be affected. Pass the component itself, or a function returning `h()` to give it props.
+
+<Demo stack>
+<template #demo>
+<IButton variant="outline" @click="switchPlan">Switch to Studio</IButton>
+</template>
+
+```ts
+import { h } from 'vue'
+import PriceRows from './PriceRows.vue'
+
+await confirm({
+  title: 'Switch to Studio?',
+  description: 'You pay the difference now.',
+  body: () => h(PriceRows, { rows }),
+  confirmLabel: 'Pay and switch',
+})
+```
+</Demo>
+
+The body is announced after the description when the dialog opens, as one run of plain text, so keep it short.
+
 ## Labels
 
 `confirmLabel` and `cancelLabel` are set per request, falling back to the `IConfirmDialog`'s own props. Name the action on the confirming button — "Delete invoice" rather than "OK".
@@ -138,6 +187,8 @@ const confirmed: boolean = await confirm(options)
 interface ConfirmOptions {
   title: string
   description?: string
+  /** Content under the description: a component, or `() => h(Component, props)`. */
+  body?: Component
   confirmLabel?: string
   cancelLabel?: string
   /** Style the confirming button as destructive. */

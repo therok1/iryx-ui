@@ -112,6 +112,17 @@ them on Vue's `GlobalComponents`; a project that never imports it is untouched.
 
 `IPricingCard` covers live prices too: `price-loading`, `cta-loading` and `cta-disabled`, a `period` slot for something like a billing-interval button, and `level` for the heading.
 
+## Confirmations
+
+Mount one `<IConfirmDialog />`, then await the answer from anywhere. `body` takes a component for anything beyond text:
+
+```ts
+const { confirm } = useConfirm()
+
+if (await confirm({ title: 'Switch plan?', body: () => h(PriceRows, { rows }) }))
+  await switchPlan()
+```
+
 ## Three ways to take the styling back
 
 ```vue

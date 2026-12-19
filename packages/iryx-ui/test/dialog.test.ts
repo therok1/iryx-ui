@@ -1,6 +1,6 @@
 import { enableAutoUnmount, mount } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { nextTick } from 'vue'
+import { h, nextTick } from 'vue'
 import { ConfirmDialog, Dialog, useConfirm } from '../src'
 
 /*
@@ -18,6 +18,12 @@ function body() {
 
 function query(selector: string) {
   return document.body.querySelector(selector)
+}
+
+/** Text of each element the dialog's `aria-describedby` points at. */
+function announced() {
+  const ids = query('[role="dialog"]')?.getAttribute('aria-describedby')?.split(' ') ?? []
+  return ids.map(id => document.getElementById(id)?.textContent?.trim())
 }
 
 describe('dialog', () => {
@@ -54,6 +60,20 @@ describe('dialog', () => {
     expect(id).toBeTruthy()
     expect(document.getElementById(id!)?.textContent).toContain('Change the name.')
     wrapper.unmount()
+  })
+
+  it.each([undefined, 'Change the name.'])('announces the body with describeBody (description: %s)', async (description) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    mount(Dialog, {
+      props: { open: true, title: 'Edit', description, describeBody: true },
+      slots: { default: 'Body here' },
+      attachTo: document.body,
+    })
+    await nextTick()
+
+    expect(announced()).toEqual(description ? [description, 'Body here'] : ['Body here'])
+    expect(warn).not.toHaveBeenCalled()
+    warn.mockRestore()
   })
 
   it('renders nothing until opened', async () => {
@@ -144,6 +164,25 @@ describe('dialog', () => {
 })
 
 describe('useConfirm', () => {
+  it('renders a body component and announces it after the description', async () => {
+    mount(ConfirmDialog, { attachTo: document.body })
+    const { confirm } = useConfirm()
+
+    const answer = confirm({
+      title: 'Switch plan?',
+      description: 'You pay the difference now.',
+      body: () => h('table', h('tr', [h('td', 'Due today'), h('td', '€180')])),
+    })
+    await nextTick()
+    await nextTick()
+    expect(query('[role="dialog"] table')).not.toBeNull()
+    expect(announced()).toEqual(['You pay the difference now.', 'Due today€180'])
+
+    const buttons = [...document.body.querySelectorAll('button')]
+    buttons.find(b => b.textContent?.trim() === 'Cancel')!.click()
+    expect(await answer).toBe(false)
+  })
+
   it('resolves true when confirmed', async () => {
     mount(ConfirmDialog, { attachTo: document.body })
     const { confirm } = useConfirm()

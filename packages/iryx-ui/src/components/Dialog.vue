@@ -9,6 +9,7 @@ import {
   DialogRoot,
   DialogTitle,
   DialogTrigger,
+  useId,
   VisuallyHidden,
 } from 'reka-ui'
 import { computed, useSlots } from 'vue'
@@ -19,6 +20,11 @@ import Icon from './Icon.vue'
 export interface DialogProps {
   title?: string
   description?: string
+  /**
+   * Announce the body along with the description when the dialog opens. Keep it
+   * to short content: a screen reader reads it as one run of plain text.
+   */
+  describeBody?: boolean
   size?: 'sm' | 'md' | 'lg' | 'xl'
   /** Clicking the overlay or pressing Escape closes it. Set false to force a choice. */
   dismissible?: boolean
@@ -76,6 +82,9 @@ const descriptionClass = computed(() =>
 
 const slots = useSlots()
 
+const descriptionId = useId()
+const bodyId = useId()
+
 /**
  * Reka renders `aria-describedby` unconditionally, pointing at an id that only
  * exists when a `DialogDescription` was rendered — so every dialog without one
@@ -88,9 +97,12 @@ const slots = useSlots()
  * drops the attribute. With a description we bind nothing, so Reka's id
  * survives and the dialog stays properly described.
  */
-const describedByAttrs = computed(() =>
-  props.description || slots.description ? {} : { 'aria-describedby': undefined },
-)
+const describedByAttrs = computed(() => {
+  const hasDescription = props.description || slots.description
+  if (props.describeBody)
+    return { 'aria-describedby': hasDescription ? `${descriptionId} ${bodyId}` : bodyId }
+  return hasDescription ? {} : { 'aria-describedby': undefined }
+})
 const bodyClass = computed(() =>
   isUnstyled.value ? props.ui?.body : theme.value.body({ class: props.ui?.body }),
 )
@@ -136,7 +148,11 @@ function close() {
                 {{ props.title }}
               </slot>
             </DialogTitle>
-            <DialogDescription v-if="props.description || $slots.description" :class="descriptionClass">
+            <DialogDescription
+              v-if="props.description || $slots.description"
+              v-bind="props.describeBody ? { id: descriptionId } : {}"
+              :class="descriptionClass"
+            >
               <slot name="description">
                 {{ props.description }}
               </slot>
@@ -149,7 +165,13 @@ function close() {
           <DialogTitle>{{ props.closeLabel }}</DialogTitle>
         </VisuallyHidden>
 
-        <div :class="bodyClass">
+        <!-- Reka warns unless an element carries its own description id, so the body takes it. -->
+        <DialogDescription v-if="props.describeBody" as="div" :class="bodyClass">
+          <div :id="bodyId">
+            <slot />
+          </div>
+        </DialogDescription>
+        <div v-else :class="bodyClass">
           <slot />
         </div>
 

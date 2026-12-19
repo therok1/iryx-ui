@@ -115,6 +115,7 @@ if (await confirm({ title: 'Delete this draft?', danger: true }))
 | `open` | `boolean` | `false` | `v-model:open` |
 | `title` | `string` | — | Heading, and the accessible name |
 | `description` | `string` | — | Sits under the title, wired via `aria-describedby` |
+| `describeBody` | `boolean` | `false` | Announce the body after the description when the dialog opens. For short content |
 | `size` | `'sm' \| 'md' \| 'lg' \| 'xl'` | `'md'` | Maximum width from `sm` up |
 | `dismissible` | `boolean` | `true` | Escape and overlay click close it |
 | `showClose` | `boolean` | `true` | Render the corner dismiss button |

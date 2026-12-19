@@ -1,8 +1,14 @@
+import type { Component } from 'vue'
 import { shallowRef } from 'vue'
 
 export interface ConfirmOptions {
   title: string
   description?: string
+  /**
+   * Content under the description, such as a table of amounts. A component, or
+   * `() => h(Component, props)` to pass props. Announced with the description.
+   */
+  body?: Component
   /** Text for the confirming button. Supply your own for non-English apps. */
   confirmLabel?: string
   /** Text for the dismissing button. Supply your own for non-English apps. */
