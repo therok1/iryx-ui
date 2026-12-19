@@ -110,6 +110,8 @@ Nine so far: `IHero`, `ISection`, `IPricingTable`, `IPricingCard`, `IFeatureCard
 `ITestimonialCard`, `IBrowserFrame`, `ISiteHeader` and `ISiteFooter`. Importing the subpath also declares
 them on Vue's `GlobalComponents`; a project that never imports it is untouched.
 
+`IPricingCard` covers live prices too: `price-loading`, `cta-loading` and `cta-disabled`, a `period` slot for something like a billing-interval button, and `level` for the heading.
+
 ## Three ways to take the styling back
 
 ```vue

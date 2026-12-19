@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { ClassValue } from '../class-value'
 import { Primitive } from 'reka-ui'
-import { computed, useSlots } from 'vue'
+import { computed } from 'vue'
 import { useIryxUiConfig } from '../config'
 import { cardTheme } from '../theme/card'
 
@@ -39,13 +39,6 @@ const props = withDefaults(defineProps<CardProps>(), {
   unstyled: undefined,
 })
 
-const slots = useSlots()
-
-/** The header block is skipped entirely when there is nothing to put in it. */
-const hasHeader = computed(() =>
-  Boolean(props.title || props.description || slots.header || slots.title || slots.description),
-)
-
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
@@ -75,7 +68,10 @@ const footerClass = computed(() =>
 
 <template>
   <Primitive :as="props.as" :as-child="props.asChild" :class="rootClass">
-    <div v-if="hasHeader" :class="headerClass">
+    <div
+      v-if="props.title || props.description || $slots.header || $slots.title || $slots.description"
+      :class="headerClass"
+    >
       <slot name="header">
         <component :is="`h${props.level}`" v-if="props.title || $slots.title" :class="titleClass">
           <slot name="title">

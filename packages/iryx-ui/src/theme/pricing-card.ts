@@ -7,6 +7,7 @@ export const pricingCardTheme = tv({
     name: 'font-medium',
     price: 'flex items-baseline gap-1.5',
     amount: 'text-4xl font-semibold tracking-tight tabular-nums',
+    priceSkeleton: 'inline-block h-lh w-32 rounded-md align-top',
     period: 'text-sm text-muted-foreground',
     description: 'mt-2 text-sm text-pretty text-muted-foreground',
     features: 'mt-6 flex flex-col gap-2.5',
@@ -15,7 +16,8 @@ export const pricingCardTheme = tv({
   },
   variants: {
     featured: {
-      true: { root: 'border-primary shadow-md ring-1 ring-primary/20' },
+      // The outline covers the border exactly, and survives ITray stripping it.
+      true: { root: 'border-primary shadow-md ring-1 ring-primary/20 outline-1 -outline-offset-1 outline-primary' },
       false: { root: 'shadow-xs' },
     },
   },
