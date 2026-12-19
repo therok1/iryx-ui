@@ -107,8 +107,8 @@ function slotClass(item: TimelineItem, index: number, name: keyof NonNullable<Ti
           past the final marker and trail off into nothing.
         -->
         <span
-          v-if="index !== entries.length - 1"
-          :class="isUnstyled ? props.ui?.line : shared.line({ class: props.ui?.line })"
+          v-if="entries[index + 1]"
+          :class="slotClass(entries[index + 1]!, index + 1, 'line')"
         />
       </div>
 

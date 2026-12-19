@@ -53,6 +53,16 @@ describe('timeline', () => {
     expect(wrapper.findAll('.bg-border')).toHaveLength(2)
   })
 
+  it('ends each connector on the marker below it', () => {
+    const wrapper = mount(Timeline, {
+      props: { items: [{ title: 'a' }, { title: 'b', icon: StubIcon }, { title: 'c' }] },
+    })
+    const [toIcon, toDot] = wrapper.findAll('.bg-border')
+    expect(toIcon?.classes()).toContain('mb-[calc((var(--spacing)*7-1lh)/2)]')
+    expect(toIcon?.classes()).not.toContain('mb-[calc((var(--spacing)*3-1lh)/2)]')
+    expect(toDot?.classes()).toContain('mb-[calc((var(--spacing)*3-1lh)/2)]')
+  })
+
   it('draws no connector for a single event', () => {
     const wrapper = mount(Timeline, { props: { items: [{ title: 'Only one' }] } })
     expect(wrapper.findAll('.bg-border')).toHaveLength(0)

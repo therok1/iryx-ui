@@ -4,6 +4,8 @@ export const timelineTheme = tv({
   // Markers are nudged down by half the difference between the first line's
   // box and their own, so a dot or an icon centres on the title rather than on
   // the top of the row. `rail` carries `text-sm` so `1lh` matches the title.
+  // `line` takes the variants of the item below it and undoes that item's nudge,
+  // so it ends exactly on the next marker's edge.
   slots: {
     root: 'flex flex-col',
     item: 'relative grid grid-cols-[auto_1fr] gap-x-3',
@@ -20,11 +22,13 @@ export const timelineTheme = tv({
     size: {
       sm: {
         marker: 'mt-[calc((1lh-var(--spacing)*2.5)/2)] size-2.5',
+        line: 'mb-[calc((var(--spacing)*2.5-1lh)/2)]',
         content: 'pb-4 text-sm',
         title: 'text-sm',
       },
       md: {
         marker: 'mt-[calc((1lh-var(--spacing)*3)/2)] size-3',
+        line: 'mb-[calc((var(--spacing)*3-1lh)/2)]',
         content: 'pb-6 text-sm',
         title: 'text-sm',
       },
@@ -45,8 +49,8 @@ export const timelineTheme = tv({
     },
   },
   compoundVariants: [
-    { withIcon: true, size: 'sm', class: { marker: 'mt-[calc((1lh-var(--spacing)*6)/2)] size-6 [&_svg]:size-3' } },
-    { withIcon: true, size: 'md', class: { marker: 'mt-[calc((1lh-var(--spacing)*7)/2)] size-7 [&_svg]:size-3.5' } },
+    { withIcon: true, size: 'sm', class: { marker: 'mt-[calc((1lh-var(--spacing)*6)/2)] size-6 [&_svg]:size-3', line: 'mb-[calc((var(--spacing)*6-1lh)/2)]' } },
+    { withIcon: true, size: 'md', class: { marker: 'mt-[calc((1lh-var(--spacing)*7)/2)] size-7 [&_svg]:size-3.5', line: 'mb-[calc((var(--spacing)*7-1lh)/2)]' } },
     { withIcon: true, variant: 'primary', class: { marker: 'border-primary/30 bg-primary/10 text-primary' } },
     { withIcon: true, variant: 'success', class: { marker: 'border-success/30 bg-success/10 text-success' } },
     { withIcon: true, variant: 'warning', class: { marker: 'border-warning/30 bg-warning/10 text-warning' } },
