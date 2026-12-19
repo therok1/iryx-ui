@@ -11,7 +11,7 @@ import {
   EditableSubmitTrigger,
 } from 'reka-ui'
 import { computed } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { editableTheme } from '../theme/editable'
 import Icon from './Icon.vue'
@@ -99,6 +99,7 @@ const fieldId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -117,13 +118,13 @@ function slotClass(slot: keyof NonNullable<EditableProps['ui']>, extra?: ClassVa
     v-slot="{ isEditing, isEmpty, modelValue: value, edit, submit, cancel }"
     :model-value="props.modelValue"
     :placeholder="props.placeholder"
-    :activation-mode="props.activationMode"
+    :activation-mode="isDisabled ? 'none' : props.activationMode"
     :submit-mode="props.submitMode"
     :select-on-focus="props.selectOnFocus"
     :start-with-edit-mode="props.startWithEditMode"
     :max-length="props.maxLength"
     :auto-resize="props.autoResize"
-    :disabled="props.disabled"
+    :disabled="isDisabled"
     :readonly="props.readonly"
     :name="props.name"
     :required="props.required"
@@ -134,7 +135,7 @@ function slotClass(slot: keyof NonNullable<EditableProps['ui']>, extra?: ClassVa
     @submit="() => emits('submit', props.modelValue ?? '')"
   >
     <EditableArea :class="slotClass('area')">
-      <EditablePreview :class="slotClass('preview', isEmpty ? theme.placeholder() : undefined)">
+      <EditablePreview :tabindex="isDisabled ? -1 : 0" :class="slotClass('preview', isEmpty ? theme.placeholder() : undefined)">
         <slot name="preview" :value="value ?? ''" :is-empty="isEmpty" />
       </EditablePreview>
       <EditableInput :id="fieldId" :class="slotClass('input')" />

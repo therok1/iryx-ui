@@ -2,6 +2,7 @@
 import type { ClassValue } from '../class-value'
 import { Toggle } from 'reka-ui'
 import { computed } from 'vue'
+import { useDisabled } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { toggleTheme } from '../theme/toggle'
 
@@ -54,6 +55,8 @@ const props = withDefaults(defineProps<ToggleProps>(), {
 
 const emits = defineEmits<{ 'update:modelValue': [value: boolean] }>()
 
+const isDisabled = useDisabled(() => props.disabled)
+
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
@@ -73,7 +76,7 @@ const classes = computed(() => {
   <Toggle
     :model-value="props.modelValue"
     :default-value="props.defaultValue"
-    :disabled="props.disabled"
+    :disabled="isDisabled"
     v-bind="$attrs"
     :class="classes"
     @update:model-value="value => emits('update:modelValue', value)"

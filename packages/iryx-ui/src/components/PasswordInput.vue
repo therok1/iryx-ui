@@ -2,6 +2,7 @@
 import type { ClassValue } from '../class-value'
 import { ViewIcon, ViewOffIcon } from '@hugeicons/core-free-icons'
 import { computed, ref } from 'vue'
+import { useDisabled } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { passwordInputTheme } from '../theme/password-input'
 import Icon from './Icon.vue'
@@ -58,6 +59,8 @@ const props = withDefaults(defineProps<PasswordInputProps>(), {
 
 const model = defineModel<string>({ default: '' })
 
+const isDisabled = useDisabled(() => props.disabled)
+
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
@@ -113,7 +116,7 @@ function slotClass(slot: 'root' | 'toggle' | 'meter' | 'track' | 'segment' | 'la
       :type="revealed ? 'text' : 'password'"
       :size="props.size"
       :placeholder="props.placeholder"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :required="props.required"
       :invalid="props.invalid"
       :unstyled="props.unstyled"
@@ -128,7 +131,7 @@ function slotClass(slot: 'root' | 'toggle' | 'meter' | 'track' | 'segment' | 'la
           tabindex="-1"
           :aria-label="revealed ? props.hideLabel : props.showLabel"
           :aria-pressed="revealed"
-          :disabled="props.disabled"
+          :disabled="isDisabled"
           :class="slotClass('toggle')"
           @click="revealed = !revealed"
         >

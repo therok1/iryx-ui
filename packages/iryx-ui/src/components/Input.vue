@@ -3,7 +3,7 @@ import type { ClassValue } from '../class-value'
 import { Cancel01Icon, Loading03Icon } from '@hugeicons/core-free-icons'
 import { computed, onBeforeUnmount, ref, useSlots, watch } from 'vue'
 import { defaultCountLabel, useCharacterCount } from '../composables/character-count'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { inputTheme } from '../theme/input'
 import Icon from './Icon.vue'
@@ -81,6 +81,7 @@ const inputId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -145,7 +146,7 @@ defineExpose({
 })
 
 const hasValue = computed(() => draft.value !== '' && draft.value != null)
-const showClear = computed(() => props.clearable && hasValue.value && !props.disabled)
+const showClear = computed(() => props.clearable && hasValue.value && !isDisabled.value)
 const hasTrailing = computed(() => props.loading || showClear.value || props.showCount || !!slots.trailing)
 
 const { remaining, nearLimit, text: countText } = useCharacterCount(() => draft.value, () => props.maxlength)
@@ -171,7 +172,7 @@ function slotClass(slot: 'root' | 'input' | 'leading' | 'trailing' | 'clear' | '
       :type="props.type"
       :spellcheck="spellcheck"
       :placeholder="props.placeholder"
-      :disabled="props.disabled"
+      :disabled="isDisabled"
       :required="props.required"
       :aria-invalid="isInvalid || undefined"
       :aria-describedby="field?.describedBy.value"

@@ -4,7 +4,7 @@ import type { SignaturePoint, SignatureStroke } from '../composables/signature'
 import { ArrowTurnBackwardIcon, Delete02Icon } from '@hugeicons/core-free-icons'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useAppearance } from '../composables/appearance'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { hasInk, strokeWidth } from '../composables/signature'
 import { useIryxUiConfig } from '../config'
 import { signaturePadTheme } from '../theme/signature-pad'
@@ -83,6 +83,7 @@ const padId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const isEmpty = computed(() => !hasInk(strokes.value))
 
@@ -173,7 +174,7 @@ function pointFrom(event: PointerEvent): SignaturePoint {
 }
 
 function onPointerDown(event: PointerEvent): void {
-  if (props.disabled)
+  if (isDisabled.value)
     return
 
   // Capture so a stroke that leaves the pad still finishes on this element,
@@ -244,7 +245,7 @@ const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
 const theme = computed(() =>
-  signaturePadTheme({ invalid: isInvalid.value, disabled: props.disabled }),
+  signaturePadTheme({ invalid: isInvalid.value, disabled: isDisabled.value }),
 )
 
 function slotClass(name: keyof NonNullable<SignaturePadProps['ui']>, extra?: ClassValue) {
@@ -274,7 +275,7 @@ function slotClass(name: keyof NonNullable<SignaturePadProps['ui']>, extra?: Cla
         type="button"
         :aria-label="props.undoLabel"
         :title="props.undoLabel"
-        :disabled="props.disabled || !strokes.length"
+        :disabled="isDisabled || !strokes.length"
         :class="slotClass('action')"
         @click="undo"
       >
@@ -284,7 +285,7 @@ function slotClass(name: keyof NonNullable<SignaturePadProps['ui']>, extra?: Cla
         type="button"
         :aria-label="props.clearLabel"
         :title="props.clearLabel"
-        :disabled="props.disabled || isEmpty"
+        :disabled="isDisabled || isEmpty"
         :class="slotClass('action')"
         @click="clear"
       >

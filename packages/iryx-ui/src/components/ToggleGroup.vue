@@ -4,6 +4,7 @@ import type { IconLike } from '../composables/icon'
 import type { ToggleGroupVariant } from '../theme/toggle'
 import { ToggleGroupItem, ToggleGroupRoot } from 'reka-ui'
 import { computed, ref, watch } from 'vue'
+import { useDisabled } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { toggleGroupTheme, toggleTheme } from '../theme/toggle'
 import Icon from './Icon.vue'
@@ -83,6 +84,8 @@ const options = computed<ToggleGroupItemOption[]>(() =>
  */
 const itemValue = (item: ToggleGroupItemOption) => item.value ?? item.label
 
+const isDisabled = useDisabled(() => props.disabled)
+
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
@@ -121,7 +124,7 @@ const itemClass = computed(() => {
   <ToggleGroupRoot
     :type="props.type"
     :model-value="value ?? (props.type === 'multiple' ? [] : '')"
-    :disabled="props.disabled"
+    :disabled="isDisabled"
     :orientation="props.orientation"
     :loop="props.loop"
     :class="rootClass"

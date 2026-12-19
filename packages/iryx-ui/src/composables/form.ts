@@ -1,5 +1,5 @@
 import type { ComputedRef, InjectionKey, Ref } from 'vue'
-import { inject } from 'vue'
+import { computed, getCurrentInstance, inject, onBeforeUnmount, onMounted, ref } from 'vue'
 
 /** A validation failure. `name` is a dot-path into the form state. */
 export interface FormError {
@@ -97,4 +97,47 @@ export function useForm(): FormContext | undefined {
  */
 export function useFormField(): FormFieldContext | undefined {
   return inject(formFieldContextKey, undefined)
+}
+
+/**
+ * Whether the calling component sits in a natively disabled `<fieldset>`.
+ * Like the browser, a fieldset's first legend is exempt.
+ *
+ * @internal
+ */
+export function useFieldsetDisabled(): Ref<boolean> {
+  const disabled = ref(false)
+  const instance = getCurrentInstance()
+  let observer: MutationObserver | undefined
+
+  onMounted(() => {
+    const el = instance?.proxy?.$el as Node
+    const fieldsets: HTMLFieldSetElement[] = []
+    for (let node = el.parentElement?.closest('fieldset'); node; node = node.parentElement?.closest('fieldset'))
+      fieldsets.push(node)
+    if (!fieldsets.length)
+      return
+
+    const update = () => {
+      disabled.value = fieldsets.some(node => node.disabled && !node.querySelector(':scope > legend')?.contains(el))
+    }
+    update()
+    observer = new MutationObserver(update)
+    for (const node of fieldsets)
+      observer.observe(node, { attributeFilter: ['disabled'] })
+  })
+  onBeforeUnmount(() => observer?.disconnect())
+
+  return disabled
+}
+
+/**
+ * The disabled state a field renders: its own prop, or that of an enclosing
+ * `IForm` or native `<fieldset>`. The container always wins, because Vue
+ * casts an omitted `disabled` to `false`.
+ */
+export function useDisabled(own: () => boolean | undefined): ComputedRef<boolean> {
+  const form = useForm()
+  const fieldset = useFieldsetDisabled()
+  return computed(() => Boolean(own() || form?.disabled.value || fieldset.value))
 }

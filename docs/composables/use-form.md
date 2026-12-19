@@ -2,11 +2,11 @@
 eyebrow: Composables
 ---
 
-# useForm / useFormField
+# useForm / useFormField / useDisabled
 
 The read side of what [`IForm`](/components/form) and [`IFormField`](/components/form-field) provide, so a control you wrote yourself behaves like a built-in one.
 
-Both return `undefined` outside their provider, so a control can support being used on its own and inside a field with the same code.
+`useForm` and `useFormField` return `undefined` outside their provider, so a control can support being used on its own and inside a field with the same code.
 
 ## useFormField
 
@@ -44,6 +44,23 @@ Dropped inside a field, that control is labelled, marked invalid when validation
 | `describedBy` | `ComputedRef<string \| undefined>` | Ids of the description, hint and error text |
 
 Every control in the library reads the same context, which is why none of them need `invalid` passed by hand inside a field.
+
+## useDisabled
+
+Whether your control should be disabled: its own prop, or a disabled `IForm` or native `<fieldset>` around it. Pass a getter for the prop.
+
+```vue
+<script setup lang="ts">
+import { useDisabled } from 'iryx-ui'
+
+const props = defineProps<{ disabled?: boolean }>()
+const isDisabled = useDisabled(() => props.disabled)
+</script>
+
+<template>
+  <input :disabled="isDisabled">
+</template>
+```
 
 ## useForm
 

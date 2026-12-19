@@ -2,7 +2,7 @@
 import type { ClassValue } from '../class-value'
 import { PinInputInput, PinInputRoot } from 'reka-ui'
 import { computed } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { pinInputTheme } from '../theme/pin-input'
 
@@ -86,6 +86,7 @@ const firstCellId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -113,7 +114,7 @@ const separatorClass = computed(() =>
     :mask="props.mask"
     :otp="props.otp"
     :placeholder="props.placeholder"
-    :disabled="props.disabled"
+    :disabled="isDisabled"
     :class="rootClass"
     @update:model-value="value => emits('update:modelValue', toString(value))"
     @complete="value => emits('complete', toString(value))"

@@ -22,7 +22,7 @@ import {
 } from 'reka-ui'
 import { computed, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { formatIsoDate, toCalendarDate, toIsoDate } from '../composables/date'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { calendarTheme } from '../theme/calendar'
 import { datePickerTheme } from '../theme/date-picker'
@@ -104,6 +104,7 @@ const triggerId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -239,7 +240,7 @@ function slotClass(slot: keyof NonNullable<DateRangePickerProps['ui']>, extra?: 
       <button
         :id="triggerId"
         type="button"
-        :disabled="props.disabled"
+        :disabled="isDisabled"
         :aria-invalid="isInvalid || undefined"
         :aria-describedby="field?.describedBy.value"
         :class="slotClass('trigger', props.class)"

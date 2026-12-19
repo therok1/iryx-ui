@@ -18,7 +18,7 @@ import {
   useForwardPropsEmits,
 } from 'reka-ui'
 import { computed } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { selectTheme } from '../theme/select'
 import Icon from './Icon.vue'
@@ -131,6 +131,7 @@ const triggerId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -163,7 +164,7 @@ const groupLabelClass = computed(() =>
 </script>
 
 <template>
-  <SelectRoot v-bind="forwarded">
+  <SelectRoot v-bind="forwarded" :disabled="isDisabled">
     <SelectTrigger
       :id="triggerId"
       :aria-invalid="isInvalid || undefined"

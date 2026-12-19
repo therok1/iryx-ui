@@ -13,6 +13,7 @@ export interface FormProps<S extends Record<string, any>> {
   validate?: (state: S) => FormError[] | Promise<FormError[]>
   /** Which interactions re-validate a field. Submit always validates everything. */
   validateOn?: FormValidateOn[]
+  /** Disable every field inside, whatever its own `disabled` says. `IButton` is left alone. */
   disabled?: boolean
   class?: ClassValue
 }

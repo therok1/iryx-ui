@@ -3,7 +3,7 @@ import type { SwitchRootEmits, SwitchRootProps } from 'reka-ui'
 import type { ClassValue } from '../class-value'
 import { Label, SwitchRoot, SwitchThumb, useForwardPropsEmits, useId } from 'reka-ui'
 import { computed, useSlots } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { switchTheme } from '../theme/switch'
 
@@ -71,6 +71,7 @@ const slots = useSlots()
 const autoId = useId()
 const field = useFormField()
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 const controlId = computed(() => props.id ?? field?.id.value ?? autoId)
 if (field)
   field.id.value = controlId.value
@@ -111,6 +112,7 @@ const descriptionClass = computed(() =>
     <SwitchRoot
       :id="controlId"
       v-bind="{ ...forwarded, ...$attrs }"
+      :disabled="isDisabled"
       :aria-invalid="isInvalid || undefined"
       :aria-describedby="describedBy"
       :class="rootClass"
@@ -134,6 +136,7 @@ const descriptionClass = computed(() =>
     v-else
     :id="controlId"
     v-bind="{ ...forwarded, ...$attrs }"
+    :disabled="isDisabled"
     :aria-invalid="isInvalid || undefined"
     :class="rootClass"
   >

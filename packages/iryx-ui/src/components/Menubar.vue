@@ -9,6 +9,7 @@ import {
   MenubarTrigger,
 } from 'reka-ui'
 import { computed } from 'vue'
+import { useFieldsetDisabled } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { dropdownMenuTheme } from '../theme/dropdown-menu'
 import { menubarTheme } from '../theme/menubar'
@@ -62,6 +63,8 @@ const options = computed(() => props.menus ?? [])
 /** Same fallback as `ITabs` and `IToggleGroup`: the label identifies it. */
 const menuValue = (menu: MenubarMenuOption) => menu.value ?? menu.label
 
+const inDisabledFieldset = useFieldsetDisabled()
+
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
@@ -83,7 +86,7 @@ const contentClass = computed(() =>
 <template>
   <MenubarRoot v-model="model" :loop="props.loop" :class="rootClass">
     <MenubarMenu v-for="menu in options" :key="menuValue(menu)" :value="menuValue(menu)">
-      <MenubarTrigger :disabled="menu.disabled" :class="triggerClass">
+      <MenubarTrigger :disabled="menu.disabled || inDisabledFieldset" :class="triggerClass">
         <slot name="trigger" :menu="menu">
           {{ menu.label }}
         </slot>

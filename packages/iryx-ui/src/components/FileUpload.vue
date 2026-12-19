@@ -2,7 +2,7 @@
 import type { ClassValue } from '../class-value'
 import { Delete02Icon, File01Icon, Refresh01Icon, Upload05Icon } from '@hugeicons/core-free-icons'
 import { computed, onBeforeUnmount, ref, toRaw, watch } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { fileUploadTheme } from '../theme/file-upload'
 import Button from './Button.vue'
@@ -103,6 +103,7 @@ const inputId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -185,7 +186,7 @@ const dragDepth = ref(0)
 const isDragging = computed(() => dragDepth.value > 0)
 
 function onDragEnter(): void {
-  if (!props.disabled)
+  if (!isDisabled.value)
     dragDepth.value++
 }
 
@@ -196,7 +197,7 @@ function onDragLeave(): void {
 
 function onDrop(event: DragEvent): void {
   dragDepth.value = 0
-  if (props.disabled)
+  if (isDisabled.value)
     return
   accept([...(event.dataTransfer?.files ?? [])])
 }
@@ -256,7 +257,7 @@ const theme = computed(() =>
   fileUploadTheme({
     dragging: isDragging.value,
     invalid: isInvalid.value,
-    disabled: props.disabled,
+    disabled: isDisabled.value,
     withStatus: !!props.statusFor,
   }),
 )
@@ -287,7 +288,7 @@ const browseClass = computed(() =>
         type="file"
         :multiple="props.multiple"
         :accept="props.accept"
-        :disabled="props.disabled"
+        :disabled="isDisabled"
         :aria-invalid="isInvalid || undefined"
         :aria-describedby="field?.describedBy.value"
         :class="slotClass('input')"
@@ -351,7 +352,7 @@ const browseClass = computed(() =>
             v-if="statusOf(file)?.state === 'error'"
             type="button"
             :aria-label="`${props.retryLabel} ${file.name}`"
-            :disabled="props.disabled"
+            :disabled="isDisabled"
             :class="slotClass('retry')"
             @click="emit('retry', toRaw(file))"
           >
@@ -361,7 +362,7 @@ const browseClass = computed(() =>
           <button
             type="button"
             :aria-label="`${props.removeLabel} ${file.name}`"
-            :disabled="props.disabled"
+            :disabled="isDisabled"
             :class="slotClass('remove')"
             @click="remove(index)"
           >

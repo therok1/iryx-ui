@@ -3,7 +3,7 @@ import type { ClassValue } from '../class-value'
 import { DateFieldInput, DateFieldRoot } from 'reka-ui'
 import { computed } from 'vue'
 import { toCalendarDate, toIsoDate } from '../composables/date'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { dateFieldTheme } from '../theme/date-field'
 
@@ -84,6 +84,7 @@ const outOfRange = computed(() => {
 const isInvalid = computed(() =>
   (props.invalid ?? field?.invalid.value ?? false) || outOfRange.value,
 )
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -123,7 +124,7 @@ const literalClass = computed(() =>
     :max-value="toCalendarDate(props.maxValue)"
     :locale="props.locale"
     :is-date-unavailable="isDateUnavailable"
-    :disabled="props.disabled"
+    :disabled="isDisabled"
     :readonly="props.readonly"
     :name="props.name"
     :required="props.required"

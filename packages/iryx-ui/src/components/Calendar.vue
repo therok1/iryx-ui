@@ -17,6 +17,7 @@ import {
 } from 'reka-ui'
 import { computed } from 'vue'
 import { isoToday, toCalendarDate, toIsoDate } from '../composables/date'
+import { useDisabled } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { calendarTheme } from '../theme/calendar'
 import Icon from './Icon.vue'
@@ -87,6 +88,8 @@ const props = withDefaults(defineProps<CalendarProps>(), {
 /** ISO `YYYY-MM-DD`, never a `Date`. See `composables/date.ts` for why. */
 const model = defineModel<string | null>({ default: null })
 
+const isDisabled = useDisabled(() => props.disabled)
+
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
@@ -147,7 +150,7 @@ function slotClass(slot: keyof NonNullable<CalendarProps['ui']>, extra?: ClassVa
     :paged-navigation="props.pagedNavigation"
     :fixed-weeks="props.fixedWeeks"
     :disable-days-outside-current-view="props.disableDaysOutsideCurrentView"
-    :disabled="props.disabled"
+    :disabled="isDisabled"
     :readonly="props.readonly"
     :initial-focus="props.initialFocus"
     :default-placeholder="defaultPlaceholder"

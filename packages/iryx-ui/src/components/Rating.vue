@@ -3,6 +3,7 @@ import type { ClassValue } from '../class-value'
 import type { IconLike } from '../composables/icon'
 import { StarIcon } from '@hugeicons/core-free-icons'
 import { computed } from 'vue'
+import { useDisabled } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { ratingTheme } from '../theme/rating'
 import Icon from './Icon.vue'
@@ -55,6 +56,8 @@ const props = withDefaults(defineProps<RatingProps>(), {
 
 const model = defineModel<number>({ default: 0 })
 
+const isDisabled = useDisabled(() => props.disabled)
+
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
 
@@ -62,7 +65,7 @@ const theme = computed(() =>
   ratingTheme({
     size: props.size,
     interactive: props.interactive ?? false,
-    disabled: props.disabled ?? false,
+    disabled: isDisabled.value,
   }),
 )
 
@@ -91,7 +94,7 @@ function fillOf(index: number): number {
 const printed = computed(() => Number(value.value.toFixed(2)).toString())
 
 function set(next: number): void {
-  if (props.disabled || !props.interactive)
+  if (isDisabled.value || !props.interactive)
     return
   const stepped = Math.round(next / props.step) * props.step
   model.value = Math.min(Math.max(stepped, props.step), props.max)
@@ -114,13 +117,13 @@ const rootAttrs = computed(() =>
   props.interactive
     ? {
         'role': 'slider',
-        'tabindex': props.disabled ? -1 : 0,
+        'tabindex': isDisabled.value ? -1 : 0,
         'aria-label': props.label,
         'aria-valuemin': 0,
         'aria-valuemax': props.max,
         'aria-valuenow': value.value,
         'aria-valuetext': `${printed.value} out of ${props.max}`,
-        'aria-disabled': props.disabled || undefined,
+        'aria-disabled': isDisabled.value || undefined,
       }
     : { 'role': 'img', 'aria-label': `${props.label}: ${printed.value} out of ${props.max}` },
 )

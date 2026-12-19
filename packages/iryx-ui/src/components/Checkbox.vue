@@ -5,7 +5,7 @@ import type { IconLike } from '../composables/icon'
 import { MinusSignIcon, Tick02Icon } from '@hugeicons/core-free-icons'
 import { CheckboxIndicator, CheckboxRoot, Label, useForwardPropsEmits, useId } from 'reka-ui'
 import { computed, useSlots } from 'vue'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { checkboxTheme } from '../theme/checkbox'
 import Icon from './Icon.vue'
@@ -80,6 +80,7 @@ const slots = useSlots()
 const autoId = useId()
 const field = useFormField()
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 const controlId = computed(() => props.id ?? field?.id.value ?? autoId)
 if (field)
   field.id.value = controlId.value
@@ -133,6 +134,7 @@ const iconClass = computed(() =>
     v-if="isBoxed"
     :id="controlId"
     v-bind="{ ...forwarded, ...$attrs }"
+    :disabled="isDisabled"
     :aria-invalid="isInvalid || undefined"
     :aria-labelledby="`${controlId}-label`"
     :aria-describedby="describedBy"
@@ -165,6 +167,7 @@ const iconClass = computed(() =>
     <CheckboxRoot
       :id="controlId"
       v-bind="{ ...forwarded, ...$attrs }"
+      :disabled="isDisabled"
       :aria-invalid="isInvalid || undefined"
       :aria-describedby="describedBy"
       :class="rootClass"
@@ -193,6 +196,7 @@ const iconClass = computed(() =>
     v-else
     :id="controlId"
     v-bind="{ ...forwarded, ...$attrs }"
+    :disabled="isDisabled"
     :aria-invalid="isInvalid || undefined"
     :class="rootClass"
   >

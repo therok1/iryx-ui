@@ -9,7 +9,7 @@ import {
 } from 'reka-ui'
 import { computed, ref } from 'vue'
 import { formatIsoDate, isoToday } from '../composables/date'
-import { useFormField } from '../composables/form'
+import { useDisabled, useFormField } from '../composables/form'
 import { useIryxUiConfig } from '../config'
 import { datePickerTheme } from '../theme/date-picker'
 import Calendar from './Calendar.vue'
@@ -76,6 +76,7 @@ const triggerId = computed(() => props.id ?? field?.id.value)
 if (field && props.id)
   field.id.value = props.id
 const isInvalid = computed(() => props.invalid ?? field?.invalid.value ?? false)
+const isDisabled = useDisabled(() => props.disabled)
 
 const config = useIryxUiConfig()
 const isUnstyled = computed(() => props.unstyled ?? config.unstyled)
@@ -119,7 +120,7 @@ const calendarUi = computed(() => {
       <button
         :id="triggerId"
         type="button"
-        :disabled="props.disabled"
+        :disabled="isDisabled"
         :aria-invalid="isInvalid || undefined"
         :aria-describedby="field?.describedBy.value"
         :class="slotClass('trigger', props.class)"
